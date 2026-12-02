@@ -27,7 +27,7 @@ export const wrappedStats = {
     migrations: 52,
     testFiles: 143,
   },
-  portfolio: { prs: 22, peakDayCommits: 33, scenarios: 56 },
+  portfolio: { prs: 22, peakDayCommits: 33, scenarios: 56 }, // escenarios: respaldo si no hay resultados de CI
 } as const;
 
 export type WrappedBg = "vino" | "esmeralda" | "papel" | "voces";
@@ -57,7 +57,7 @@ export type WrappedCopy = {
   tracks: { kicker: string; title: string; list: Track[] };
   genres: { kicker: string; title: string; list: { name: string; items: string[] }[] };
   tour: { kicker: string; title: string; list: Item[] };
-  status: { kicker: string; title: string; body: string; options: string[]; chosen: string; proof: string };
+  status: { kicker: string; title: string; body: string; options: string[]; chosen: string; proof: (scenarios: number) => string };
   persona: { kicker: string; title: string; body: string; items: Item[] };
   outro: {
     kicker: string;
@@ -146,7 +146,7 @@ const es: WrappedCopy = {
     body: "Lo escuchas todos los días y, por fin, confías en lo que te dice.",
     options: ["Soltero, sin pruebas", "Es complicado"],
     chosen: "Relación estable",
-    proof: "56 escenarios en Cypress + Cucumber vigilan este portfolio en cada push.",
+    proof: (n) => `${n} escenarios en Cypress + Cucumber vigilan este portfolio en cada push.`,
   },
   persona: {
     kicker: "Tu personalidad dev 2026",
@@ -250,7 +250,7 @@ const en: WrappedCopy = {
     body: "You listen to it every day and, finally, you trust what it tells you.",
     options: ["Single, no tests", "It's complicated"],
     chosen: "Stable relationship",
-    proof: "56 Cypress + Cucumber scenarios guard this portfolio on every push.",
+    proof: (n) => `${n} Cypress + Cucumber scenarios guard this portfolio on every push.`,
   },
   persona: {
     kicker: "Your 2026 dev personality",

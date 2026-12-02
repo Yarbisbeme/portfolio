@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { dictionaries, locales, siteConfig, type Locale } from "@/content/site";
 import { wrapped, type WrappedBg } from "@/content/wrapped";
 import { Wrapped } from "@/components/Wrapped";
+import { loadResults } from "@/lib/automation";
 
 const isLocale = (v: string): v is Locale => (locales as readonly string[]).includes(v);
 
@@ -32,7 +33,7 @@ export default async function WrappedPage({ params }: PageProps<"/[lang]/wrapped
   return (
     <main id="contenido">
       <h1 className="sr-only">{wrapped[lang].meta.title}</h1>
-      <Wrapped lang={lang} d={dictionaries[lang]} author={siteConfig.authorName} handle={handle} images={loadBackgrounds()} />
+      <Wrapped lang={lang} d={dictionaries[lang]} author={siteConfig.authorName} handle={handle} images={loadBackgrounds()} scenarios={loadResults()?.totals.scenarios} />
     </main>
   );
 }
