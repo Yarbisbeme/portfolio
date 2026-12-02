@@ -101,11 +101,12 @@ export function TuningStaff({ d, tuning }: { d: Dictionary; tuning: Tuning }) {
   const listen = () => {
     timers.current.forEach((t) => window.clearTimeout(t));
     timers.current = [];
-    const beat = 0.2;
+    // Una corchea por escenario; si la suite crece, el tempo sube para que dure como mucho ~12 s.
+    const beat = Math.min(0.2, 12 / Math.max(1, notes.length));
     playPhrase(
       tuningPiece(
         notes.map((_, k) => pitchOf(k)),
-        notes.map((n) => n.status === "failed"),
+        notes.map((n) => n.status),
         beat,
         totals.failed === 0,
       ),

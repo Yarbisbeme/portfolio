@@ -81,17 +81,19 @@ const TUNING_HARMONY = [
 ];
 
 /**
- * Cada escenario es una nota (`pitches`); los fallidos suenan con el semitono de al lado.
+ * Cada escenario es una nota (`pitches`); los fallidos suenan con el semitono de al lado
+ * y los que no se ejecutaron son silencios (la armonía sigue, la melodía calla).
  * Si todo pasó, la frase cadencia en do (G7 → Cmaj9); si algo falló, queda suspendida
  * en un acorde disminuido que no resuelve.
  */
-export function tuningPiece(pitches: number[], failed: boolean[], beat: number, allPassed: boolean): NoteEvent[] {
+export function tuningPiece(pitches: number[], status: string[], beat: number, allPassed: boolean): NoteEvent[] {
   const per = 6;
   const out: NoteEvent[] = [];
   pitches.forEach((m, k) => {
     const strong = k % per === 0;
-    out.push({ t: k * beat, notes: m, dur: beat * 2.2, vel: strong ? 0.58 : 0.46 + (k % 2) * 0.04 });
-    if (failed[k]) out.push({ t: k * beat, notes: m + 1, dur: beat * 2.2, vel: 0.5 });
+    const ran = status[k] === "passed" || status[k] === "failed";
+    if (ran) out.push({ t: k * beat, notes: m, dur: beat * 2.2, vel: strong ? 0.58 : 0.46 + (k % 2) * 0.04 });
+    if (status[k] === "failed") out.push({ t: k * beat, notes: m + 1, dur: beat * 2.2, vel: 0.5 });
     if (strong) {
       const h = TUNING_HARMONY[(k / per) % TUNING_HARMONY.length];
       out.push({ t: k * beat, notes: h, dur: beat * per * 1.05, vel: 0.34, roll: 0.03 });
