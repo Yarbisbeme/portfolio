@@ -39,7 +39,7 @@ function useReducedMotion() {
   );
 }
 
-export function Wrapped({ lang, d, author, handle, images }: { lang: Locale; d: Dictionary; author: string; handle: string; images: Partial<Record<WrappedBg, string>> }) {
+export function Wrapped({ lang, d, author, handle, images, scenarios }: { lang: Locale; d: Dictionary; author: string; handle: string; images: Partial<Record<WrappedBg, string>>; scenarios?: number }) {
   const t = wrapped[lang];
   const s = wrappedStats;
   const [index, setIndex] = useState(0);
@@ -252,7 +252,7 @@ export function Wrapped({ lang, d, author, handle, images }: { lang: Locale; d: 
               </svg>
             </li>
           </ul>
-          <p data-w className="font-mono text-[3.1cqw] opacity-80">{t.status.proof}</p>
+          <p data-w className="font-mono text-[3.1cqw] opacity-80">{t.status.proof(scenarios ?? s.portfolio.scenarios)}</p>
         </div>
       ),
     },

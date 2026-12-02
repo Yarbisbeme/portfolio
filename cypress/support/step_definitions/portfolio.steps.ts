@@ -224,21 +224,38 @@ Then("no note is out of tune unless it is marked with a cross", () => {
 });
 
 // ── 07 · Cómo trabajo sin secuestrar el scroll ─────────────────────────────
+const pageHeight = (el: Element) => el.ownerDocument.defaultView?.innerHeight ?? Cypress.config("viewportHeight");
+
 Given("I am on a desktop screen", () => {
   cy.viewport(1440, 900);
   cy.get('#como-trabajo[data-how-layout="pinned"]').should("exist");
 });
 
+// En móvil la sección también queda fija y pasa un compás a la vez.
 Given("I am on a phone screen", () => {
   cy.viewport(375, 812);
+  cy.get('#como-trabajo[data-how-layout="pinned"]').should("exist");
+});
+
+// Un móvil en horizontal es demasiado bajo para fijar un compás: ahí la sección fluye.
+Given("I am on a phone held sideways", () => {
+  cy.viewport(812, 375);
   cy.get('#como-trabajo[data-how-layout="flow"]').should("exist");
+});
+
+When("I scroll to the end of {string}", () => {
+  cy.get("#como-trabajo > div").first().then(($track) => {
+    const el = $track[0];
+    const top = el.getBoundingClientRect().top + pageScrollY(el);
+    cy.scrollTo(0, Math.round(top + el.offsetHeight - pageHeight(el) - 4), { duration: 0 });
+  });
 });
 
 When("I stop scrolling halfway through {string}", () => {
   cy.get("#como-trabajo > div").first().then(($track) => {
     const el = $track[0];
     const top = el.getBoundingClientRect().top + pageScrollY(el);
-    const max = el.offsetHeight - Cypress.config("viewportHeight");
+    const max = el.offsetHeight - pageHeight(el);
     // Un punto cualquiera del segundo compás, lejos de sus bordes.
     const y = Math.round(top + max * 0.47);
     cy.scrollTo(0, y, { duration: 0 });
@@ -272,10 +289,6 @@ Then("the stack section is in view", () => {
 
 Then("no cliché is struck yet", () => {
   cy.get('#como-trabajo [data-row][data-struck="true"]').should("have.length", 0);
-});
-
-When("I scroll to the last measure of {string}", () => {
-  cy.get("#como-trabajo [data-row]").last().scrollIntoView({ offset: { top: -200, left: 0 } });
 });
 
 Then("every cliché I passed is struck through", () => {
