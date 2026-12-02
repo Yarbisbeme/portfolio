@@ -351,6 +351,25 @@ Then("audio has been started", () => {
   cy.window().its("__audio").should("be.gte", 1);
 });
 
+// En móvil el idioma ya se toma del navegador: la barra se queda con el sonido.
+Then("the sound switch is in the top bar", () => {
+  cy.get("header > div [data-sound-toggle]").filter(":visible").should("have.length", 1).and("have.attr", "aria-pressed", "false");
+});
+
+Then("the language switch is not in the top bar", () => {
+  cy.get("header > div a[hreflang]").should("not.be.visible");
+});
+
+When("I open the menu", () => {
+  cy.get('[aria-controls="menu-movil"]').click();
+});
+
+Then("I can switch the language from the menu", () => {
+  cy.get("#menu-movil a[hreflang]").should("be.visible").click();
+  cy.location("pathname").should("eq", "/en/");
+  cy.get("html").should("have.attr", "lang", "en");
+});
+
 Then("sound is off", () => {
   cy.get("[data-sound-toggle]").first().should("have.attr", "aria-pressed", "false");
 });

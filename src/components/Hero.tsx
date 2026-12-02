@@ -1,7 +1,8 @@
 "use client";
 
-import { playNote, playPhrase, soundEnabled, staffPitch } from "@/lib/sound";
-import { MODE_PHRASE } from "@/lib/music";
+import { playNote, playPhrase, setSoundEnabled, soundEnabled, staffPitch, useSoundEnabled } from "@/lib/sound";
+import { HELLO, MODE_PHRASE } from "@/lib/music";
+import { SpeakerGlyph } from "./VoiceSwitch";
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { MOTION_OK, SplitText, afterFonts, gsap, revealPage, useGSAP } from "@/lib/motion";
@@ -300,6 +301,7 @@ export function Hero({ d }: { d: Dictionary }) {
               <Staff label="Verify" notes={staves.verify} isOn={isOn} onNote={setFocusNote} usedInLabel={usedInLabel} />
             </div>
           </figure>
+          <SoundHint d={d} />
 
           <div data-intro="selector" className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6 lg:mt-auto">
             <span id="listen-label" className="sr-only sm:not-sr-only sm:kicker">{d.hero.listen}</span>
@@ -400,5 +402,35 @@ export function Hero({ d }: { d: Dictionary }) {
         <ContactLinks d={d} className="rule-top py-3 sm:py-2" />
       </div>
     </section>
+  );
+}
+
+/**
+ * Invitación junto al pentagrama, solo con ratón (en táctil no hay cursor que lo recorra):
+ * en silencio ofrece encender el sonido; con sonido, explica cómo tocarlo.
+ */
+function SoundHint({ d }: { d: Dictionary }) {
+  const on = useSoundEnabled();
+  return (
+    <p data-sound-hint className="-mt-3 hidden min-h-11 items-center gap-3 font-mono text-xs text-muted pointer-fine:lg:flex">
+      <SpeakerGlyph on={on} className={on ? "text-wine" : ""} />
+      {on ? (
+        <span>{d.hero.playHint}</span>
+      ) : (
+        <>
+          <span>{d.hero.soundHint}</span>
+          <button
+            type="button"
+            onClick={() => {
+              setSoundEnabled(true);
+              playPhrase(HELLO);
+            }}
+            className="inline-flex min-h-11 cursor-pointer items-center text-ink underline decoration-wine decoration-1 underline-offset-4 hover:text-wine"
+          >
+            {d.nav.soundCta} →
+          </button>
+        </>
+      )}
+    </p>
   );
 }
