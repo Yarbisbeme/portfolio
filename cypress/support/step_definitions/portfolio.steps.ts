@@ -1,6 +1,12 @@
 import { Given, Then, When } from "@badeball/cypress-cucumber-preprocessor";
 import { home, type Focus, type Lang, type StaffName } from "../pages/HomePage";
 
+/**
+ * Scroll de la página bajo prueba. En los pasos, `window` es la ventana de Cypress (siempre en 0),
+ * no la del portfolio: se lee la del documento del propio elemento.
+ */
+const pageScrollY = (el: Element) => el.ownerDocument.defaultView?.scrollY ?? 0;
+
 const list = (csv: string) => csv.split(",").map((s) => s.trim()).filter(Boolean);
 
 // ── Navegación ────────────────────────────────────────────────
@@ -231,7 +237,7 @@ Given("I am on a phone screen", () => {
 When("I stop scrolling halfway through {string}", () => {
   cy.get("#como-trabajo > div").first().then(($track) => {
     const el = $track[0];
-    const top = el.getBoundingClientRect().top + window.scrollY;
+    const top = el.getBoundingClientRect().top + pageScrollY(el);
     const max = el.offsetHeight - Cypress.config("viewportHeight");
     // Un punto cualquiera del segundo compás, lejos de sus bordes.
     const y = Math.round(top + max * 0.47);
@@ -380,7 +386,7 @@ const walkHowIWork = (fractions: number[]) => {
   const seen: number[][] = [];
   cy.get("#como-trabajo > div").first().then(($track) => {
     const el = $track[0];
-    const top = el.getBoundingClientRect().top + window.scrollY;
+    const top = el.getBoundingClientRect().top + pageScrollY(el);
     const max = el.offsetHeight - Cypress.config("viewportHeight");
     fractions.forEach((f) => {
       cy.scrollTo(0, Math.round(top + max * f), { duration: 0 });
@@ -491,7 +497,7 @@ const scaleXOf = (el: Element) => {
 
 When("I bring the career timeline into view", () => {
   cy.get("[data-polyphony]").then(($f) => {
-    const top = $f[0].getBoundingClientRect().top + window.scrollY;
+    const top = $f[0].getBoundingClientRect().top + pageScrollY($f[0]);
     cy.scrollTo(0, top - Cypress.config("viewportHeight") * 0.7, { duration: 0 });
   });
   cy.wait(900);
@@ -499,7 +505,7 @@ When("I bring the career timeline into view", () => {
 
 When("I scroll past the career timeline", () => {
   cy.get("[data-polyphony]").then(($f) => {
-    const top = $f[0].getBoundingClientRect().top + window.scrollY;
+    const top = $f[0].getBoundingClientRect().top + pageScrollY($f[0]);
     cy.scrollTo(0, top - Cypress.config("viewportHeight") * 0.2, { duration: 0 });
   });
   cy.wait(1200);
