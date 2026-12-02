@@ -2,7 +2,8 @@
 
 import type { Dictionary } from "@/content/site";
 import { modes, useMode } from "./mode";
-import { MODE_CHORD, playChord, setSoundEnabled, soundEnabled, useSoundEnabled } from "@/lib/sound";
+import { playPhrase, setSoundEnabled, soundEnabled, useSoundEnabled } from "@/lib/sound";
+import { HELLO, MODE_PHRASE } from "@/lib/music";
 
 /**
  * Las dos voces en miniatura (Build arriba, Verify abajo), con la misma regla del hero:
@@ -46,7 +47,7 @@ export function VoiceSwitch({ d, variant }: { d: Dictionary; variant: "compact" 
               aria-pressed={on}
               onClick={() => {
                 setMode(m);
-                if (soundEnabled()) playChord(MODE_CHORD[m]);
+                if (soundEnabled()) playPhrase(MODE_PHRASE[m]);
               }}
               className={
                 compact
@@ -73,7 +74,7 @@ export function SoundToggle({ d, className = "" }: { d: Dictionary; className?: 
       aria-pressed={on}
       onClick={() => {
         setSoundEnabled(!on);
-        if (!on) playChord([60, 64, 67], { vel: 0.5, dur: 1.2 });
+        if (!on) playPhrase(HELLO);
       }}
       className={`inline-flex min-h-11 cursor-pointer items-center gap-1.5 px-1.5 font-mono text-xs tracking-[0.04em] hover:text-wine ${className}`}
     >

@@ -545,3 +545,50 @@ Then("the final barline is fully drawn", () => {
 Then("the playback cursor rewinds across the grand staff", () => {
   cy.get("[data-staff-cursor]", { timeout: 6000 }).should(($c) => expect(Number(getComputedStyle($c[0]).opacity)).to.be.greaterThan(0.5));
 });
+
+// ── 10 · Developer Wrapped ────────────────────────────────────────────────
+Given("I open the wrapped in {string}", (lang: string) => {
+  cy.visit(`/${lang}/wrapped/`);
+  cy.get("[data-wrapped]").should("be.visible");
+});
+
+Then("I see screen {int} of {int}", (i: number, n: number) => {
+  cy.get("[data-wrapped]").should("have.attr", "data-index", String(i - 1));
+  cy.get("[data-slide]").should("have.length", n);
+  cy.get(`[data-slide="${i - 1}"]`).should("not.have.attr", "aria-hidden", "true");
+});
+
+Then("the story controls are labelled", () => {
+  ["[data-wrapped-prev]", "[data-wrapped-next]", "[data-wrapped-pause]", "[data-wrapped-close]"].forEach((sel) => {
+    cy.get(sel).should("have.attr", "aria-label");
+  });
+});
+
+When("I pause the story", () => {
+  cy.get("[data-wrapped-pause]").then(($b) => {
+    if ($b.attr("aria-pressed") !== "true") cy.wrap($b).click();
+  });
+  cy.get("[data-wrapped-pause]").should("have.attr", "aria-pressed", "true");
+});
+
+When("I go to the next screen of the story", () => {
+  cy.get("[data-wrapped-next]").click();
+});
+
+When("I press the {string} key", (key: string) => {
+  cy.get("body").trigger("keydown", { key });
+});
+
+When("I wait {int} seconds", (s: number) => {
+  cy.wait(s * 1000);
+});
+
+When("I go to the last screen of the story", () => {
+  cy.get("[data-slide]").its("length").then((n) => {
+    for (let k = 1; k < n; k += 1) cy.get("[data-wrapped-next]").click();
+  });
+});
+
+Then("the story offers a way back to the portfolio", () => {
+  cy.get('[data-slide="9"] [data-wrapped-back]').should("be.visible").and("have.attr", "href").and("match", /^\/(es|en)\/$/);
+});

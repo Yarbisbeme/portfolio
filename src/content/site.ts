@@ -96,7 +96,7 @@ const es = {
       `Back-End Engineer (.NET / Python) y QA Automation (SDET) en ${siteConfig.location}. Construyo el sistema y demuestro que aguanta.`,
   },
   skip: "Saltar al contenido",
-  nav: { work: "Trabajo", how: "Cómo trabajo", about: "Sobre mí", contact: "Contacto", automation: "Automation", code: "Código", menu: "Menú", close: "Cerrar", section: "Sección", voices: "Leer como", silent: "en silencio para este enfoque", sound: "Sonido", soundOn: "sí", soundOff: "no" },
+  nav: { work: "Trabajo", how: "Cómo trabajo", about: "Sobre mí", contact: "Contacto", automation: "Automation", code: "Código", menu: "Menú", close: "Cerrar", section: "Sección", voices: "Leer como", silent: "en silencio para este enfoque", sound: "Sonido", soundOn: "sí", soundOff: "no", wrapped: "Wrapped 2026" },
   langSwitch: { label: "English", short: "EN", aria: "Ver el sitio en inglés" },
   hero: {
     eyebrow: `${siteConfig.roleTagline} · ${siteConfig.location}`,
@@ -260,6 +260,7 @@ const es = {
     cvBackend: "CV Back-End",
     cvQa: "CV QA Automation",
     footer: siteConfig.copy.es.footer || `Hecho en ${siteConfig.location} con Next.js. Imágenes editoriales generadas con IA.`,
+    soundCredit: "Piano: Salamander Grand Piano de Alexander Holm (CC BY 3.0).",
   },
 };
 
@@ -273,7 +274,7 @@ const en: Dict = {
       `Back-End Engineer (.NET / Python) and QA Automation (SDET) based in ${siteConfig.location}. I build the system and prove it holds.`,
   },
   skip: "Skip to content",
-  nav: { work: "Work", how: "How I work", about: "About", contact: "Contact", automation: "Automation", code: "Code", menu: "Menu", close: "Close", section: "Section", voices: "Read as", silent: "silent for this focus", sound: "Sound", soundOn: "on", soundOff: "off" },
+  nav: { work: "Work", how: "How I work", about: "About", contact: "Contact", automation: "Automation", code: "Code", menu: "Menu", close: "Close", section: "Section", voices: "Read as", silent: "silent for this focus", sound: "Sound", soundOn: "on", soundOff: "off", wrapped: "Wrapped 2026" },
   langSwitch: { label: "Español", short: "ES", aria: "View the site in Spanish" },
   hero: {
     eyebrow: `${siteConfig.roleTagline} · ${siteConfig.location}`,
@@ -437,6 +438,7 @@ const en: Dict = {
     cvBackend: "Back-End CV",
     cvQa: "QA Automation CV",
     footer: siteConfig.copy.en.footer || `Made in ${siteConfig.location} with Next.js. Editorial still-life imagery generated with AI.`,
+    soundCredit: "Piano: Salamander Grand Piano by Alexander Holm (CC BY 3.0).",
   },
 };
 
