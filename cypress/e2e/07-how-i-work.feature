@@ -17,10 +17,19 @@ Feature: "How I work" never takes the scroll away
     When I skip "How I work"
     Then the stack section is in view
 
-  Scenario: On a phone each cliché is struck through as it comes into view
+  Scenario: On a phone the measures also come one at a time
     Given I am on a phone screen
     Then no cliché is struck yet
-    When I scroll to the last measure of "How I work"
+    When I stop scrolling halfway through "How I work"
+    Then the page stays where I left it
+    And the measure in focus is 2
+    When I scroll to the end of "How I work"
+    Then every cliché I passed is struck through
+
+  Scenario: On a phone held sideways each cliché is struck through as it comes into view
+    Given I am on a phone held sideways
+    Then no cliché is struck yet
+    When I scroll to the end of "How I work"
     Then every cliché I passed is struck through
 
   Scenario: The choreography follows the scroll in both directions

@@ -54,8 +54,11 @@ const ease = (x: number) => 1 - Math.pow(1 - clamp(x, 0, 1), 3);
 
 /**
  * Sección B: "Partitura corregida a lápiz rojo".
- * - pinned (pantalla ancha no táctil): la vista queda fija y el scroll recorre la coreografía de forma continua.
- * - flow (móvil, tablet, táctil): sin fijar nada; cada compás avanza su coreografía según su posición en pantalla.
+ * - pinned (casi todas las pantallas, también móvil y táctil): la vista queda fija con `position: sticky`
+ *   (nada de pin de GSAP, que en móvil salta con la barra del navegador) y el scroll recorre la
+ *   coreografía de forma continua, un compás a la vez.
+ * - flow (pantallas muy bajas, p. ej. un móvil en horizontal): un compás no cabe fijo;
+ *   cada compás avanza su coreografía según su posición en pantalla.
  * - static (reducir movimiento): ya corregidos, sin animación.
  * El scroll nunca se reescribe: no hay saltos, bloqueos ni recolocación.
  */
@@ -80,12 +83,11 @@ export function HowIWork({ d, lang, tuning = null }: { d: Dictionary; lang: Loca
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    // Escritorio = pantalla ancha que no es táctil (navegadores sin ratón, como CI, también cuentan).
-    const wide = window.matchMedia("(min-width: 1024px)");
-    const touch = window.matchMedia("(pointer: coarse)");
-    const sync = () => setLayout(reduce.matches ? "static" : wide.matches && !touch.matches ? "pinned" : "flow");
+    // Fija en cualquier ancho; solo si la pantalla es tan baja que un compás no cabe, fluye.
+    const tall = window.matchMedia("(min-height: 520px)");
+    const sync = () => setLayout(reduce.matches ? "static" : tall.matches ? "pinned" : "flow");
     sync();
-    const mqs = [reduce, wide, touch];
+    const mqs = [reduce, tall];
     mqs.forEach((m) => m.addEventListener("change", sync));
     return () => mqs.forEach((m) => m.removeEventListener("change", sync));
   }, []);
@@ -341,7 +343,7 @@ export function HowIWork({ d, lang, tuning = null }: { d: Dictionary; lang: Loca
     </div>
   );
 
-  const TEXT = "max-w-[16ch] text-[2.375rem] leading-[1.05] tracking-[-0.02em] xs:max-w-[17ch] xs:text-[2.75rem] sm:max-w-[26ch] sm:text-[2.75rem] lg:text-[3.25rem]";
+  const TEXT = "max-w-[16ch] text-[2.125rem] leading-[1.05] tracking-[-0.02em] xs:max-w-[17ch] xs:text-[2.75rem] sm:max-w-[26ch] sm:text-[2.75rem] lg:text-[3.25rem]";
 
   /**
    * Un compás: el cliché y la versión real. `--w` (0 → 1) es el cambio de voz que escribe el scroll:
