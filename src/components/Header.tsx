@@ -13,6 +13,7 @@ export function Header({ d, lang }: { d: Dictionary; lang: Locale }) {
     [`/${lang}/#sobre-mi`, d.nav.about],
     [`/${lang}/automation/`, d.nav.automation],
     [`/${lang}/dev/`, d.nav.code],
+    [`/${lang}/wrapped/`, d.nav.wrapped],
     [`/${lang}/#contacto`, d.nav.contact],
   ] as const;
 

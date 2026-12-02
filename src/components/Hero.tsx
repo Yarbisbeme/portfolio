@@ -1,6 +1,7 @@
 "use client";
 
-import { MODE_CHORD, playChord, playNote, soundEnabled, staffPitch } from "@/lib/sound";
+import { playNote, playPhrase, soundEnabled, staffPitch } from "@/lib/sound";
+import { MODE_PHRASE } from "@/lib/music";
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { MOTION_OK, SplitText, afterFonts, gsap, revealPage, useGSAP } from "@/lib/motion";
@@ -184,7 +185,7 @@ export function Hero({ d }: { d: Dictionary }) {
   };
   const strike = (h: { el: HTMLElement; staff: "build" | "verify"; y: number }) => {
     gsap.fromTo(h.el, { scale: 1.9 }, { scale: 1, duration: 0.7, ease: "elastic.out(1, 0.4)", overwrite: "auto" });
-    if (soundEnabled()) playNote(staffPitch(h.staff, h.y), { dur: 1.1, vel: 0.55 });
+    if (soundEnabled()) playNote(staffPitch(h.staff, h.y), { dur: 1.5, vel: h.staff === "verify" ? 0.5 : 0.55 });
   };
 
   // D.C. (da capo): al volver al inicio desde la Coda, el cursor recorre el pentagrama al revés.
@@ -313,7 +314,7 @@ export function Hero({ d }: { d: Dictionary }) {
                     data-mode={m}
                     onClick={() => {
                       setMode(m);
-                      if (soundEnabled()) playChord(MODE_CHORD[m]);
+                      if (soundEnabled()) playPhrase(MODE_PHRASE[m]);
                     }}
                     className={`min-h-[52px] cursor-pointer px-3 text-lg transition-colors xs:text-xl sm:px-7 ${i < 2 ? "border-r border-ink" : ""} ${on ? `italic ${m === "qa" ? "text-verify" : "text-wine"} underline decoration-1 underline-offset-[6px]` : "text-ink hover:text-wine"}`}
                   >

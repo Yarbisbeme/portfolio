@@ -462,6 +462,11 @@ export function Contact({ d }: { d: Dictionary }) {
             ))}
           </ul>
           <p className="font-mono text-xs text-panel">{d.contact.footer}</p>
+          <p className="font-mono text-xs text-panel">
+            <a href="https://creativecommons.org/licenses/by/3.0/" className="underline decoration-1 underline-offset-4 hover:text-paper">
+              {d.contact.soundCredit}
+            </a>
+          </p>
         </div>
       </div>
       <div className={`${wrap} mt-12 sm:mt-16`}>

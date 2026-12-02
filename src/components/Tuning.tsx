@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { diatonic, playChord, playNote } from "@/lib/sound";
+import { diatonic, playPhrase } from "@/lib/sound";
+import { tuningPiece } from "@/lib/music";
 import { MOTION_OK, gsap, useGSAP } from "@/lib/motion";
 import type { Dictionary } from "@/content/site";
 
@@ -93,23 +94,25 @@ export function TuningStaff({ d, tuning }: { d: Dictionary; tuning: Tuning }) {
   );
 
   /**
-   * Escuchar la suite: cada escenario es una nota. Lo que pasó suena afinado;
+   * Escuchar la suite: cada escenario es una nota sobre una progresión de piano. Lo que pasó suena afinado;
    * un fallo suena con su semitono de al lado (desafina) y la frase no resuelve.
    * Pulsar el botón es pedir el sonido, así que suena aunque el interruptor general esté apagado.
    */
   const listen = () => {
     timers.current.forEach((t) => window.clearTimeout(t));
     timers.current = [];
-    const beat = 0.2;
-    notes.forEach((n, k) => {
-      const midi = pitchOf(k);
-      playNote(midi, { delay: k * beat, dur: 0.9, vel: 0.7 });
-      if (n.status === "failed") playNote(midi + 1, { delay: k * beat, dur: 0.9, vel: 0.6 });
-      timers.current.push(window.setTimeout(() => setPlaying(k), k * beat * 1000));
-    });
+    // Una corchea por escenario; si la suite crece, el tempo sube para que dure como mucho ~12 s.
+    const beat = Math.min(0.2, 12 / Math.max(1, notes.length));
+    playPhrase(
+      tuningPiece(
+        notes.map((_, k) => pitchOf(k)),
+        notes.map((n) => n.status),
+        beat,
+        totals.failed === 0,
+      ),
+    );
+    notes.forEach((_, k) => timers.current.push(window.setTimeout(() => setPlaying(k), k * beat * 1000)));
     const end = notes.length * beat;
-    if (totals.failed === 0) playChord([48, 60, 64, 67, 72], { delay: end, dur: 2.4, vel: 0.6 });
-    else playChord([47, 59, 62, 65], { delay: end, dur: 2, vel: 0.55 });
     timers.current.push(window.setTimeout(() => setPlaying(-1), (end + 0.6) * 1000));
   };
   const half = Math.ceil(notes.length / 2);
