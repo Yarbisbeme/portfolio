@@ -36,7 +36,7 @@ export function Header({ d, lang }: { d: Dictionary; lang: Locale }) {
         <div className="flex items-center gap-1">
           <div className="mr-2 hidden items-center gap-3 lg:flex">
             <VoiceSwitch d={d} variant="compact" />
-            <SoundToggle d={d} variant="pill" />
+            <SoundToggle d={d} variant="bar" />
           </div>
           {/* El idioma ya se elige solo según el navegador: en móvil su sitio en la barra es para el sonido
               y el cambio de idioma pasa al menú. */}
