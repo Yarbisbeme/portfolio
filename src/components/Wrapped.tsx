@@ -4,7 +4,8 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CS
 import { wrapped, wrappedStats, type WrappedBg } from "@/content/wrapped";
 import type { Locale } from "@/content/site";
 import { MOTION_OK, gsap, useGSAP } from "@/lib/motion";
-import { diatonic, playChord, playNote, soundEnabled } from "@/lib/sound";
+import { playPhrase, soundEnabled } from "@/lib/sound";
+import { wrappedBar } from "@/lib/music";
 import { SoundToggle } from "./VoiceSwitch";
 import type { Dictionary } from "@/content/site";
 
@@ -314,8 +315,7 @@ export function Wrapped({ lang, d, author, handle, images }: { lang: Locale; d: 
       const next = Math.max(0, Math.min(n - 1, to));
       setIndex(next);
       if (soundEnabled()) {
-        if (next === n - 1) playChord([48, 60, 64, 67, 72], { dur: 2.2, vel: 0.55 });
-        else playNote(diatonic(60, next), { dur: 1.2, vel: 0.6 });
+        playPhrase(wrappedBar(next, next === n - 1));
       }
     },
     [n],

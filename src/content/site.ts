@@ -260,6 +260,7 @@ const es = {
     cvBackend: "CV Back-End",
     cvQa: "CV QA Automation",
     footer: siteConfig.copy.es.footer || `Hecho en ${siteConfig.location} con Next.js. Imágenes editoriales generadas con IA.`,
+    soundCredit: "Piano: Salamander Grand Piano de Alexander Holm (CC BY 3.0).",
   },
 };
 
@@ -437,6 +438,7 @@ const en: Dict = {
     cvBackend: "Back-End CV",
     cvQa: "QA Automation CV",
     footer: siteConfig.copy.en.footer || `Made in ${siteConfig.location} with Next.js. Editorial still-life imagery generated with AI.`,
+    soundCredit: "Piano: Salamander Grand Piano by Alexander Holm (CC BY 3.0).",
   },
 };
 
