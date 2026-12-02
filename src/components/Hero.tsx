@@ -2,7 +2,7 @@
 
 import { playNote, playPhrase, setSoundEnabled, soundEnabled, staffPitch, useSoundEnabled } from "@/lib/sound";
 import { HELLO, MODE_PHRASE } from "@/lib/music";
-import { SpeakerGlyph } from "./VoiceSwitch";
+import { SoundGlyph } from "./VoiceSwitch";
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { MOTION_OK, SplitText, afterFonts, gsap, revealPage, useGSAP } from "@/lib/motion";
@@ -413,7 +413,7 @@ function SoundHint({ d }: { d: Dictionary }) {
   const on = useSoundEnabled();
   return (
     <p data-sound-hint className="-mt-3 hidden min-h-11 items-center gap-3 font-mono text-xs text-muted pointer-fine:lg:flex">
-      <SpeakerGlyph on={on} className={on ? "text-wine" : ""} />
+      <SoundGlyph on={on} />
       {on ? (
         <span>{d.hero.playHint}</span>
       ) : (
