@@ -191,7 +191,7 @@ const es = {
       "Soy dominicano, de Santo Domingo. Fuera del código toco el piano, y soy cristiano: las dos cosas me ordenan tanto como cualquier metodología.",
       "Y cuando hay pelota, voy con los Leones del Escogido.",
     ],
-    alt: "Teclado de piano con la cinta de fieltro color vino sobre las teclas, iluminado por una ventana.",
+    alt: "Yarbis Beltre con chacabana blanca, de pie, sonriendo y con las manos juntas.",
     timelineTitle: "Trayectoria",
     timelineStaff: "Trayectoria en dos voces: Build arriba, Verify abajo",
     timeline: [
@@ -371,7 +371,7 @@ const en: Dict = {
       "I'm Dominican, from Santo Domingo. Outside of code I play the piano, and I'm a Christian: both keep me as grounded as any methodology.",
       "And when there's baseball, I'm with the Leones del Escogido.",
     ],
-    alt: "Piano keyboard with the wine-red felt strip across the keys, lit by a window.",
+    alt: "Yarbis Beltre in a white chacabana shirt, standing, smiling, with his hands clasped.",
     timelineTitle: "Experience",
     timelineStaff: "Experience in two voices: Build on top, Verify below",
     timeline: [
