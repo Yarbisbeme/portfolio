@@ -335,7 +335,7 @@ export function About({ d, now }: { d: Dictionary; now: string }) {
       <div className={`${wrap} ${grid}`}>
         <div className="flex flex-col gap-5 sm:gap-8">
           <SectionHead id="about-title" kicker={d.about.kicker} label={d.nav.section} title={d.about.title} />
-          <Media name="retrato" ratio={4 / 5} alt={d.about.alt} sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 18rem" className="aspect-[4/5] w-full max-w-[18rem] border-l-[6px] border-wine md:max-w-none" />
+          <Media name="retrato" ratio={1150 / 1600} alt={d.about.alt} sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 18rem" className="aspect-[23/32] w-full max-w-[18rem] border-l-[6px] border-wine md:max-w-none" />
         </div>
         <div className="flex flex-col gap-6 sm:gap-12">
           <div className="flex max-w-[60ch] flex-col gap-3 text-base leading-relaxed sm:gap-4 sm:text-xl lg:text-2xl">
