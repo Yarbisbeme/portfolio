@@ -13,13 +13,15 @@ type Props = {
   className?: string;
   /** false = mostrar solo la imagen (p. ej. cuando está oculta tras un crossfade). */
   play?: boolean;
+  /** Proporción real del archivo (ancho/alto); por defecto 4:3. Evita saltos de maquetación. */
+  ratio?: number;
 };
 
 /**
  * Imagen fija responsiva (AVIF → WebP). Si hay `loop`, monta un <video> silencioso
  * solo cuando entra en pantalla y solo si el usuario no pidió reducir el movimiento.
  */
-export function Media({ name, alt, loop, sizes = "(min-width: 1024px) 33vw, 100vw", priority, className = "", play = true }: Props) {
+export function Media({ name, alt, loop, sizes = "(min-width: 1024px) 33vw, 100vw", priority, className = "", play = true, ratio = 4 / 3 }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const [playVideo, setPlayVideo] = useState(false);
 
@@ -51,7 +53,7 @@ export function Media({ name, alt, loop, sizes = "(min-width: 1024px) 33vw, 100v
           src={`/media/${name}-1024.webp`}
           alt={alt}
           width={1600}
-          height={1200}
+          height={Math.round(1600 / ratio)}
           loading={priority ? "eager" : "lazy"}
           decoding="async"
           fetchPriority={priority ? "high" : "auto"}
