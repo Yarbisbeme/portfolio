@@ -6,7 +6,6 @@ import { ModeProvider } from "@/components/mode";
 
 const isLocale = (v: string): v is Locale => (locales as readonly string[]).includes(v);
 
-const REPORT_URL = "https://yarbisbeme.github.io/ybank-v2/";
 const WIDTHS = [640, 1024, 1600];
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/ybank">): Promise<Metadata> {
@@ -72,7 +71,7 @@ export default async function YBankCasePage({ params }: PageProps<"/[lang]/ybank
   if (!isLocale(lang)) notFound();
   const d = dictionaries[lang];
   const t = d.caseYbank;
-  const { repo, demo } = siteConfig.projectLinks.ybank;
+  const { repo, demo, report } = siteConfig.projectLinks.ybank;
   const [first, ...rest] = t.screens;
   const h2 = "text-2xl font-normal leading-tight tracking-[-0.01em] sm:text-4xl";
 
@@ -104,7 +103,7 @@ export default async function YBankCasePage({ params }: PageProps<"/[lang]/ybank
                 </li>
               ) : null}
               <li>
-                <ExternalLink href={REPORT_URL} label={t.links.report} external={d.work.external} />
+                <ExternalLink href={report} label={t.links.report} external={d.work.external} />
               </li>
             </ul>
           </div>
@@ -189,7 +188,7 @@ export default async function YBankCasePage({ params }: PageProps<"/[lang]/ybank
             ))}
           </dl>
           <p className="mt-6">
-            <ExternalLink href={REPORT_URL} label={t.links.report} external={d.work.external} />
+            <ExternalLink href={report} label={t.links.report} external={d.work.external} />
           </p>
         </section>
 

@@ -31,6 +31,7 @@ export const siteConfig = {
     ybank: {
       repo: read(process.env.NEXT_PUBLIC_YBANK_REPO_URL, "https://github.com/Yarbisbeme/ybank-v2"),
       demo: read(process.env.NEXT_PUBLIC_YBANK_DEMO_URL, "https://ybankapp.com"),
+      report: read(process.env.NEXT_PUBLIC_YBANK_REPORT_URL, "https://yarbisbeme.github.io/ybank-v2/"),
     },
   },
   copy: {
