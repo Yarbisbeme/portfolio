@@ -176,11 +176,10 @@ Then("I am back at the top of the score", () => {
   cy.window().its("scrollY").should("be.lt", 50);
 });
 
-When("I read the score as {string} from the header", (label: string) => {
-  cy.viewport(1440, 900);
-  cy.get("[data-header-mode]").contains(label).click();
+When("I scroll {int} pixels down", (px: number) => {
+  cy.window().then((win) => win.scrollTo({ top: win.scrollY + px, behavior: "instant" }));
+  cy.window().its("scrollY").should("be.gte", px - 2);
 });
-
 Then("the work {string} is silent", (slug: string) => {
   cy.get(`[data-work="${slug}"]`).should("have.attr", "data-silent", "true");
 });
@@ -657,4 +656,48 @@ When("I go to the last screen of the story", () => {
 
 Then("the story offers a way back to the portfolio", () => {
   cy.get('[data-slide="9"] [data-wrapped-back]').should("be.visible").and("have.attr", "href").and("match", /^\/(es|en)\/$/);
+});
+
+// ── 12 · Navegación y proyectos ───────────────────────────────────────────
+Then("the header is still at the top of the screen", () => {
+  home.siteHeader().should("be.visible").then(($h) => {
+    expect($h[0].getBoundingClientRect().top).to.be.within(-1, 1);
+  });
+});
+
+Then("the header offers the sections {string}", (list: string) => {
+  home.headerAnchors().then(($a) => {
+    expect([...$a].map((a) => a.textContent?.trim())).to.deep.eq(list.split(","));
+  });
+});
+
+When("I open the extras", () => home.openExtras());
+
+Then("the extras lead to the pages {string}", (list: string) => {
+  home.extrasLinks().then(($a) => {
+    const paths = [...$a].map((a) => a.getAttribute("href")?.replace(/^\/(es|en)\//, "").replace(/\/$/, ""));
+    expect(paths).to.deep.eq(list.split(","));
+  });
+});
+
+Then("the header has no focus selector of its own", () => {
+  home.visibleHeaderFocusSwitches().should("have.length", 0);
+});
+
+Then("every project summary reads in full", () => {
+  home.workSummaries().each(($p) => {
+    const style = $p[0].ownerDocument.defaultView!.getComputedStyle($p[0]);
+    expect(style.webkitLineClamp === "" || style.webkitLineClamp === "none", "no line clamp").to.eq(true);
+    expect($p[0].scrollHeight, "nothing hidden").to.be.at.most($p[0].clientHeight + 1);
+  });
+});
+
+Then("every project link that leaves the site opens safely", () => {
+  home.projectLinks().each(($a) => {
+    const href = $a.attr("href") ?? "";
+    if (/^https?:\/\//.test(href)) {
+      expect($a.attr("target")).to.eq("_blank");
+      expect($a.attr("rel") ?? "").to.contain("noopener");
+    }
+  });
 });

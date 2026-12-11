@@ -38,6 +38,8 @@ export type Project = {
   loop?: string;
   /** Notas del pentagrama que usa este proyecto (se encienden al enfocarlo). */
   notes: string[];
+  /** Adónde lleva el proyecto. Solo se pintan los que tienen dirección. */
+  links?: { case?: string; repo?: string; demo?: string };
 };
 
 export const projects: Project[] = [
@@ -49,6 +51,7 @@ export const projects: Project[] = [
     stack: ["Next.js", "TypeScript", "PostgreSQL / Supabase (RLS)", "n8n", "Azure / GCP", "WebdriverIO", "Appium"],
     image: "ybank",
     notes: ["PostgreSQL", "WebdriverIO", "Appium"],
+    links: { repo: siteConfig.projectLinks.ybank.repo, demo: siteConfig.projectLinks.ybank.demo },
   },
   {
     slug: "eikon",
@@ -96,7 +99,7 @@ const es = {
       `Back-End Engineer (.NET / Python) y QA Automation (SDET) en ${siteConfig.location}. Construyo el sistema y demuestro que aguanta.`,
   },
   skip: "Saltar al contenido",
-  nav: { work: "Trabajo", how: "Cómo trabajo", about: "Sobre mí", contact: "Contacto", automation: "Automatización", code: "Código", menu: "Menú", close: "Cerrar", section: "Sección", voices: "Leer como", silent: "en silencio para este enfoque", sound: "Sonido", soundOn: "sí", soundOff: "no", soundCta: "Activar sonido", wrapped: "Wrapped 2026" },
+  nav: { work: "Trabajo", how: "Cómo trabajo", about: "Sobre mí", contact: "Contacto", automation: "Automatización", code: "Código", menu: "Menú", close: "Cerrar", section: "Sección", voices: "Leer como", silent: "en silencio para este enfoque", sound: "Sonido", soundOn: "sí", soundOff: "no", soundCta: "Activar sonido", wrapped: "Wrapped 2026", extras: "Extras" },
   langSwitch: { label: "English", short: "EN", aria: "Ver el sitio en inglés" },
   hero: {
     eyebrow: `${siteConfig.roleTagline} · ${siteConfig.location}`,
@@ -119,8 +122,8 @@ const es = {
     relevant: "Relevante para este enfoque",
     solo: "Solo",
     ensemble: "Ensamble",
-    more: "Ver más",
-    less: "Ver menos",
+    links: { case: "Leer el caso", repo: "Ver el código", demo: "Abrir la app" },
+    external: "abre en otra pestaña",
     items: {
       ybank: {
         kind: "Proyecto personal",
@@ -278,7 +281,7 @@ const en: Dict = {
       `Back-End Engineer (.NET / Python) and QA Automation (SDET) based in ${siteConfig.location}. I build the system and prove it holds.`,
   },
   skip: "Skip to content",
-  nav: { work: "Work", how: "How I work", about: "About", contact: "Contact", automation: "Automation", code: "Code", menu: "Menu", close: "Close", section: "Section", voices: "Read as", silent: "silent for this focus", sound: "Sound", soundOn: "on", soundOff: "off", soundCta: "Turn sound on", wrapped: "Wrapped 2026" },
+  nav: { work: "Work", how: "How I work", about: "About", contact: "Contact", automation: "Automation", code: "Code", menu: "Menu", close: "Close", section: "Section", voices: "Read as", silent: "silent for this focus", sound: "Sound", soundOn: "on", soundOff: "off", soundCta: "Turn sound on", wrapped: "Wrapped 2026", extras: "Extras" },
   langSwitch: { label: "Español", short: "ES", aria: "View the site in Spanish" },
   hero: {
     eyebrow: `${siteConfig.roleTagline} · ${siteConfig.location}`,
@@ -301,8 +304,8 @@ const en: Dict = {
     relevant: "Relevant to this focus",
     solo: "Solo",
     ensemble: "Ensemble",
-    more: "Read more",
-    less: "Show less",
+    links: { case: "Read the case study", repo: "View the code", demo: "Open the app" },
+    external: "opens in a new tab",
     items: {
       ybank: {
         kind: "Personal project",

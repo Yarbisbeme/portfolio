@@ -458,7 +458,7 @@ export function HowIWork({ d, lang, tuning = null }: { d: Dictionary; lang: Loca
     <section id="como-trabajo" aria-labelledby="how-title" data-how-layout="pinned" className="bar-double surface-ink">
       {/* Unos 90svh de scroll por compás: espacio para entrar, tachar, cambiar de voz, leer y salir. */}
       <div ref={trackRef} style={{ height: `${100 + rowCount * 90}svh` }}>
-        <div className="sticky top-0 mx-auto flex h-[100svh] max-w-[90rem] flex-col items-center justify-between px-5 py-6 text-center sm:px-8 sm:py-10 lg:px-16 lg:py-14">
+        <div className="sticky top-[var(--header-h,0px)] mx-auto flex h-[calc(100svh-var(--header-h,0px))] max-w-[90rem] flex-col items-center justify-between px-5 py-6 text-center sm:px-8 sm:py-10 lg:px-16 lg:py-14">
           {header(true)}
 
           {/* Los bordes se desvanecen: un compás que entra o sale nunca aparece cortado en seco. */}

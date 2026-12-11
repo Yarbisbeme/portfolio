@@ -39,7 +39,6 @@ const grid = "grid gap-6 sm:gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg
 
 export function Work({ d }: { d: Dictionary }) {
   const { mode } = useMode();
-  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const sectionRef = useRef<HTMLElement>(null);
   const listRef = useRef<HTMLOListElement>(null);
   const flipState = useRef<Flip.FlipState | null>(null);
@@ -80,11 +79,6 @@ export function Work({ d }: { d: Dictionary }) {
     { scope: sectionRef },
   );
 
-  // "Ver más" en móvil cambia el alto de la lista: las animaciones de más abajo recalculan.
-  useEffect(() => {
-    const id = window.requestAnimationFrame(() => ScrollTrigger.refresh());
-    return () => window.cancelAnimationFrame(id);
-  }, [expanded]);
   const ordered = [...projects].sort((a, b) => {
     const ra = mode === "general" || a.modes.includes(mode) ? 0 : 1;
     const rb = mode === "general" || b.modes.includes(mode) ? 0 : 1;
@@ -100,7 +94,6 @@ export function Work({ d }: { d: Dictionary }) {
             const it = d.work.items[p.slug];
             const relevant = mode !== "general" && p.modes.includes(mode);
             const silent = mode !== "general" && !p.modes.includes(mode);
-            const isOpen = Boolean(expanded[p.slug]);
             return (
               <li key={p.slug} id={`trabajo-${p.slug}`} data-work={p.slug} data-silent={silent} className="scroll-mt-24 rule-bottom grid gap-4 py-6 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10 md:py-8">
                 <div data-curtain className="overflow-hidden">
@@ -129,30 +122,21 @@ export function Work({ d }: { d: Dictionary }) {
                     </em>
                   </h3>
                   {relevant ? <p className={`hidden font-mono text-xs uppercase tracking-[0.12em] sm:block ${mode === "qa" ? "text-verify" : "text-wine"}`}>{d.work.relevant}</p> : null}
-                  <p className={`max-w-[60ch] text-[0.9375rem] leading-relaxed md:text-base ${isOpen ? "" : "line-clamp-2 md:line-clamp-none"}`}>
+                  <p data-summary className="max-w-[60ch] text-[0.9375rem] leading-relaxed md:text-base">
                     {it.summary}
                   </p>
                   {it.note ? (
-                    <p className={`text-sm italic text-muted md:text-base ${isOpen ? "" : "hidden md:block"}`}>{it.note}</p>
+                    <p className="text-sm italic text-muted md:text-base">{it.note}</p>
                   ) : null}
-                  {isOpen ? (
-                    <ul className="flex flex-wrap gap-1.5 pt-1 md:hidden">
-                      {p.stack.map((tech) => (
-                        <li key={tech} className="bg-panel px-2.5 py-0.5 font-mono text-xs text-ink">
-                          {tech}
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
+                  <ul className="flex flex-wrap gap-1.5 pt-1 md:hidden">
+                    {p.stack.map((tech) => (
+                      <li key={tech} className="bg-panel px-2.5 py-0.5 font-mono text-xs text-ink">
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
                   <p className="hidden font-mono text-[0.8125rem] leading-relaxed text-muted md:block">{p.stack.join(" · ")}</p>
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    onClick={() => setExpanded((prev) => ({ ...prev, [p.slug]: !prev[p.slug] }))}
-                    className="inline-flex min-h-11 w-fit cursor-pointer items-center font-mono text-xs uppercase tracking-[0.08em] text-wine underline underline-offset-4 md:hidden"
-                  >
-                    {isOpen ? d.work.less : d.work.more}
-                  </button>
+                  <ProjectLinks links={p.links} labels={d.work.links} external={d.work.external} />
                 </div>
               </li>
             );
@@ -160,6 +144,45 @@ export function Work({ d }: { d: Dictionary }) {
         </ol>
       </div>
     </section>
+  );
+}
+
+/** Fila de acciones del proyecto: solo las que tienen dirección. Las externas abren aparte. */
+function ProjectLinks({
+  links,
+  labels,
+  external,
+}: {
+  links?: { case?: string; repo?: string; demo?: string };
+  labels: { case: string; repo: string; demo: string };
+  external: string;
+}) {
+  const items = (["case", "demo", "repo"] as const).filter((k) => links?.[k]).map((k) => [k, links![k]!] as const);
+  if (items.length === 0) return null;
+  return (
+    <ul data-project-links className="flex flex-wrap gap-x-6 gap-y-1 pt-1">
+      {items.map(([k, href]) => {
+        const out = /^https?:\/\//.test(href);
+        return (
+          <li key={k}>
+            <a
+              href={href}
+              data-project-link={k}
+              {...(out ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              className="inline-flex min-h-11 items-center gap-1.5 font-mono text-xs uppercase tracking-[0.08em] text-wine underline underline-offset-4 hover:text-ink"
+            >
+              {labels[k]}
+              {out ? (
+                <>
+                  <span aria-hidden="true">↗</span>
+                  <span className="sr-only"> ({external})</span>
+                </>
+              ) : null}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 

@@ -15,11 +15,14 @@ Feature: The whole page reads as one score
     When I follow the da capo
     Then I am back at the top of the score
 
-  Scenario: The focus travels with me in the header
-    When I read the score as "Back-End" from the header
-    Then the "verify" staff is silent
+  Scenario: The focus I pick stays with me down the page
+    Given I am on a desktop screen
+    When I read the portfolio as "Back-End"
+    And I scroll 1500 pixels down
+    Then the work "tmm" is silent
     And the selected focus is "backend"
     And the address keeps the focus "backend"
+    And the header is still at the top of the screen
 
   Scenario: Silent work stays readable and is announced
     When I read the portfolio as "QA"
