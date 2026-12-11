@@ -22,11 +22,11 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/ybank">): 
 }
 
 /** Captura real de la app, en su proporción, con marco fino sobre el papel. */
-function Screen({ name, w, h, alt, caption, priority }: { name: string; w: number; h: number; alt: string; caption: string; priority?: boolean }) {
+function Screen({ name, w, h, alt, caption, priority, shared }: { name: string; w: number; h: number; alt: string; caption: string; priority?: boolean; shared?: string }) {
   const srcset = (ext: string) => WIDTHS.map((x) => `/media/${name}-${x}.${ext} ${x}w`).join(", ");
   return (
     <figure className="m-0 flex flex-col gap-2" data-case-screen>
-      <div className="overflow-hidden border border-ink/15 bg-panel">
+      <div className="overflow-hidden border border-ink/15 bg-panel" style={shared ? { viewTransitionName: shared } : undefined}>
         <picture>
           <source type="image/avif" srcSet={srcset("avif")} sizes="(min-width: 1440px) 1300px, 100vw" />
           <source type="image/webp" srcSet={srcset("webp")} sizes="(min-width: 1440px) 1300px, 100vw" />
@@ -111,7 +111,7 @@ export default async function YBankCasePage({ params }: PageProps<"/[lang]/ybank
         </dl>
 
         <div className="mt-8 sm:mt-14">
-          <Screen {...first} priority />
+          <Screen {...first} priority shared="case-ybank" />
         </div>
 
         <section aria-labelledby="caso-problema" className="mt-14 grid gap-6 sm:mt-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
