@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Flip, MOTION_OK, ScrollTrigger, gsap, useGSAP } from "@/lib/motion";
-import { contact, projects, stackGroups, stackUsage, type Dictionary } from "@/content/site";
+import { contact, projects, stackGroups, stackUsage, type Dictionary, type Project } from "@/content/site";
 import { Media } from "./Media";
 import { NoteHead, Rehearsal, VoiceSign } from "./Score";
 import { Polyphony } from "./Polyphony";
@@ -85,10 +85,29 @@ export function Work({ d }: { d: Dictionary }) {
     return ra - rb;
   });
 
+  // Proyecto en pantalla: el que cruza una franja en el tercio superior de la ventana.
+  const [inView, setInView] = useState<string | null>(null);
+  useEffect(() => {
+    const items = listRef.current?.querySelectorAll<HTMLElement>("[data-work]");
+    if (!items?.length) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setInView((e.target as HTMLElement).dataset.work ?? null);
+      },
+      { rootMargin: "-35% 0px -60% 0px" },
+    );
+    items.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
   return (
     <section ref={sectionRef} id="trabajo" aria-labelledby="work-title" className="bar-double surface-panel section-y">
       <div className={`${wrap} ${grid}`}>
-        <SectionHead id="work-title" kicker={d.work.kicker} label={d.nav.section} title={d.work.title} intro={d.work.intro} hideIntroMobile />
+        {/* En escritorio la columna izquierda acompaña la lista: el título y un índice que marca el proyecto en pantalla. */}
+        <div className="flex flex-col gap-8 lg:sticky lg:top-[calc(var(--header-h,4rem)+2.5rem)] lg:self-start">
+          <SectionHead id="work-title" kicker={d.work.kicker} label={d.nav.section} title={d.work.title} intro={d.work.intro} hideIntroMobile />
+          <WorkIndex d={d} order={ordered.map((p) => p.slug)} active={inView} />
+        </div>
         <ol ref={listRef} className="rule-top">
           {ordered.map((p) => {
             const it = d.work.items[p.slug];
@@ -144,6 +163,40 @@ export function Work({ d }: { d: Dictionary }) {
         </ol>
       </div>
     </section>
+  );
+}
+
+/** Índice de Trabajo (solo escritorio): número, nombre y rol de cada proyecto; resalta el que está en pantalla. */
+function WorkIndex({ d, order, active }: { d: Dictionary; order: Project["slug"][]; active: string | null }) {
+  const { mode } = useMode();
+  return (
+    <nav aria-label={d.work.indexLabel} data-work-index className="hidden lg:block">
+      <ol className="rule-top">
+        {order.map((slug) => {
+          const p = projects.find((x) => x.slug === slug)!;
+          const on = active === slug;
+          const silent = mode !== "general" && !p.modes.includes(mode);
+          return (
+            <li key={slug} className="rule-bottom">
+              <a
+                href={`#trabajo-${slug}`}
+                aria-current={on ? "true" : undefined}
+                data-index-item={slug}
+                className={`group grid min-h-14 grid-cols-[2.5rem_minmax(0,1fr)] items-baseline py-2.5 no-underline transition-colors duration-300 hover:text-wine ${on ? "text-wine" : silent ? "text-muted" : "text-ink"}`}
+              >
+                <span className="font-mono text-sm">{p.num}</span>
+                <span>
+                  <span className={`relative block text-xl leading-tight transition-transform duration-300 ${on ? "translate-x-1 italic" : "group-hover:translate-x-1"}`}>
+                    {p.name}
+                  </span>
+                  <span className="block font-mono text-xs text-muted">{d.work.items[slug].role}</span>
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
   );
 }
 
@@ -308,8 +361,8 @@ export function Stack({ d }: { d: Dictionary }) {
                 {d.stack.groups[g.id]}
               </p>
               <ul className="mt-3 flex flex-wrap gap-1.5 font-mono text-xs">
-                {g.items.map((it) => (
-                  <li key={it} className="bg-panel px-2.5 py-1 text-ink">
+                {[...g.items].sort((a, b) => Number(!stackUsage[a]?.length) - Number(!stackUsage[b]?.length)).map((it) => (
+                  <li key={it} data-evidence={Boolean(stackUsage[it]?.length)} className={`bg-panel px-2.5 py-1 ${stackUsage[it]?.length ? "text-ink" : "text-muted"}`}>
                     {it}
                     <UsedIn tech={it} label={d.stack.usedIn} />
                   </li>
@@ -363,8 +416,8 @@ export function Stack({ d }: { d: Dictionary }) {
                 </dt>
                 <dd className="mt-4">
                   <ul className={`flex flex-wrap gap-1.5 font-mono text-sm transition-colors duration-300 lg:flex-col lg:gap-1.5 ${silent ? "text-muted" : "text-ink"}`}>
-                    {g.items.map((it) => (
-                      <li key={it} className="bg-panel px-2.5 py-1 lg:bg-transparent lg:p-0">
+                    {[...g.items].sort((a, b) => Number(!stackUsage[a]?.length) - Number(!stackUsage[b]?.length)).map((it) => (
+                      <li key={it} data-evidence={Boolean(stackUsage[it]?.length)} className={`bg-panel px-2.5 py-1 lg:bg-transparent lg:p-0 ${!silent && !stackUsage[it]?.length ? "text-muted" : ""}`}>
                         {it}
                         <UsedIn tech={it} label={d.stack.usedIn} />
                       </li>
@@ -386,7 +439,7 @@ export function About({ d, now }: { d: Dictionary; now: string }) {
   return (
     <section id="sobre-mi" aria-labelledby="about-title" className="bar-double section-y">
       <div className={`${wrap} ${grid}`}>
-        <div className="flex flex-col gap-5 sm:gap-8">
+        <div className="flex flex-col gap-5 sm:gap-8 lg:sticky lg:top-[calc(var(--header-h,4rem)+2.5rem)] lg:self-start">
           <SectionHead id="about-title" kicker={d.about.kicker} label={d.nav.section} title={d.about.title} />
           <Media name="retrato" ratio={1150 / 1600} alt={d.about.alt} sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 18rem" className="aspect-[23/32] w-full max-w-[18rem] border-l-[6px] border-wine md:max-w-none" />
         </div>
