@@ -28,7 +28,7 @@ export const siteConfig = {
   projectLinks: {
     ybank: {
       repo: read(process.env.NEXT_PUBLIC_YBANK_REPO_URL, ""),
-      demo: read(process.env.NEXT_PUBLIC_YBANK_DEMO_URL, ""),
+      demo: read(process.env.NEXT_PUBLIC_YBANK_DEMO_URL, "https://ybankapp.com"),
     },
   },
   copy: {
