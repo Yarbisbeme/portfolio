@@ -210,7 +210,7 @@ function RepeatSign({ side }: { side: "start" | "end" }) {
 const stackVoice = (id: string) => (id === "verify" || id === "observe" ? "verify" : "wine");
 
 /** Números romanos de los proyectos donde se usó una tecnología, enlazados a su ficha en Trabajo. */
-function UsedIn({ tech, label, muted }: { tech: string; label: string; muted: boolean }) {
+function UsedIn({ tech, label }: { tech: string; label: string }) {
   const used = stackUsage[tech];
   if (!used?.length) return null;
   return (
@@ -311,7 +311,7 @@ export function Stack({ d }: { d: Dictionary }) {
                 {g.items.map((it) => (
                   <li key={it} className="bg-panel px-2.5 py-1 text-ink">
                     {it}
-                    <UsedIn tech={it} label={d.stack.usedIn} muted={false} />
+                    <UsedIn tech={it} label={d.stack.usedIn} />
                   </li>
                 ))}
               </ul>
@@ -366,7 +366,7 @@ export function Stack({ d }: { d: Dictionary }) {
                     {g.items.map((it) => (
                       <li key={it} className="bg-panel px-2.5 py-1 lg:bg-transparent lg:p-0">
                         {it}
-                        <UsedIn tech={it} label={d.stack.usedIn} muted={silent} />
+                        <UsedIn tech={it} label={d.stack.usedIn} />
                       </li>
                     ))}
                   </ul>
