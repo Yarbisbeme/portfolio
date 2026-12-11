@@ -14,6 +14,8 @@ Given("I open the portfolio in {string}", (lang: Lang) => home.visit(lang));
 
 Given("I open the portfolio in {string} with the focus {string}", (lang: Lang, focus: Focus) => home.visit(lang, focus));
 
+Given("I open the portfolio in {string} at the section {string}", (lang: Lang, hash: string) => home.visit(lang, undefined, hash));
+
 Given("the visitor prefers reduced motion", () => {
   cy.wrap(
     Cypress.automation("remote:debugger:protocol", {
@@ -699,5 +701,34 @@ Then("every project link that leaves the site opens safely", () => {
       expect($a.attr("target")).to.eq("_blank");
       expect($a.attr("rel") ?? "").to.contain("noopener");
     }
+  });
+});
+
+// ── 13 · Sistema de voces ─────────────────────────────────────────────────
+Then("the stack column {string} sounds in the {string} voice", (id: string, voice: string) => {
+  home.stackColumn(id).should("have.attr", "data-voice", voice);
+});
+
+Then("the stack says {string} was used in {string}", (tech: string, slugs: string) => {
+  cy.viewport(1440, 900);
+  home.stackUsage(tech).should("eq", slugs);
+});
+
+Then("every note head of the tuning staff is at least {int} pixels tall", (px: number) => {
+  cy.viewport(1440, 900);
+  cy.get("[data-tuning]").first().scrollIntoView({ offset: { top: -200, left: 0 } });
+  cy.get("[data-tuning] svg").should(($svgs) => {
+    const heads = [...$svgs]
+      .filter((s) => s.getBoundingClientRect().width > 0)
+      .flatMap((s) => Array.from(s.querySelectorAll("[data-tuning-note] ellipse")));
+    expect(heads.length).to.be.greaterThan(0);
+    heads.forEach((h) => expect(h.getBoundingClientRect().height).to.be.at.least(px));
+  });
+});
+
+Then("the double bar of {string} is fully drawn", (id: string) => {
+  cy.get(`#${id}.bar-double`).should(($s) => {
+    const win = $s[0].ownerDocument.defaultView!;
+    expect(win.getComputedStyle($s[0]).getPropertyValue("--bar").trim()).to.eq("100%");
   });
 });

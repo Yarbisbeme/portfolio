@@ -12,9 +12,9 @@ const GRAND = "[data-grand-staff]";
 const focusLabel: Record<string, Focus> = { General: "general", "Back-End": "backend", QA: "qa" };
 
 export class HomePage {
-  visit(lang: Lang, focus?: Focus) {
+  visit(lang: Lang, focus?: Focus, hash = "") {
     const query = focus && focus !== "general" ? `?enfoque=${focus}` : "";
-    cy.visit(`/${lang}/${query}`);
+    cy.visit(`/${lang}/${query}${hash ? `#${hash}` : ""}`);
     cy.get("h1").should("be.visible");
     // La página está lista cuando el hero terminó su entrada (o no la tuvo: movimiento reducido).
     cy.get("html.motion-ready", { timeout: 8000 }).should("not.have.attr", "data-intro", "running");
@@ -124,6 +124,15 @@ export class HomePage {
 
   workSummaries() {
     return cy.get("[data-work] [data-summary]");
+  }
+
+  stackColumn(id: string) {
+    return cy.get(`[data-stack="${id}"]`);
+  }
+
+  /** Proyectos (por slug) que la columna del Stack atribuye a una tecnología. */
+  stackUsage(tech: string) {
+    return cy.get("[data-stack-grid] li").contains(tech).closest("li").find("[data-used-in]").invoke("attr", "data-used-in");
   }
 
   projectLinks() {

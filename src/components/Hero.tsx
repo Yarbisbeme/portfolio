@@ -274,7 +274,7 @@ export function Hero({ d }: { d: Dictionary }) {
                 { name: "Build", on: buildOn },
                 { name: "Verify", on: verifyOn },
               ].map((v) => (
-                <span key={v.name} data-voice-name className={`text-xl italic transition-colors duration-300 xs:text-2xl lg:text-3xl ${lit ? "text-ink" : v.on ? "text-ink" : "text-muted"}`}>
+                <span key={v.name} data-voice-name className={`text-xl italic transition-colors duration-300 xs:text-2xl ${lit ? "text-ink" : v.on ? "text-ink" : "text-muted"}`}>
                   <span aria-hidden="true" className="xs:hidden">
                     {v.name[0]}.
                   </span>
@@ -301,7 +301,7 @@ export function Hero({ d }: { d: Dictionary }) {
           </figure>
           <SoundHint d={d} />
 
-          <div data-intro="selector" className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6 lg:mt-auto">
+          <div data-intro="selector" className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
             <span id="listen-label" className="sr-only sm:not-sr-only sm:kicker">{d.hero.listen}</span>
             <div role="group" aria-labelledby="listen-label" className="grid grid-cols-3 rule-top rule-bottom sm:flex">
               {modes.map((m: Mode, i) => {

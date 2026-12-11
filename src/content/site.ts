@@ -84,6 +84,34 @@ export const projects: Project[] = [
   },
 ];
 
+/**
+ * En qué proyecto se usó cada tecnología del Stack (sale del stack de cada proyecto).
+ * Las que no aparecen aquí son herramientas de trabajo sin un proyecto público que las muestre.
+ */
+export const stackUsage: Partial<Record<string, Project["slug"][]>> = {
+  "C#": ["eikon", "los-hidalgos"],
+  ".NET Core": ["eikon"],
+  "ASP.NET": ["los-hidalgos"],
+  "Python (FastAPI)": ["eikon"],
+  TypeScript: ["ybank"],
+  "Next.js": ["ybank"],
+  "SQL Server (T-SQL)": ["eikon", "los-hidalgos"],
+  PostgreSQL: ["ybank"],
+  "Dynamics 365": ["los-hidalgos"],
+  Playwright: ["eikon"],
+  WebdriverIO: ["ybank", "tmm"],
+  Appium: ["ybank", "tmm"],
+  "Cucumber (BDD)": ["tmm"],
+  xUnit: ["eikon"],
+  "Jira · Zephyr · AIO Tests": ["tmm"],
+  "Azure DevOps": ["tmm"],
+  Azure: ["ybank"],
+  GCP: ["ybank"],
+  "SigNoz (APM)": ["tmm"],
+  n8n: ["ybank"],
+  "Power Automate": ["los-hidalgos"],
+};
+
 export const stackGroups = [
   { id: "build", modes: ["backend"], items: ["C#", ".NET Core", "ASP.NET", "Python (FastAPI)", "TypeScript", "Next.js"] },
   { id: "data", modes: ["backend"], items: ["SQL Server (T-SQL)", "PostgreSQL", "REST / SOAP", "Swagger / OpenAPI", "Postman", "Dynamics 365"] },
@@ -185,6 +213,8 @@ const es = {
     title: "Stack por función",
     other: "Ver el resto del stack",
     repeat: "Las cuatro funciones se repiten en cada proyecto",
+    usedIn: "Usado en",
+    legend: "I–IV: el proyecto de Trabajo donde lo usé.",
     groups: { build: "Build", data: "Datos y APIs", verify: "Verify", observe: "Automatizar y observar" } as Record<string, string>,
   },
   about: {
@@ -367,6 +397,8 @@ const en: Dict = {
     title: "Stack by function",
     other: "See rest of stack",
     repeat: "The four functions repeat in every project",
+    usedIn: "Used in",
+    legend: "I–IV: the project in Work where I used it.",
     groups: { build: "Build", data: "Data & APIs", verify: "Verify", observe: "Automate & Observe" },
   },
   about: {
