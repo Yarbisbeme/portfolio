@@ -342,7 +342,7 @@ export function Hero({ d }: { d: Dictionary }) {
                       name={p.heroImage ?? p.image}
                       loop={p.loop}
                       play={shown}
-                      alt={shown ? d.work.items[p.slug].alt : ""}
+                      alt={shown ? (p.heroImage && d.work.items[p.slug].heroAlt) || d.work.items[p.slug].alt : ""}
                       priority={i === 0}
                       sizes="(min-width: 1024px) 30vw, 100vw"
                       className="h-full w-full"

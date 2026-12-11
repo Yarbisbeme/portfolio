@@ -160,6 +160,7 @@ const es = {
         period: "Proyecto personal",
         summary: "App de finanzas personales en pesos y dólares: cuentas, tarjetas de crédito en dos monedas y el impuesto DGII calculado al centavo. La diseño, la construyo y la pruebo yo, de las funciones SQL a las pruebas punta a punta.",
         alt: "Panel de inicio de YBank en modo oscuro: saldo total en pesos, abanico de tarjetas de crédito, gasto del mes frente a noviembre y uso del crédito.",
+        heroAlt: "Carrusel «Tus tarjetas» de YBank en modo claro: la cuenta Efectivo al frente con DOP 3,001.00 y, detrás, una tarjeta de crédito, una de inversión y una corriente.",
       },
       eikon: {
         kind: "Eikôn",
@@ -183,7 +184,7 @@ const es = {
         summary: "APIs REST en ASP.NET y EF Core sobre SQL Server. Validación funcional y UAT en Microsoft Dynamics 365 Business Central, con automatizaciones en Power Automate.",
         alt: "Bodegón: bloc de formularios con un clip de latón y un sello de goma con mango color vino.",
       },
-    } as Record<Project["slug"], { kind: string; role: string; period: string; note?: string; summary: string; alt: string }>,
+    } as Record<Project["slug"], { kind: string; role: string; period: string; note?: string; summary: string; alt: string; heroAlt?: string }>,
   },
   how: {
     kicker: "B",
@@ -389,6 +390,7 @@ const en: Dict = {
         period: "Personal project",
         summary: "A personal finance app in Dominican pesos and US dollars: accounts, dual-currency credit cards and the DGII tax calculated to the cent. I design it, build it and test it, from the SQL functions to end-to-end tests.",
         alt: "YBank home dashboard in dark mode: total balance in pesos, a fan of credit cards, this month's spending against November and credit usage.",
+        heroAlt: "YBank's «Tus tarjetas» carousel in light mode: the Efectivo account in front showing DOP 3,001.00, with a credit card, an investment account and a checking account behind it.",
       },
       eikon: {
         kind: "Eikôn",
