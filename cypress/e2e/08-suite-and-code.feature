@@ -5,6 +5,7 @@ Feature: The suite and the code are part of the score too
 
   Scenario: The playhead follows the step I choose
     Given I open the suite page in "es"
+    When I choose the scenario "Back-End focus silences the Verify staff"
     Then the playhead is on step 1
     When I go to the next step
     Then the playhead is on step 2
@@ -20,3 +21,7 @@ Feature: The suite and the code are part of the score too
       | suite | en   |
       | code  | es   |
       | code  | en   |
+
+  Scenario: A failing scenario opens on the step that failed
+    Given I open the suite page in "es"
+    Then the player opens on the failing step of the first red scenario, if there is one

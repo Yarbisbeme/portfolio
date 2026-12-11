@@ -22,14 +22,18 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/ybank">): 
 }
 
 /** Captura real de la app, en su proporción, con marco fino sobre el papel. */
-function Screen({ name, w, h, alt, caption, priority, shared }: { name: string; w: number; h: number; alt: string; caption: string; priority?: boolean; shared?: string }) {
+function Screen({ name, w, h, alt, caption, priority, shared, small, sizes = "(min-width: 1440px) 1300px, 100vw" }: { name: string; w: number; h: number; alt: string; caption: string; priority?: boolean; shared?: string; small?: string; sizes?: string }) {
   const srcset = (ext: string) => WIDTHS.map((x) => `/media/${name}-${x}.${ext} ${x}w`).join(", ");
+  // En móvil, una captura muy apaisada queda ilegible: `small` es un recorte 4:3 de la misma pantalla.
+  const smallSet = (ext: string) => [640, 1024].map((x) => `/media/${small}-${x}.${ext} ${x}w`).join(", ");
   return (
     <figure className="m-0 flex flex-col gap-2" data-case-screen>
       <div className="overflow-hidden border border-ink/15 bg-panel" style={shared ? { viewTransitionName: shared } : undefined}>
         <picture>
-          <source type="image/avif" srcSet={srcset("avif")} sizes="(min-width: 1440px) 1300px, 100vw" />
-          <source type="image/webp" srcSet={srcset("webp")} sizes="(min-width: 1440px) 1300px, 100vw" />
+          {small ? <source media="(max-width: 767px)" type="image/avif" srcSet={smallSet("avif")} sizes="100vw" /> : null}
+          {small ? <source media="(max-width: 767px)" type="image/webp" srcSet={smallSet("webp")} sizes="100vw" /> : null}
+          <source type="image/avif" srcSet={srcset("avif")} sizes={sizes} />
+          <source type="image/webp" srcSet={srcset("webp")} sizes={sizes} />
           <img
             src={`/media/${name}-1024.webp`}
             alt={alt}
@@ -81,25 +85,33 @@ export default async function YBankCasePage({ params }: PageProps<"/[lang]/ybank
             ← {t.back}
           </a>
         </p>
-        <p className="kicker mt-2">{t.kicker}</p>
-        <h1 className="mt-3 text-4xl font-normal leading-[1.04] tracking-[-0.015em] sm:mt-4 sm:text-6xl lg:text-[5rem]">{t.title}</h1>
-        <p className="mt-4 max-w-[52ch] text-lg leading-relaxed sm:mt-6 sm:text-2xl">{t.lead}</p>
+        {/* En escritorio, el texto y la portada de la app comparten la primera pantalla. */}
+        <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
+          <div>
+            <p className="kicker mt-2">{t.kicker}</p>
+            <h1 className="mt-3 text-4xl font-normal leading-[1.04] tracking-[-0.015em] sm:mt-4 sm:text-6xl lg:text-[5rem]">{t.title}</h1>
+            <p className="mt-4 max-w-[52ch] text-lg leading-relaxed sm:mt-6 sm:text-2xl lg:text-xl">{t.lead}</p>
 
-        <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-1">
-          {demo ? (
-            <li>
-              <ExternalLink href={demo} label={t.links.demo} external={d.work.external} />
-            </li>
-          ) : null}
-          {repo ? (
-            <li>
-              <ExternalLink href={repo} label={t.links.repo} external={d.work.external} />
-            </li>
-          ) : null}
-          <li>
-            <ExternalLink href={REPORT_URL} label={t.links.report} external={d.work.external} />
-          </li>
-        </ul>
+            <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-1">
+              {demo ? (
+                <li>
+                  <ExternalLink href={demo} label={t.links.demo} external={d.work.external} />
+                </li>
+              ) : null}
+              {repo ? (
+                <li>
+                  <ExternalLink href={repo} label={t.links.repo} external={d.work.external} />
+                </li>
+              ) : null}
+              <li>
+                <ExternalLink href={REPORT_URL} label={t.links.report} external={d.work.external} />
+              </li>
+            </ul>
+          </div>
+          <div className="lg:pt-6">
+            <Screen {...first} priority shared="case-ybank" small="ybank-case-hero-sm" sizes="(min-width: 1440px) 760px, (min-width: 1024px) 56vw, 100vw" />
+          </div>
+        </div>
 
         <dl className="rule-top rule-bottom mt-6 grid grid-cols-1 gap-x-8 sm:mt-10 sm:grid-cols-2 lg:grid-cols-4" data-case-facts>
           {t.facts.map(([k, v]) => (
@@ -109,10 +121,6 @@ export default async function YBankCasePage({ params }: PageProps<"/[lang]/ybank
             </div>
           ))}
         </dl>
-
-        <div className="mt-8 sm:mt-14">
-          <Screen {...first} priority shared="case-ybank" />
-        </div>
 
         <section aria-labelledby="caso-problema" className="mt-14 grid gap-6 sm:mt-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
           <h2 id="caso-problema" className={h2}>
@@ -142,6 +150,20 @@ export default async function YBankCasePage({ params }: PageProps<"/[lang]/ybank
               </li>
             ))}
           </ol>
+        </section>
+
+        <section aria-labelledby="caso-dentro" className="mt-14 sm:mt-24" data-case-inside>
+          <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
+            <h2 id="caso-dentro" className={h2}>
+              {t.insideTitle}
+            </h2>
+            <p data-lines className="max-w-[62ch] text-base leading-relaxed sm:text-xl">
+              {t.insideBody}
+            </p>
+          </div>
+          <div className="mt-6 sm:mt-10">
+            <Screen {...t.panel} />
+          </div>
         </section>
 
         <div className="mt-10 grid gap-10 sm:mt-16 lg:grid-cols-2 lg:gap-8">

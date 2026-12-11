@@ -278,6 +278,10 @@ const es = {
     status: { passed: "pasó", failed: "falló", skipped: "omitido", pending: "pendiente", undefined: "sin definir", ambiguous: "ambiguo" } as Record<string, string>,
     readCode: "Leer el código de la suite",
     back: "Volver al portafolio",
+    // Texto plano con {n}, {ran} y {written}: el diccionario llega a componentes de cliente y no admite funciones.
+    failingOne: "Un escenario quedó en rojo. Abajo se abre en el paso que falló, con su error.",
+    failingMany: "{n} escenarios quedaron en rojo. Abajo se abre el primero en el paso que falló, con su error.",
+    staleNote: "Esta ejecución cubre {ran} de los {written} archivos de pruebas: los demás se escribieron después y aparecen en la próxima.",
   },
   dev: {
     title: "Código",
@@ -288,6 +292,9 @@ const es = {
     loading: "Cargando…",
     error: "No se pudo cargar el archivo.",
     github: "Repositorio en GitHub",
+    copy: "Copiar",
+    copied: "Copiado",
+    viewOnGithub: "Ver en GitHub",
     back: "Volver al portafolio",
   },
   caseYbank: {
@@ -329,7 +336,10 @@ const es = {
       { name: "ybank-case-receipt", w: 2560, h: 1196, caption: "Comprobante con el impuesto DGII desglosado al centavo.", alt: "Comprobante de una transferencia a tercera persona de DOP 20,030.00, con DOP 20,000.00 transferidos y DOP 30.00 de impuesto DGII." },
       { name: "ybank-case-mobile", w: 2880, h: 1720, caption: "En móvil: portada, comprobante e inicio de sesión.", alt: "Tres pantallas móviles de YBank: la portada con las tarjetas, la sección «Lo que ya hace» con un comprobante y el inicio de sesión." },
     ],
-    note: "Capturas con datos de ejemplo, tomadas de la documentación pública del proyecto.",
+    note: "La portada, el diseñador, el comprobante y las pantallas móviles usan datos de ejemplo de la documentación pública del proyecto. El panel de inicio es de mi propia cuenta.",
+    insideTitle: "Dentro de la app",
+    insideBody: "Así se ve el inicio de mi propia cuenta: las tarjetas en abanico y, al lado, el resumen del mes con lo que entró, lo que salió y lo que moví entre cuentas, comparado con el mes anterior.",
+    panel: { name: "ybank-case-panel", w: 1440, h: 525, caption: "Panel de inicio en modo claro, en mi cuenta.", alt: "Panel de inicio de YBank en modo claro: el carrusel «Tus tarjetas» con la cuenta Efectivo al frente y, a la derecha, el resumen de diciembre con ingresos, gastos 92 % por debajo de noviembre y traspasos entre cuentas." },
   },
   contact: {
     kicker: "Coda",
@@ -508,6 +518,9 @@ const en: Dict = {
     status: { passed: "passed", failed: "failed", skipped: "skipped", pending: "pending", undefined: "undefined", ambiguous: "ambiguous" },
     readCode: "Read the suite's code",
     back: "Back to the portfolio",
+    failingOne: "One scenario is failing. Below it opens on the step that failed, with its error.",
+    failingMany: "{n} scenarios are failing. Below the first one opens on the step that failed, with its error.",
+    staleNote: "This run covers {ran} of the {written} test files: the rest were written later and show up in the next one.",
   },
   dev: {
     title: "Code",
@@ -518,6 +531,9 @@ const en: Dict = {
     loading: "Loading…",
     error: "The file could not be loaded.",
     github: "Repository on GitHub",
+    copy: "Copy",
+    copied: "Copied",
+    viewOnGithub: "View on GitHub",
     back: "Back to the portfolio",
   },
   caseYbank: {
@@ -559,7 +575,10 @@ const en: Dict = {
       { name: "ybank-case-receipt", w: 2560, h: 1196, caption: "Receipt with the DGII tax broken down to the cent.", alt: "Receipt for a DOP 20,030.00 transfer to another person: DOP 20,000.00 transferred and DOP 30.00 of DGII tax." },
       { name: "ybank-case-mobile", w: 2880, h: 1720, caption: "On mobile: landing page, receipt and sign-in.", alt: "Three YBank mobile screens: the landing page with cards, the «Lo que ya hace» section with a receipt, and the sign-in screen." },
     ],
-    note: "Screenshots with sample data, taken from the project's public documentation.",
+    note: "The landing page, designer, receipt and mobile screens use sample data from the project's public documentation. The home dashboard is from my own account.",
+    insideTitle: "Inside the app",
+    insideBody: "This is the home screen of my own account: the cards in a fan and, next to them, the month's summary of what came in, what went out and what I moved between accounts, compared with the month before.",
+    panel: { name: "ybank-case-panel", w: 1440, h: 525, caption: "Home dashboard in light mode, on my account.", alt: "YBank home dashboard in light mode: the «Tus tarjetas» carousel with the Efectivo account in front and, on the right, December's summary with income, spending 92% below November and transfers between accounts." },
   },
   contact: {
     kicker: "Coda",

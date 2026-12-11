@@ -90,7 +90,7 @@ const es: WrappedCopy = {
     title: "No fue un año de mantenimiento. Fue un refactor de carrera.",
     items: [
       { title: "Ascenso desbloqueado", body: "En Eikôn pasaste de soporte e implementación de ERP a Web & Back-End .NET Developer." },
-      { title: "Modo doble hilo", body: "En paralelo, QA en TMM: suites E2E con Cypress y servicios vigilados con SigNoz." },
+      { title: "Modo doble hilo", body: "En paralelo, QA en TMM: automatización con WebdriverIO, Appium y Cucumber, y servicios vigilados con SigNoz." },
       { title: "Misión académica cumplida", body: "Pensum de Desarrollo de Software completo en el ITLA, con la mira puesta en ingeniería." },
     ],
   },
@@ -126,7 +126,7 @@ const es: WrappedCopy = {
     list: [
       { name: "Back-End & Legacy", items: ["C#", ".NET", "Blazor", "ASP.NET", "SQL Server", "Python · FastAPI", "Visual FoxPro"] },
       { name: "Front-End & Mobile", items: ["TypeScript", "Next.js", "Tailwind CSS", "Flutter · Dart"] },
-      { name: "QA & Observabilidad", items: ["Cypress", "Cucumber", "Playwright", "Postman", "SigNoz", "GitHub Actions"] },
+      { name: "QA & Observabilidad", items: ["Cypress", "WebdriverIO", "Appium", "Cucumber", "Playwright", "Postman", "SigNoz", "GitHub Actions"] },
       { name: "IA & Automatización", items: ["n8n", "Supabase", "Scikit-Learn", "Coding Agents", "MCP"] },
     ],
   },
@@ -194,7 +194,7 @@ const en: WrappedCopy = {
     title: "Not a maintenance year. A full career refactor.",
     items: [
       { title: "Promotion unlocked", body: "At Eikôn you went from ERP support and rollout to Web & Back-End .NET Developer." },
-      { title: "Dual-thread mode", body: "In parallel, QA at TMM: E2E suites in Cypress and services watched with SigNoz." },
+      { title: "Dual-thread mode", body: "In parallel, QA at TMM: automation with WebdriverIO, Appium and Cucumber, and services watched with SigNoz." },
       { title: "Academic quest complete", body: "Finished the Software Development curriculum at ITLA, with engineering as the next target." },
     ],
   },
@@ -230,7 +230,7 @@ const en: WrappedCopy = {
     list: [
       { name: "Back-End & Legacy", items: ["C#", ".NET", "Blazor", "ASP.NET", "SQL Server", "Python · FastAPI", "Visual FoxPro"] },
       { name: "Front-End & Mobile", items: ["TypeScript", "Next.js", "Tailwind CSS", "Flutter · Dart"] },
-      { name: "QA & Observability", items: ["Cypress", "Cucumber", "Playwright", "Postman", "SigNoz", "GitHub Actions"] },
+      { name: "QA & Observability", items: ["Cypress", "WebdriverIO", "Appium", "Cucumber", "Playwright", "Postman", "SigNoz", "GitHub Actions"] },
       { name: "AI & Automation", items: ["n8n", "Supabase", "Scikit-Learn", "Coding Agents", "MCP"] },
     ],
   },
