@@ -27,7 +27,7 @@ export const siteConfig = {
   /** Enlaces de los proyectos propios; vacíos no se muestran. */
   projectLinks: {
     ybank: {
-      repo: read(process.env.NEXT_PUBLIC_YBANK_REPO_URL, ""),
+      repo: read(process.env.NEXT_PUBLIC_YBANK_REPO_URL, "https://github.com/Yarbisbeme/ybank-v2"),
       demo: read(process.env.NEXT_PUBLIC_YBANK_DEMO_URL, "https://ybankapp.com"),
     },
   },

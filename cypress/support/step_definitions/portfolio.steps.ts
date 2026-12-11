@@ -325,7 +325,7 @@ Then("every cliché I passed is struck through", () => {
 });
 
 // ── 08 · /automation y /dev ───────────────────────────────────────────────
-const pagePath: Record<string, string> = { suite: "automation", code: "dev" };
+const pagePath: Record<string, string> = { suite: "automation", code: "dev", ybank: "ybank" };
 
 Given("I open the {word} page in {string}", (page: string, lang: string) => {
   cy.visit(`/${lang}/${pagePath[page]}/`);
@@ -731,4 +731,48 @@ Then("the double bar of {string} is fully drawn", (id: string) => {
     const win = $s[0].ownerDocument.defaultView!;
     expect(win.getComputedStyle($s[0]).getPropertyValue("--bar").trim()).to.eq("100%");
   });
+});
+
+When("I follow the case study link of {string}", (slug: string) => {
+  cy.get(`#trabajo-${slug} [data-project-link="case"]`).click();
+});
+
+Then("I am on the {string} case study", (slug: string) => {
+  cy.location("pathname").should("match", new RegExp(`/${slug}/$`));
+  cy.get(`main[data-case="${slug}"] h1`).should("be.visible");
+});
+
+Then("every screenshot of the case has a description", () => {
+  cy.get("[data-case-screen] img").should("have.length.at.least", 4).each(($img) => {
+    expect(($img.attr("alt") ?? "").trim().length, "alt").to.be.greaterThan(20);
+  });
+});
+
+Then("every link that leaves the case opens safely", () => {
+  cy.get("[data-case-link]").should("have.length.at.least", 2).each(($a) => {
+    expect($a.attr("target")).to.eq("_blank");
+    expect($a.attr("rel") ?? "").to.contain("noopener");
+  });
+});
+
+Then("the case explains how it is tested with {string}", (csv: string) => {
+  const tools = csv.split(",").map((s) => s.trim());
+  cy.get("[data-case-tests]").within(() => tools.forEach((t) => cy.contains("dt", t)));
+});
+
+Then("the work image of {string} is a real screenshot", (slug: string) => {
+  cy.get(`#trabajo-${slug} img`).first().should("have.attr", "alt").and("not.match", /^(Bodegón|Still life)/);
+});
+
+Then("each role in the career appears once on screen", () => {
+  cy.get("[data-timeline]").should(($ol) => {
+    const win = $ol[0].ownerDocument.defaultView!;
+    // La lista queda para lectores de pantalla: su caja es de 1 px y recorta lo que tiene dentro.
+    const wrap = $ol.parent()[0];
+    const box = wrap.getBoundingClientRect();
+    expect(box.width * box.height, "visible area of the list").to.be.lessThan(4);
+    expect(win.getComputedStyle(wrap).overflow).to.eq("hidden");
+  });
+  cy.get("[data-polyphony] figcaption").should("be.visible");
+  cy.get("[data-polyphony-hint]").should("be.visible");
 });

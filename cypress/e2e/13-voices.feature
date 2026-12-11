@@ -17,7 +17,8 @@ Feature: Every part of the page speaks with the same two voices
       | observe | verify |
 
   Scenario: The stack says where each tool was used
-    Then the stack says "WebdriverIO" was used in "ybank,tmm"
+    Then the stack says "WebdriverIO" was used in "tmm"
+    And the stack says "Playwright" was used in "ybank,eikon"
     And the stack says "SQL Server (T-SQL)" was used in "eikon,los-hidalgos"
 
   Scenario: The tuning staff is readable on a desktop screen
