@@ -339,7 +339,7 @@ export function Hero({ d }: { d: Dictionary }) {
                     className={`absolute inset-0 transition-[opacity,transform] duration-700 ease-out motion-reduce:transition-none ${shown ? "scale-100 opacity-100" : "scale-[1.03] opacity-0"}`}
                   >
                     <Media
-                      name={p.image}
+                      name={p.heroImage ?? p.image}
                       loop={p.loop}
                       play={shown}
                       alt={shown ? d.work.items[p.slug].alt : ""}

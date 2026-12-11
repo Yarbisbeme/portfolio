@@ -35,6 +35,8 @@ export type Project = {
   modes: Mode[];
   stack: string[];
   image: string;
+  /** Recorte más cerrado para la vista previa pequeña del hero (si no, se usa `image`). */
+  heroImage?: string;
   loop?: string;
   /** Notas del pentagrama que usa este proyecto (se encienden al enfocarlo). */
   notes: string[];
@@ -50,6 +52,7 @@ export const projects: Project[] = [
     modes: ["backend", "qa"],
     stack: ["Next.js", "TypeScript", "PostgreSQL / Supabase (RLS)", "Cloudflare Workers", "Vitest", "Playwright"],
     image: "ybank",
+    heroImage: "ybank-hero",
     notes: ["PostgreSQL", "Playwright"],
     links: { case: "ybank/", repo: siteConfig.projectLinks.ybank.repo, demo: siteConfig.projectLinks.ybank.demo },
   },
@@ -144,6 +147,7 @@ const es = {
     kicker: "A",
     title: "Trabajo",
     intro: "Un proyecto propio y tres equipos. En los de empresa cuento mi rol, el stack y las prácticas; el producto es de ellos.",
+    indexLabel: "Índice de proyectos",
     relevant: "Relevante para este enfoque",
     solo: "Solo",
     ensemble: "Ensamble",
@@ -211,7 +215,7 @@ const es = {
     other: "Ver el resto del stack",
     repeat: "Las cuatro funciones se repiten en cada proyecto",
     usedIn: "Usado en",
-    legend: "I–IV: el proyecto de Trabajo donde lo usé.",
+    legend: "I–IV: el proyecto de Trabajo donde lo usé. En gris, lo que manejo fuera de estos proyectos.",
     groups: { build: "Build", data: "Datos y APIs", verify: "Verify", observe: "Automatizar y observar" } as Record<string, string>,
   },
   about: {
@@ -372,6 +376,7 @@ const en: Dict = {
     kicker: "A",
     title: "Work",
     intro: "One project of my own and three teams. For company work I describe my role, stack and practices; the product is theirs.",
+    indexLabel: "Project index",
     relevant: "Relevant to this focus",
     solo: "Solo",
     ensemble: "Ensemble",
@@ -439,7 +444,7 @@ const en: Dict = {
     other: "See rest of stack",
     repeat: "The four functions repeat in every project",
     usedIn: "Used in",
-    legend: "I–IV: the project in Work where I used it.",
+    legend: "I–IV: the project in Work where I used it. In grey, what I use outside these projects.",
     groups: { build: "Build", data: "Data & APIs", verify: "Verify", observe: "Automate & Observe" },
   },
   about: {
