@@ -282,6 +282,9 @@ export function HowIWork({ d, lang, tuning = null }: { d: Dictionary; lang: Loca
           trigger: li,
           start: "center bottom",
           end: "center 30%",
+          // Sin `scrub`, ScrollTrigger trata el disparador como un interruptor y solo llama a
+          // onUpdate al entrar o salir: el progreso quedaba congelado y el cliché sin tachar.
+          scrub: true,
           onUpdate: (self) => {
             progress[i] = self.progress;
             render();
@@ -330,7 +333,7 @@ export function HowIWork({ d, lang, tuning = null }: { d: Dictionary; lang: Loca
       <h2 id="how-title" className={`text-4xl font-normal leading-none xs:text-[2.625rem] sm:text-5xl lg:text-6xl ${pinned ? "mt-2 sm:mt-3 lg:mt-4" : "mt-4"}`}>
         {d.how.title}
       </h2>
-      <p className={`mt-3 text-base text-muted sm:text-lg lg:mt-4 ${pinned ? "hidden sm:block" : ""}`}>{d.how.intro}</p>
+      <p data-lines className={`mt-3 text-base text-muted sm:text-lg lg:mt-4 ${pinned ? "hidden sm:block" : ""}`}>{d.how.intro}</p>
     </header>
   );
 

@@ -23,7 +23,15 @@ type Props = {
  */
 export function Media({ name, alt, loop, sizes = "(min-width: 1024px) 33vw, 100vw", priority, className = "", play = true, ratio = 4 / 3 }: Props) {
   const ref = useRef<HTMLDivElement>(null);
+  const imgRef = useRef<HTMLImageElement>(null);
   const [playVideo, setPlayVideo] = useState(false);
+
+  // La imagen aparece fundida sobre el color del panel cuando termina de cargar, en lugar de
+  // pintarse a trozos. Si ya estaba en caché al hidratar, se marca enseguida.
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img?.complete) img.dataset.loaded = "true";
+  }, []);
 
   useEffect(() => {
     if (!loop || !ref.current) return;
@@ -50,6 +58,11 @@ export function Media({ name, alt, loop, sizes = "(min-width: 1024px) 33vw, 100v
         <source type="image/avif" srcSet={srcset("avif")} sizes={sizes} />
         <source type="image/webp" srcSet={srcset("webp")} sizes={sizes} />
         <img
+          ref={imgRef}
+          onLoad={(e) => {
+            e.currentTarget.dataset.loaded = "true";
+          }}
+          data-fade={priority ? undefined : ""}
           src={`/media/${name}-1024.webp`}
           alt={alt}
           width={1600}

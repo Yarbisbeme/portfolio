@@ -383,3 +383,36 @@
   0%, 100% { opacity: 1; }
   50% { opacity: 0.35; }
 }
+
+/* Fase 3 de movimiento. Todo queda quieto con "reducir movimiento".
+   - Las imágenes se funden sobre el color del panel al cargar (solo cuando hay JS que lo marque).
+   - Al ir de una página a otra del sitio, la vista se funde; la imagen de un proyecto viaja
+     hasta la cabecera de su caso (View Transitions entre documentos, donde el navegador las tenga). */
+@media (prefers-reduced-motion: no-preference) {
+  html.motion-ready img[data-fade]:not([data-loaded]) {
+    opacity: 0;
+  }
+  img[data-fade] {
+    transition: opacity 0.6s ease-out;
+  }
+
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root) {
+    animation: page-out 0.28s ease-in both;
+  }
+  ::view-transition-new(root) {
+    animation: page-in 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  ::view-transition-group(*) {
+    animation-duration: 0.55s;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+}
+@keyframes page-out {
+  to { opacity: 0; transform: translateY(-12px); }
+}
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(16px); }
+}

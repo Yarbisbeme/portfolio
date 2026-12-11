@@ -29,7 +29,7 @@ function SectionHead({
       <h2 id={id} className="text-4xl font-normal leading-tight xs:text-[2.625rem] sm:text-5xl lg:text-6xl lg:leading-none">
         {title}
       </h2>
-      {intro ? <p className={`max-w-md text-base text-muted sm:text-lg sm:text-ink ${hideIntroMobile ? "hidden sm:block" : ""}`}>{intro}</p> : null}
+      {intro ? <p data-lines className={`max-w-md text-base text-muted sm:text-lg sm:text-ink ${hideIntroMobile ? "hidden sm:block" : ""}`}>{intro}</p> : null}
     </div>
   );
 }
@@ -114,9 +114,16 @@ export function Work({ d }: { d: Dictionary }) {
             const relevant = mode !== "general" && p.modes.includes(mode);
             const silent = mode !== "general" && !p.modes.includes(mode);
             return (
-              <li key={p.slug} id={`trabajo-${p.slug}`} data-work={p.slug} data-silent={silent} className="scroll-mt-24 rule-bottom grid gap-4 py-6 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10 md:py-8">
-                <div data-curtain className="overflow-hidden">
-                  <Media name={p.image} loop={p.loop} alt={it.alt} sizes="(min-width: 768px) 30vw, 100vw" className={`aspect-[16/9] transition-[filter] duration-500 md:aspect-[4/3] ${silent ? "grayscale-[0.85]" : ""}`} />
+              <li key={p.slug} id={`trabajo-${p.slug}`} data-work={p.slug} data-silent={silent} className="group scroll-mt-24 rule-bottom grid gap-4 py-6 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10 md:py-8">
+                {/* Al pasar el cursor la imagen se acerca un poco; la de YBank viaja a la página del caso. */}
+                <div data-curtain className="overflow-hidden" style={p.links?.case ? { viewTransitionName: `case-${p.slug}` } : undefined}>
+                  <Media
+                    name={p.image}
+                    loop={p.loop}
+                    alt={it.alt}
+                    sizes="(min-width: 768px) 30vw, 100vw"
+                    className={`aspect-[16/9] transition-[filter,scale] duration-700 ease-out motion-safe:group-hover:scale-[1.035] md:aspect-[4/3] ${silent ? "grayscale-[0.85]" : ""}`}
+                  />
                 </div>
                 <div className={`flex flex-col gap-2 sm:gap-3 ${relevant ? `border-l-[3px] ${mode === "qa" ? "border-verify" : "border-wine"} pl-3 sm:border-l-0 sm:pl-0` : ""}`}>
                   <p className="flex flex-wrap items-baseline gap-x-3 font-mono text-sm text-muted">
@@ -574,7 +581,7 @@ export function Contact({ d }: { d: Dictionary }) {
           </h2>
         </div>
         <div className="flex flex-col gap-7 sm:gap-10">
-          <p className="max-w-[40ch] text-xl leading-snug sm:text-2xl lg:text-3xl">{keepCompoundsWhole(d.contact.body)}</p>
+          <p data-lines className="max-w-[40ch] text-xl leading-snug sm:text-2xl lg:text-3xl">{keepCompoundsWhole(d.contact.body)}</p>
           {contact.email ? (
             <div className="flex flex-col gap-3">
               <a href={`mailto:${contact.email}`} className="w-fit break-all text-xl italic underline decoration-1 underline-offset-[6px] hover:text-panel sm:text-3xl lg:text-4xl">

@@ -7,7 +7,7 @@ import { MOTION_OK, SplitText, afterFonts, gsap, useGSAP } from "@/lib/motion";
  * Transiciones entre secciones, con gramática de partitura:
  * - la doble barra se traza de lado a lado al llegar a la sección,
  * - la letra de ensayo se marca como un sello,
- * - el título entra por palabras.
+ * - el título entra por palabras y su párrafo de entrada, línea a línea.
  * Todo se dispara una vez al entrar en pantalla; con "reducir movimiento" no hay nada.
  * Lo que ya está a la vista al cargar (por un #ancla o por volver a una página a medio leer)
  * se queda dibujado: no se borra para volver a trazarse.
@@ -59,6 +59,26 @@ export function ScoreMotion() {
               stagger: 0.06,
               ease: "power3.out",
               scrollTrigger: { trigger: h, start: "top 88%", once: true },
+            });
+          });
+
+          // Los párrafos de entrada de cada sección suben línea a línea tras el título, cada una
+          // saliendo de su propia máscara. autoSplit vuelve a partir si cambia el ancho.
+          gsap.utils.toArray<HTMLElement>("main [data-lines], footer [data-lines]").forEach((p) => {
+            if (seen(p)) return;
+            SplitText.create(p, {
+              type: "lines",
+              mask: "lines",
+              autoSplit: true,
+              onSplit: (self) =>
+                gsap.from(self.lines, {
+                  yPercent: 100,
+                  duration: 0.7,
+                  stagger: 0.08,
+                  delay: 0.15,
+                  ease: "power3.out",
+                  scrollTrigger: { trigger: p, start: "top 90%", once: true },
+                }),
             });
           });
         }),
