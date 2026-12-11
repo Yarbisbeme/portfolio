@@ -190,7 +190,7 @@ export function SuitePlayer({ d, features, live }: { d: Dictionary; features: Fe
         ))}
       </nav>
 
-      <section aria-live="polite" className="flex min-w-0 flex-col gap-5 sm:gap-6 lg:sticky lg:top-6 lg:self-start">
+      <section aria-live="polite" className="flex min-w-0 flex-col gap-5 sm:gap-6 lg:sticky lg:top-[calc(var(--header-h,0px)+1.5rem)] lg:self-start">
         <div className="lg:hidden">
           <button
             type="button"

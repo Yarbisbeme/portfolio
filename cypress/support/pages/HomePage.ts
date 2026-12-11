@@ -98,6 +98,37 @@ export class HomePage {
   copyStatus() {
     return cy.get("[data-copy-status]");
   }
+
+  siteHeader() {
+    return cy.get("[data-site-header]");
+  }
+
+  /** Enlaces visibles de la navegación principal en escritorio. */
+  headerAnchors() {
+    return cy.get("[data-site-header] nav > ul > li > a").filter(":visible");
+  }
+
+  openExtras() {
+    cy.get("[data-extras]").click();
+    cy.get("[data-extras]").should("have.attr", "aria-expanded", "true");
+  }
+
+  extrasLinks() {
+    return cy.get("#menu-extras a").filter(":visible");
+  }
+
+  /** Selectores de enfoque («Leer como») que se ven ahora mismo, fuera del hero. */
+  visibleHeaderFocusSwitches() {
+    return cy.get("body").then(($b) => Cypress.$($b).find("[data-header-mode]").filter(":visible"));
+  }
+
+  workSummaries() {
+    return cy.get("[data-work] [data-summary]");
+  }
+
+  projectLinks() {
+    return cy.get("#trabajo").then(($s) => Cypress.$($s).find("[data-project-link]"));
+  }
 }
 
 export const home = new HomePage();

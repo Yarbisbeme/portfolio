@@ -24,6 +24,13 @@ export const siteConfig = {
       qa: read(process.env.NEXT_PUBLIC_CV_QA_URL, "/cv/yarbis-beltre-qa-automation.pdf"),
     },
   },
+  /** Enlaces de los proyectos propios; vacíos no se muestran. */
+  projectLinks: {
+    ybank: {
+      repo: read(process.env.NEXT_PUBLIC_YBANK_REPO_URL, ""),
+      demo: read(process.env.NEXT_PUBLIC_YBANK_DEMO_URL, ""),
+    },
+  },
   copy: {
     es: {
       metaDescription: read(process.env.NEXT_PUBLIC_META_DESC_ES, ""),
