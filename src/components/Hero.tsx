@@ -5,7 +5,7 @@ import { HELLO, MODE_PHRASE } from "@/lib/music";
 import { SpeakerGlyph } from "./VoiceSwitch";
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
-import { MOTION_OK, SplitText, afterFonts, gsap, revealPage, useGSAP } from "@/lib/motion";
+import { MOTION_OK, afterFonts, gsap, revealPage, useGSAP } from "@/lib/motion";
 import { projects, staves, type Dictionary, type Mode } from "@/content/site";
 import { ContactLinks } from "./ContactLinks";
 import { Media } from "./Media";
@@ -124,7 +124,6 @@ export function Hero({ d }: { d: Dictionary }) {
         const run = contextSafe!(() => {
           if (started) return;
           started = true;
-          const split = SplitText.create(q("h1"), { type: "words" });
           const notes = (q("[data-grand-staff] [data-note]") as HTMLElement[])
             .filter((n) => n.offsetParent)
             .sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left);
@@ -134,9 +133,8 @@ export function Hero({ d }: { d: Dictionary }) {
               document.documentElement.dataset.intro = "done";
             },
           });
-          tl.from(q("[data-intro=kicker]"), { opacity: 0, y: 8, duration: 0.35 })
-            .from(split.words, { yPercent: 70, opacity: 0, duration: 0.65, stagger: 0.055 }, "-=0.15")
-            .from(q("[data-staff-line]"), { scaleX: 0, transformOrigin: "left center", duration: 0.7, stagger: 0.035, ease: "power2.inOut" }, "-=0.45")
+          // El titular ya está pintado (es lo primero que se lee): la entrada empieza por el pentagrama.
+          tl.from(q("[data-staff-line]"), { scaleX: 0, transformOrigin: "left center", duration: 0.7, stagger: 0.035, ease: "power2.inOut" })
             .from(q("[data-brace] path"), { drawSVG: "50% 50%", duration: 0.55, ease: "power2.inOut" }, "<")
             .from(q("[data-voice-name]"), { opacity: 0, x: -10, duration: 0.4, stagger: 0.1 }, "<0.15")
             .from(notes, { y: -22, opacity: 0, duration: 0.5, stagger: 0.045, ease: "back.out(2.2)" }, "-=0.35")
@@ -256,7 +254,7 @@ export function Hero({ d }: { d: Dictionary }) {
     <section ref={heroRef} data-hero aria-labelledby="hero-title" className="mx-auto flex min-h-[calc(100svh-3.75rem)] max-w-[90rem] flex-col justify-between px-5 pt-5 sm:px-8 sm:pt-8 lg:block lg:min-h-0 lg:px-16 lg:pt-12">
       <div className="grid flex-1 gap-8 pb-4 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-16 lg:pb-12">
         <div className="flex flex-1 flex-col justify-between gap-6 py-1 sm:gap-8 lg:justify-start lg:gap-10 lg:py-0">
-          <div className="flex flex-col gap-3 sm:gap-6">
+          <div data-hero-static className="flex flex-col gap-3 sm:gap-6">
             <p data-intro="kicker" className="kicker">
               <span className="sm:hidden">{d.hero.eyebrowShort}</span>
               <span className="hidden sm:inline">{d.hero.eyebrow}</span>

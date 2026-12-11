@@ -90,6 +90,27 @@ Then("the headline reads {string}", (text: string) => {
   cy.get("h1").should("contain.text", text);
 });
 
+Then("the page does not show {string}", (text: string) => {
+  home.pageText().should("not.contain", text);
+});
+
+Then("the navigation link to the {word} page reads {string}", (path: string, label: string) => {
+  home.navLinkTo(path).should("have.text", label);
+});
+
+// ── Coda · contacto ───────────────────────────────────────────
+When("I copy the email address from the coda", () => home.copyEmailFromCoda());
+
+Then("the clipboard holds the email address", () => {
+  home.codaEmail().then((email) => {
+    cy.get("@clipboardWrite").should("have.been.calledOnceWith", email);
+  });
+});
+
+Then("the page announces {string}", (text: string) => {
+  home.copyStatus().should("contain.text", text);
+});
+
 // ── Accesibilidad ─────────────────────────────────────────────
 Then("the page has no serious accessibility violations", () => {
   // Se evalúa la página en reposo: la entrada animada del hero ya terminó.
@@ -243,11 +264,18 @@ Given("I am on a phone held sideways", () => {
   cy.get('#como-trabajo[data-how-layout="flow"]').should("exist");
 });
 
+// Desplazamiento instantáneo (el html usa scroll-behavior: smooth) y comprobado: si un
+// refresh de ScrollTrigger tras el cambio de viewport devuelve la página arriba, se repite.
 When("I scroll to the end of {string}", () => {
   cy.get("#como-trabajo > div").first().then(($track) => {
     const el = $track[0];
-    const top = el.getBoundingClientRect().top + pageScrollY(el);
-    cy.scrollTo(0, Math.round(top + el.offsetHeight - pageHeight(el) - 4), { duration: 0 });
+    const win = el.ownerDocument.defaultView!;
+    const target = () =>
+      Math.round(el.getBoundingClientRect().top + pageScrollY(el) + el.offsetHeight - pageHeight(el) - 4);
+    cy.wrap(null, { timeout: 4000 }).should(() => {
+      if (Math.abs(win.scrollY - target()) > 2) win.scrollTo({ top: target(), behavior: "instant" });
+      expect(Math.abs(win.scrollY - target()), "scroll at the end of the section").to.be.at.most(2);
+    });
   });
 });
 
