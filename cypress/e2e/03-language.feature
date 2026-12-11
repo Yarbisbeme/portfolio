@@ -8,3 +8,9 @@ Feature: Bilingual portfolio
   Scenario: Spanish headline
     Given I open the portfolio in "es"
     Then the headline reads "Construyo el sistema."
+
+  Scenario: The Spanish version names its sections in Spanish
+    Given I open the portfolio in "es"
+    Then the navigation link to the automation page reads "Automatización"
+    And the page does not show "Data & APIs"
+    And the page does not show "Automate & Observe"

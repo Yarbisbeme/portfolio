@@ -396,6 +396,46 @@ export function About({ d, now }: { d: Dictionary; now: string }) {
   );
 }
 
+/** Evita que un compuesto con guion ("back-end") se parta al final de una línea. */
+function keepCompoundsWhole(text: string) {
+  return text.split(/(\S+-\S+)/).map((part, i) =>
+    i % 2 === 1 ? (
+      <span key={i} className="whitespace-nowrap">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  );
+}
+
+/** Copiar el correo: sirve aunque el visitante no tenga un cliente de correo configurado. */
+function CopyEmail({ email, label, done }: { email: string; label: string; done: string }) {
+  const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    if (!copied) return;
+    const t = window.setTimeout(() => setCopied(false), 2500);
+    return () => window.clearTimeout(t);
+  }, [copied]);
+  return (
+    <p className="flex items-center gap-3 font-mono text-sm">
+      <button
+        type="button"
+        data-copy-email
+        onClick={() => {
+          void navigator.clipboard?.writeText(email).then(() => setCopied(true));
+        }}
+        className="inline-flex min-h-11 w-fit cursor-pointer items-center border border-paper px-3 hover:bg-paper hover:text-wine"
+      >
+        {label}
+      </button>
+      <span role="status" aria-live="polite" data-copy-status>
+        {copied ? `✓ ${done}` : ""}
+      </span>
+    </p>
+  );
+}
+
 export function Contact({ d }: { d: Dictionary }) {
   // La barra final se traza al llegar a la Coda.
   const finalRef = useRef<HTMLSpanElement>(null);
@@ -432,11 +472,14 @@ export function Contact({ d }: { d: Dictionary }) {
           </h2>
         </div>
         <div className="flex flex-col gap-7 sm:gap-10">
-          <p className="max-w-[40ch] text-xl leading-snug sm:text-2xl lg:text-3xl">{d.contact.body}</p>
+          <p className="max-w-[40ch] text-xl leading-snug sm:text-2xl lg:text-3xl">{keepCompoundsWhole(d.contact.body)}</p>
           {contact.email ? (
-            <a href={`mailto:${contact.email}`} className="w-fit break-all text-xl italic underline decoration-1 underline-offset-[6px] hover:text-panel sm:text-3xl lg:text-4xl">
-              {contact.email}
-            </a>
+            <div className="flex flex-col gap-3">
+              <a href={`mailto:${contact.email}`} className="w-fit break-all text-xl italic underline decoration-1 underline-offset-[6px] hover:text-panel sm:text-3xl lg:text-4xl">
+                {contact.email}
+              </a>
+              <CopyEmail email={contact.email} label={d.contact.copy} done={d.contact.copied} />
+            </div>
           ) : null}
           <ul className="flex flex-wrap gap-x-8 gap-y-2 font-mono text-sm">
             {contact.github ? (

@@ -68,6 +68,36 @@ export class HomePage {
   preview() {
     return cy.get('[data-preview] [data-shown="true"]');
   }
+
+  /** Texto visible de la página entera (header, secciones y coda). */
+  pageText() {
+    return cy.get("body").invoke("text");
+  }
+
+  /** Enlace de la navegación principal que lleva a una ruta (p. ej. "automation"). */
+  navLinkTo(path: string) {
+    return cy.get(`header nav a[href$="/${path}/"]`).first();
+  }
+
+  /** Correo que ofrece la Coda (el del enlace mailto). */
+  codaEmail() {
+    return cy.get('#contacto a[href^="mailto:"]').first().invoke("attr", "href").then((href) => String(href).replace("mailto:", ""));
+  }
+
+  /** Pulsa "Copiar correo" con el portapapeles del navegador observado (sin pedir permisos reales). */
+  copyEmailFromCoda() {
+    cy.window().then((win) => {
+      if (!win.navigator.clipboard) {
+        Object.defineProperty(win.navigator, "clipboard", { value: { writeText: () => Promise.resolve() }, configurable: true });
+      }
+      cy.stub(win.navigator.clipboard, "writeText").as("clipboardWrite").resolves();
+    });
+    cy.get("[data-copy-email]").scrollIntoView().click();
+  }
+
+  copyStatus() {
+    return cy.get("[data-copy-status]");
+  }
 }
 
 export const home = new HomePage();
