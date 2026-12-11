@@ -155,7 +155,7 @@ const es = {
         role: "Diseño, desarrollo y pruebas",
         period: "Proyecto personal",
         summary: "App de finanzas personales en pesos y dólares: cuentas, tarjetas de crédito en dos monedas y el impuesto DGII calculado al centavo. La diseño, la construyo y la pruebo yo, de las funciones SQL a las pruebas punta a punta.",
-        alt: "Dos pantallas móviles reales de YBank: la portada con el lema «Tu dinero, claro.» y un abanico de tarjetas, y un comprobante con el impuesto DGII desglosado.",
+        alt: "Panel de inicio de YBank en modo oscuro: saldo total en pesos, abanico de tarjetas de crédito, gasto del mes frente a noviembre y uso del crédito.",
       },
       eikon: {
         kind: "Eikôn",
@@ -383,7 +383,7 @@ const en: Dict = {
         role: "Design, development and testing",
         period: "Personal project",
         summary: "A personal finance app in Dominican pesos and US dollars: accounts, dual-currency credit cards and the DGII tax calculated to the cent. I design it, build it and test it, from the SQL functions to end-to-end tests.",
-        alt: "Two real YBank mobile screens: the landing page with the line «Tu dinero, claro.» and a fan of cards, and a receipt with the DGII tax broken down.",
+        alt: "YBank home dashboard in dark mode: total balance in pesos, a fan of credit cards, this month's spending against November and credit usage.",
       },
       eikon: {
         kind: "Eikôn",
