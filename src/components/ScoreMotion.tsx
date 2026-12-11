@@ -9,14 +9,25 @@ import { MOTION_OK, SplitText, afterFonts, gsap, useGSAP } from "@/lib/motion";
  * - la letra de ensayo se marca como un sello,
  * - el título entra por palabras.
  * Todo se dispara una vez al entrar en pantalla; con "reducir movimiento" no hay nada.
+ * Lo que ya está a la vista al cargar (por un #ancla o por volver a una página a medio leer)
+ * se queda dibujado: no se borra para volver a trazarse.
  */
+function alreadySeen(): (el: Element) => boolean {
+  const id = window.location.hash ? decodeURIComponent(window.location.hash.slice(1)) : "";
+  const target = id ? document.getElementById(id) : null;
+  const viewTop = target ? target.getBoundingClientRect().top + window.scrollY : window.scrollY;
+  const viewBottom = Math.max(viewTop, window.scrollY) + window.innerHeight;
+  return (el) => el.getBoundingClientRect().top + window.scrollY < viewBottom && Boolean(target || window.scrollY > 0);
+}
+
 export function ScoreMotion() {
   const anchor = useRef<HTMLSpanElement>(null);
 
   useGSAP(() => {
     const mm = gsap.matchMedia();
     mm.add(MOTION_OK, (ctx) => {
-      const bars = gsap.utils.toArray<HTMLElement>(".bar-double");
+      const seen = alreadySeen();
+      const bars = gsap.utils.toArray<HTMLElement>(".bar-double").filter((el) => !seen(el));
       bars.forEach((el) => {
         gsap.fromTo(
           el,
@@ -25,7 +36,7 @@ export function ScoreMotion() {
         );
       });
 
-      gsap.utils.toArray<HTMLElement>("main [data-rehearsal] > span[aria-hidden]").forEach((mark) => {
+      gsap.utils.toArray<HTMLElement>("main [data-rehearsal] > span[aria-hidden]").filter((el) => !seen(el)).forEach((mark) => {
         gsap.from(mark, {
           scale: 1.9,
           rotate: -12,
@@ -39,7 +50,7 @@ export function ScoreMotion() {
       afterFonts(() =>
         ctx.add(() => {
           gsap.utils.toArray<HTMLElement>("main section h2, footer h2").forEach((h) => {
-            if (h.closest("[data-hero]")) return;
+            if (h.closest("[data-hero]") || seen(h)) return;
             const split = SplitText.create(h, { type: "words" });
             gsap.from(split.words, {
               yPercent: 60,

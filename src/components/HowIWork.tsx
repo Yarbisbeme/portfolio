@@ -490,7 +490,7 @@ export function HowIWork({ d, lang, tuning = null }: { d: Dictionary; lang: Loca
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-x-6">
-            <div role="group" aria-label={d.how.title} onKeyDown={handleGroupKeyDown} className="flex items-center gap-2 font-mono text-xs">
+            <div role="group" aria-label={d.how.title} onKeyDown={handleGroupKeyDown} className="flex items-center gap-2 font-mono text-sm sm:text-base">
               {rows.map((r, i) => {
                 const label = String(i + 1).padStart(2, "0");
                 const isActive = activeStep === i;

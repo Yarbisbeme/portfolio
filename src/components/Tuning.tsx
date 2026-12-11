@@ -59,7 +59,7 @@ function System({ notes, offset, playing }: { notes: TuningNote[]; offset: numbe
 /**
  * Afinación: cada escenario de la última ejecución real en CI es una nota.
  * Lleno en vino = en verde; hueco con cruz = en rojo; hueco = no se ejecutó.
- * En móvil se parte en dos sistemas para que las notas no se aprieten.
+ * En móvil se parte en dos sistemas y en escritorio en sistemas de hasta 22 notas, para que no se aprieten.
  */
 /** Altura de cada nota del pentagrama de afinación: línea inferior = mi4. */
 const pitchOf = (k: number) => diatonic(64, PITCH[k % PITCH.length]);
@@ -116,6 +116,9 @@ export function TuningStaff({ d, tuning }: { d: Dictionary; tuning: Tuning }) {
     timers.current.push(window.setTimeout(() => setPlaying(-1), (end + 0.6) * 1000));
   };
   const half = Math.ceil(notes.length / 2);
+  // Escritorio: sistemas de 22 notas como mucho, para que cada cabeza mida al menos ~8 px.
+  const perSystem = Math.ceil(notes.length / Math.max(1, Math.ceil(notes.length / 22)));
+  const systems = Array.from({ length: Math.ceil(notes.length / perSystem) }, (_, k) => k * perSystem);
   const date = new Intl.DateTimeFormat(d.how.tuningLocale, { day: "numeric", month: "short", year: "numeric" }).format(new Date(tuning.runAt));
   return (
     <figure ref={figRef} className="mt-8 flex flex-col gap-3" data-tuning>
@@ -126,8 +129,10 @@ export function TuningStaff({ d, tuning }: { d: Dictionary; tuning: Tuning }) {
         </span>
       </figcaption>
       <div className="text-ink">
-        <div className="hidden sm:block">
-          <System notes={notes} offset={0} playing={playing} />
+        <div className="hidden flex-col gap-5 sm:flex" data-tuning-systems={systems.length}>
+          {systems.map((start) => (
+            <System key={start} notes={notes.slice(start, start + perSystem)} offset={start} playing={playing} />
+          ))}
         </div>
         <div className="flex flex-col gap-4 sm:hidden">
           <System notes={notes.slice(0, half)} offset={0} playing={playing} />

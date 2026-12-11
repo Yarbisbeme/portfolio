@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Flip, MOTION_OK, ScrollTrigger, gsap, useGSAP } from "@/lib/motion";
-import { contact, projects, stackGroups, type Dictionary } from "@/content/site";
+import { contact, projects, stackGroups, stackUsage, type Dictionary } from "@/content/site";
 import { Media } from "./Media";
 import { NoteHead, Rehearsal, VoiceSign } from "./Score";
 import { Polyphony } from "./Polyphony";
@@ -206,6 +206,33 @@ function RepeatSign({ side }: { side: "start" | "end" }) {
   );
 }
 
+/** Voz de cada grupo del Stack: construir y datos suenan en vino; verificar y observar, en esmeralda. */
+const stackVoice = (id: string) => (id === "verify" || id === "observe" ? "verify" : "wine");
+
+/** Números romanos de los proyectos donde se usó una tecnología, enlazados a su ficha en Trabajo. */
+function UsedIn({ tech, label, muted }: { tech: string; label: string; muted: boolean }) {
+  const used = stackUsage[tech];
+  if (!used?.length) return null;
+  return (
+    <span data-used-in={used.join(",")} className={`ml-2 inline-flex gap-1 font-mono text-[0.6875rem] text-muted`}>
+      <span className="sr-only">({label} </span>
+      {used.map((slug, i) => {
+        const p = projects.find((x) => x.slug === slug)!;
+        return (
+          <a key={slug} href={`#trabajo-${slug}`} title={p.name} className="no-underline hover:text-wine hover:underline">
+            <span aria-hidden="true">{p.num}</span>
+            <span className="sr-only">
+              {p.name}
+              {i < used.length - 1 ? ", " : ""}
+            </span>
+          </a>
+        );
+      })}
+      <span className="sr-only">)</span>
+    </span>
+  );
+}
+
 export function Stack({ d }: { d: Dictionary }) {
   const { mode } = useMode();
   const ordered = [...stackGroups].sort((a, b) => {
@@ -277,13 +304,14 @@ export function Stack({ d }: { d: Dictionary }) {
           {primary.map((g) => (
             <div key={g.id} data-stack-mobile className="rule-bottom py-4">
               <p className="flex items-baseline gap-2 text-xl italic">
-                <NoteHead on tone={g.id === "verify" ? "verify" : "wine"} className="self-center text-base" />
+                <NoteHead on tone={stackVoice(g.id)} className="self-center text-base" />
                 {d.stack.groups[g.id]}
               </p>
               <ul className="mt-3 flex flex-wrap gap-1.5 font-mono text-xs">
                 {g.items.map((it) => (
                   <li key={it} className="bg-panel px-2.5 py-1 text-ink">
                     {it}
+                    <UsedIn tech={it} label={d.stack.usedIn} muted={false} />
                   </li>
                 ))}
               </ul>
@@ -327,9 +355,9 @@ export function Stack({ d }: { d: Dictionary }) {
           {(mode === "general" ? ordered : stackGroups).map((g, i) => {
             const silent = mode !== "general" && !(g.modes as readonly string[]).includes(mode);
             return (
-              <div key={g.id} data-stack={g.id} data-silent={silent} className={`rule-bottom py-6 transition-colors duration-300 lg:border-b-0 lg:px-6 ${i > 0 ? "lg:border-l lg:border-ink" : ""} ${g.id === "verify" ? "bg-verify-soft" : g.id === "build" || g.id === "data" ? "bg-wine-soft" : ""}`}>
+              <div key={g.id} data-stack={g.id} data-silent={silent} className={`rule-bottom py-6 transition-colors duration-300 lg:border-b-0 lg:px-6 ${i > 0 ? "lg:border-l lg:border-ink" : ""} ${stackVoice(g.id) === "verify" ? "bg-verify-soft" : "bg-wine-soft"}`} data-voice={stackVoice(g.id)}>
                 <dt className={`flex items-baseline gap-2 text-2xl italic transition-colors duration-300 ${silent ? "text-muted" : ""}`}>
-                  <NoteHead on={!silent} tone={g.id === "verify" ? "verify" : "wine"} className="self-center text-lg" />
+                  <NoteHead on={!silent} tone={stackVoice(g.id)} className="self-center text-lg" />
                   {d.stack.groups[g.id]}
                   {silent ? <span className="sr-only">({d.nav.silent})</span> : null}
                 </dt>
@@ -338,6 +366,7 @@ export function Stack({ d }: { d: Dictionary }) {
                     {g.items.map((it) => (
                       <li key={it} className="bg-panel px-2.5 py-1 lg:bg-transparent lg:p-0">
                         {it}
+                        <UsedIn tech={it} label={d.stack.usedIn} muted={silent} />
                       </li>
                     ))}
                   </ul>
@@ -347,6 +376,7 @@ export function Stack({ d }: { d: Dictionary }) {
           })}
         </dl>
         </div>
+        <p data-stack-legend className="mt-4 font-mono text-xs text-muted">{d.stack.legend}</p>
       </div>
     </section>
   );
