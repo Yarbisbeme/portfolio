@@ -336,6 +336,23 @@ Then("the playhead is on step {int}", (n: number) => {
   cy.get("[data-playhead]").should("have.attr", "data-playhead", String(n - 1));
 });
 
+When("I choose the scenario {string}", (name: string) => {
+  cy.contains("[data-scenario-list] button", name).click();
+});
+
+Then("the player opens on the failing step of the first red scenario, if there is one", () => {
+  // Con una ejecución toda en verde no hay nada que abrir: el reproductor empieza en el paso 1.
+  cy.get("[data-scenario-list] button").then(($b) => {
+    const red = [...$b].find((b) => b.getAttribute("data-status") === "failed");
+    if (!red) {
+      cy.get("[data-playhead]").should("have.attr", "data-playhead", "0");
+      return;
+    }
+    cy.wrap(red).should("have.attr", "aria-current", "true");
+    cy.get('[data-step-staff] [data-step-note="failed"]').should("have.length", 1);
+  });
+});
+
 When("I go to the next step", () => {
   cy.get('[data-control="next"]').click();
 });

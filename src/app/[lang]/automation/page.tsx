@@ -25,7 +25,16 @@ export default async function AutomationPage({ params }: PageProps<"/[lang]/auto
   const features = results?.features ?? loadWrittenFeatures();
   const written = loadWrittenFeatures();
   const totalWritten = written.reduce((n, f) => n + f.scenarios.length, 0);
-  const runAt = results ? new Intl.DateTimeFormat(lang === "es" ? "es-DO" : "en-US", { dateStyle: "medium", timeStyle: "short", timeZone: siteConfig.timeZone }).format(new Date(results.runAt)) : null;
+  const fmt = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(lang === "es" ? "es-DO" : "en-US", { ...o, timeZone: siteConfig.timeZone }).format(new Date(results!.runAt));
+  // Fecha y hora en dos líneas fijas: en una sola, la hora se partía a la mitad.
+  const runAt = results ? (
+    <>
+      {fmt({ dateStyle: "medium" })}
+      <span className="block font-mono text-xs text-muted sm:text-sm">{fmt({ timeStyle: "short" })}</span>
+    </>
+  ) : null;
+  const ranFiles = results ? new Set(results.features.map((f) => f.uri)).size : 0;
+  const missing = results ? written.filter((f) => !results.features.some((r) => r.uri === f.uri)).length : 0;
 
   return (
     <ModeProvider>
@@ -54,12 +63,18 @@ export default async function AutomationPage({ params }: PageProps<"/[lang]/auto
                 [t.pattern, "Page Object"],
               ]
           ).map(([k, v]) => (
-            <div key={k} className="py-3 sm:py-4">
+            <div key={String(k)} className="py-3 sm:py-4">
               <dt className="font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-muted sm:text-xs sm:tracking-[0.12em]">{k}</dt>
               <dd className="mt-1 text-lg leading-tight sm:text-2xl">{v}</dd>
             </div>
           ))}
         </dl>
+        {results && (results.totals.failed > 0 || missing > 0) ? (
+          <div className="mt-4 flex flex-col gap-1 border-l-[6px] border-wine bg-panel px-4 py-3 text-base">
+            {results.totals.failed > 0 ? <p>{(results.totals.failed === 1 ? t.failingOne : t.failingMany).replace("{n}", String(results.totals.failed))}</p> : null}
+            {missing > 0 ? <p className="text-muted">{t.staleNote.replace("{ran}", String(ranFiles)).replace("{written}", String(ranFiles + missing))}</p> : null}
+          </div>
+        ) : null}
         <p className="mt-3 flex flex-wrap gap-x-8 font-mono text-sm">
           {results?.runUrl ? (
             <a href={results.runUrl} className="inline-block py-3 underline underline-offset-4 hover:text-wine">

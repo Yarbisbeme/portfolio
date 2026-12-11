@@ -90,9 +90,9 @@ export function Wrapped({ lang, d, author, handle, images, scenarios }: { lang: 
             <ellipse cx="82" cy="42" rx="7" ry="5" transform="rotate(-20 82 42)" fill="#5fd3a2" />
           </svg>
           {kicker(t.intro.kicker)}
-          <h1 data-w className="max-w-[12ch] font-[family-name:var(--font-display)] text-[13cqw] leading-[0.95] tracking-[-0.02em]">
+          <h2 data-w className="max-w-[12ch] font-[family-name:var(--font-display)] text-[13cqw] leading-[0.95] tracking-[-0.02em]">
             {t.intro.title}
-          </h1>
+          </h2>
           <p data-w className="font-serif text-[5cqw] italic">{author}</p>
           <p data-w className="-rotate-2 rounded-full bg-paper px-[5cqw] py-[2cqw] font-mono text-[3.8cqw] font-medium text-ink">
             {t.intro.edition}
@@ -427,7 +427,13 @@ export function Wrapped({ lang, d, author, handle, images, scenarios }: { lang: 
             {/* Velo: asegura el contraste del texto sobre cualquier mancha del fondo. */}
             <div aria-hidden="true" className={`pointer-events-none absolute inset-0 ${dark(sl.bg) ? "bg-[#1b1a18]/45" : "bg-paper/45"}`} />
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[.18] mix-blend-overlay" style={{ backgroundImage: GRAIN }} />
-            <div className="pointer-events-none relative z-10 h-full px-[8cqw] pb-[24cqw] pt-[20cqw] [&_a]:pointer-events-auto [&_button]:pointer-events-auto">{sl.body}</div>
+            {/* El texto de la pantalla que se va desaparece rápido: solo el fondo se funde,
+                así los dos textos nunca se montan uno sobre otro. */}
+            <div
+              className={`pointer-events-none relative z-10 h-full px-[8cqw] pb-[24cqw] pt-[20cqw] transition-opacity motion-reduce:transition-none [&_a]:pointer-events-auto [&_button]:pointer-events-auto ${i === index ? "opacity-100 duration-300" : "opacity-0 duration-100"}`}
+            >
+              {sl.body}
+            </div>
           </div>
         ))}
 

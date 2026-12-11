@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Dictionary } from "@/content/site";
 
 type Entry = { id: string; path: string; lines: number };
@@ -53,13 +53,29 @@ function TreeView({ node, current, onPick, depth = 0 }: { node: Tree; current: s
 
 const DEFAULT = "cypress/e2e/01-focus.feature";
 
-export function CodeViewer({ d }: { d: Dictionary }) {
+export function CodeViewer({ d, repo }: { d: Dictionary; repo?: string }) {
   const t = d.dev;
   const [index, setIndex] = useState<Entry[]>([]);
   const [path, setPath] = useState(DEFAULT);
   const [html, setHtml] = useState<string | null>(null);
   const [state, setState] = useState<"loading" | "ok" | "error">("loading");
   const [pickerOpen, setPickerOpen] = useState(false);
+  // Guarda qué archivo se copió, así el aviso desaparece solo al cambiar de archivo.
+  const [copiedPath, setCopiedPath] = useState<string | null>(null);
+  const copied = copiedPath === path;
+  const codeRef = useRef<HTMLDivElement>(null);
+
+  const copy = async () => {
+    const text = codeRef.current?.textContent ?? "";
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedPath(path);
+      window.setTimeout(() => setCopiedPath((p) => (p === path ? null : p)), 2000);
+    } catch {
+      setCopiedPath(null);
+    }
+  };
 
   useEffect(() => {
     if (!pickerOpen) return;
@@ -126,9 +142,31 @@ export function CodeViewer({ d }: { d: Dictionary }) {
         </nav>
       </div>
       <div className="flex min-w-0 flex-col">
-        <div className="rule-bottom flex items-baseline justify-between gap-4 px-4 py-3 font-mono text-xs">
-          <span className="truncate text-ink">{path}</span>
-          <span className="shrink-0 text-muted">{entry ? `${entry.lines} ${d.automation.linesReadOnly}` : ""}</span>
+        <div className="rule-bottom flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2 font-mono text-xs">
+          <span className="min-w-0 truncate py-1 text-ink">{path}</span>
+          <span className="flex shrink-0 items-center gap-4">
+            <span className="text-muted">{entry ? `${entry.lines} ${d.automation.linesReadOnly}` : ""}</span>
+            <button
+              type="button"
+              onClick={copy}
+              disabled={state !== "ok"}
+              data-copy-code
+              className="min-h-9 cursor-pointer underline underline-offset-4 hover:text-wine disabled:cursor-default disabled:opacity-50"
+            >
+              <span aria-live="polite">{copied ? `${t.copied} ✓` : t.copy}</span>
+            </button>
+            {repo ? (
+              <a
+                href={`${repo}/blob/main/${path}`}
+                target="_blank"
+                rel="noreferrer"
+                data-view-on-github
+                className="inline-flex min-h-9 items-center underline underline-offset-4 hover:text-wine"
+              >
+                {t.viewOnGithub} ↗
+              </a>
+            ) : null}
+          </span>
         </div>
         <div className="code-pane relative min-h-0 flex-1 overflow-auto bg-panel" aria-busy={state === "loading"}>
           {state === "error" ? (
@@ -137,7 +175,7 @@ export function CodeViewer({ d }: { d: Dictionary }) {
             <p className="p-6 font-mono text-sm text-muted">{t.loading}</p>
           ) : (
             // HTML generado en el build por scripts/build-dev-viewer.mjs a partir del propio repo.
-            <div className={state === "loading" ? "opacity-60" : ""} dangerouslySetInnerHTML={{ __html: html ?? "" }} />
+            <div ref={codeRef} className={state === "loading" ? "opacity-60" : ""} dangerouslySetInnerHTML={{ __html: html ?? "" }} />
           )}
         </div>
       </div>
