@@ -89,12 +89,20 @@ function scenarioLabel(feature: Feature, i: number) {
   const s = feature.scenarios[i];
   const twins = feature.scenarios.filter((x) => x.name === s.name);
   if (twins.length < 2) return s.name;
-  // Scenario Outline: muestra las palabras de los pasos que distinguen este ejemplo de sus gemelos
-  // (p. ej. «320», o «suite · es»), estén o no entre comillas.
-  const words = (sc: typeof s) => sc.steps.flatMap((st) => st.text.replace(/"/g, "").split(/\s+/));
-  const mine = words(s);
-  const diff = mine.filter((w, k) => twins.some((tw) => words(tw)[k] !== w));
-  return diff.length ? `${s.name} · ${[...new Set(diff)].join(" · ")}` : s.name;
+  // Scenario Outline: muestra los valores entre comillas que cambian entre gemelos («320», «suite · es»,
+  // «YBank»). Las listas largas se omiten porque repiten lo que el nombre ya dice.
+  const quoted = (text = "") => [...text.matchAll(/"([^"]*)"/g)].map((m) => m[1]);
+  const parts: string[] = [];
+  s.steps.forEach((st, n) => {
+    const others = twins.filter((tw) => tw !== s).map((tw) => tw.steps[n]?.text ?? "");
+    if (others.every((o) => o === st.text)) return;
+    // Primero las palabras sueltas que cambian («suite», «code»), luego los valores entre comillas.
+    const bare = (text: string) => text.replace(/"[^"]*"/g, '""').split(/\s+/);
+    parts.push(...bare(st.text).filter((w, k) => w !== '""' && others.some((o) => bare(o)[k] !== w)));
+    parts.push(...quoted(st.text).filter((q, k) => !q.includes(", ") && others.some((o) => quoted(o)[k] !== q)));
+  });
+  const shown = [...new Set(parts)].slice(0, 3);
+  return shown.length ? `${s.name} · ${shown.join(" · ")}` : s.name;
 }
 
 /** Índice del primer paso que falló, o 0 si el escenario pasó. */
