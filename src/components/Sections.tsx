@@ -418,30 +418,26 @@ export function About({ d, now }: { d: Dictionary; now: string }) {
             </details>
           </div>
 
-          <div className="gap-10 md:grid md:grid-cols-2">
-            <div className="sr-only md:not-sr-only">
-              <h3 className="kicker mb-3">{d.about.timelineTitle}</h3>
-              <ol className="rule-top" data-timeline>
-                {d.about.timeline.map((t) => (
-                  <li key={t.when + t.what} className="rule-bottom py-3">
-                    <p className="font-mono text-xs text-muted">{t.when}</p>
-                    <p>
-                      {t.what} <span className="italic text-muted">— {t.where}</span>
-                    </p>
-                  </li>
-                ))}
-              </ol>
-            </div>
-            <div className="hidden md:block">
-              <h3 className="kicker mb-3">{d.about.eduTitle}</h3>
-              <ul className="rule-top">
-                {d.about.edu.map((e) => (
-                  <li key={e} className="rule-bottom py-3">
-                    {e}
-                  </li>
-                ))}
-              </ul>
-            </div>
+          {/* La trayectoria se ve una sola vez (en la figura de arriba); esta lista es su texto para lectores de pantalla. */}
+          <div className="sr-only">
+            <h3>{d.about.timelineTitle}</h3>
+            <ol data-timeline>
+              {d.about.timeline.map((t) => (
+                <li key={t.when + t.what}>
+                  {t.when}: {t.what}, {t.where}
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="hidden md:block">
+            <h3 className="kicker mb-3">{d.about.eduTitle}</h3>
+            <ul className="rule-top">
+              {d.about.edu.map((e) => (
+                <li key={e} className="rule-bottom py-3">
+                  {e}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
