@@ -281,7 +281,17 @@ export function HowIWork({ d, lang, tuning = null }: { d: Dictionary; lang: Loca
         ScrollTrigger.create({
           trigger: li,
           start: "center bottom",
-          end: "center 30%",
+          // Al 30 % desde arriba, pero nunca después del final de la sección: los últimos compases
+          // no llegan tan alto y se quedaban sin tachar aunque el visitante hubiera pasado por ellos.
+          end: () => {
+            const vh = window.innerHeight;
+            const r = li.getBoundingClientRect();
+            const atThirty = r.top + window.scrollY + r.height / 2 - vh * 0.3;
+            const section = li.closest("section");
+            if (!section) return atThirty;
+            const s = section.getBoundingClientRect();
+            return Math.min(atThirty, s.bottom + window.scrollY - vh);
+          },
           // Sin `scrub`, ScrollTrigger trata el disparador como un interruptor y solo llama a
           // onUpdate al entrar o salir: el progreso quedaba congelado y el cliché sin tachar.
           scrub: true,

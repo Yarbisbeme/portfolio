@@ -69,6 +69,9 @@ export function ScoreMotion() {
             SplitText.create(p, {
               type: "lines",
               mask: "lines",
+              // Partir en líneas no cambia el texto que se lee: sin aria-label en el <p>, que está
+              // prohibido en un párrafo, y sin ocultar las líneas a los lectores de pantalla.
+              aria: "none",
               autoSplit: true,
               onSplit: (self) =>
                 gsap.from(self.lines, {

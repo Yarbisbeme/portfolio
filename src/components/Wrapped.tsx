@@ -457,8 +457,9 @@ export function Wrapped({ lang, d, author, handle, images, scenarios }: { lang: 
             ))}
           </ol>
           <div className="mt-[2.5cqw] flex items-center justify-between gap-2 font-mono text-[3.2cqw]">
-            <a href={`/${lang}/`} data-wrapped-close className="inline-flex min-h-11 min-w-11 items-center gap-2" aria-label={t.ui.close}>
+            <a href={`/${lang}/`} data-wrapped-close className="inline-flex min-h-11 min-w-11 items-center gap-2" aria-label={`${t.ui.close}: ${author}`}>
               <span aria-hidden="true" className="text-[5cqw] leading-none">×</span>
+              {/* El nombre accesible incluye lo que se ve (el autor), como piden las pautas. */}
               <span className="tracking-[0.1em]">{author}</span>
             </a>
             <div className="flex items-center">
