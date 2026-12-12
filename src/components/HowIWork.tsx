@@ -204,16 +204,20 @@ export function HowIWork({ d, lang, tuning = null }: { d: Dictionary; lang: Loca
         let y = 0;
         let sc = 1;
         let o = 1;
+        // Relevo limpio: el compás que sale se apaga en la primera mitad de su salida y el que entra
+        // solo aparece en la segunda mitad de su entrada, así nunca se leen dos textos encimados.
         if (u < 0) {
-          const e = ease((u + PHASE.enter) / PHASE.enter);
+          const k = (u + PHASE.enter) / PHASE.enter;
+          const e = ease(k);
           y = (1 - e) * travel;
           sc = 0.82 + 0.18 * e;
-          o = e;
+          o = ease((k - 0.5) * 2);
         } else if (u > PHASE.readEnd && !last) {
-          const x = ease((u - PHASE.readEnd) / (1 - PHASE.readEnd));
+          const k = (u - PHASE.readEnd) / (1 - PHASE.readEnd);
+          const x = ease(k);
           y = -x * travel;
           sc = 1 - 0.18 * x;
-          o = 1 - x;
+          o = 1 - ease(k * 2);
         }
         li.style.transform = `translate3d(0, calc(-50% + ${y.toFixed(1)}px), 0) scale(${sc.toFixed(3)})`;
         li.style.opacity = o.toFixed(3);
@@ -242,7 +246,9 @@ export function HowIWork({ d, lang, tuning = null }: { d: Dictionary; lang: Loca
       const render = () => {
         for (let i = 0; i < rowCount; i += 1) paint(i, state.p - i, true);
         const before = track.getBoundingClientRect().top > window.innerHeight * 0.45;
-        commit(before ? -1 : Math.min(rowCount - 1, Math.floor(state.p)), rows.map((_, i) => state.p - i >= PHASE.strikeEnd));
+        // El compás en foco cambia justo en el relevo (cuando el que entra ya se ve), no al terminar de entrar.
+        const focusAt = (p: number) => clamp(Math.floor(p + PHASE.enter / 2), 0, rowCount - 1);
+        commit(before ? -1 : focusAt(state.p), rows.map((_, i) => state.p - i >= PHASE.strikeEnd));
       };
       gsap.to(state, {
         p: rowCount,
@@ -276,6 +282,9 @@ export function HowIWork({ d, lang, tuning = null }: { d: Dictionary; lang: Loca
           trigger: li,
           start: "center bottom",
           end: "center 30%",
+          // Sin `scrub`, ScrollTrigger trata el disparador como un interruptor y solo llama a
+          // onUpdate al entrar o salir: el progreso quedaba congelado y el cliché sin tachar.
+          scrub: true,
           onUpdate: (self) => {
             progress[i] = self.progress;
             render();
@@ -324,7 +333,7 @@ export function HowIWork({ d, lang, tuning = null }: { d: Dictionary; lang: Loca
       <h2 id="how-title" className={`text-4xl font-normal leading-none xs:text-[2.625rem] sm:text-5xl lg:text-6xl ${pinned ? "mt-2 sm:mt-3 lg:mt-4" : "mt-4"}`}>
         {d.how.title}
       </h2>
-      <p className={`mt-3 text-base text-muted sm:text-lg lg:mt-4 ${pinned ? "hidden sm:block" : ""}`}>{d.how.intro}</p>
+      <p data-lines className={`mt-3 text-base text-muted sm:text-lg lg:mt-4 ${pinned ? "hidden sm:block" : ""}`}>{d.how.intro}</p>
     </header>
   );
 
@@ -456,9 +465,9 @@ export function HowIWork({ d, lang, tuning = null }: { d: Dictionary; lang: Loca
 
   return (
     <section id="como-trabajo" aria-labelledby="how-title" data-how-layout="pinned" className="bar-double surface-ink">
-      {/* Unos 90svh de scroll por compás: espacio para entrar, tachar, cambiar de voz, leer y salir. */}
-      <div ref={trackRef} style={{ height: `${100 + rowCount * 90}svh` }}>
-        <div className="sticky top-0 mx-auto flex h-[100svh] max-w-[90rem] flex-col items-center justify-between px-5 py-6 text-center sm:px-8 sm:py-10 lg:px-16 lg:py-14">
+      {/* Unos 70svh de scroll por compás: espacio para entrar, tachar, cambiar de voz, leer y salir sin hacerse largo. */}
+      <div ref={trackRef} style={{ height: `${100 + rowCount * 70}svh` }}>
+        <div className="sticky top-[var(--header-h,0px)] mx-auto flex h-[calc(100svh-var(--header-h,0px))] max-w-[90rem] flex-col items-center justify-between px-5 py-6 text-center sm:px-8 sm:py-10 lg:px-16 lg:py-14">
           {header(true)}
 
           {/* Los bordes se desvanecen: un compás que entra o sale nunca aparece cortado en seco. */}
@@ -490,7 +499,7 @@ export function HowIWork({ d, lang, tuning = null }: { d: Dictionary; lang: Loca
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-x-6">
-            <div role="group" aria-label={d.how.title} onKeyDown={handleGroupKeyDown} className="flex items-center gap-2 font-mono text-xs">
+            <div role="group" aria-label={d.how.title} onKeyDown={handleGroupKeyDown} className="flex items-center gap-2 font-mono text-sm sm:text-base">
               {rows.map((r, i) => {
                 const label = String(i + 1).padStart(2, "0");
                 const isActive = activeStep === i;

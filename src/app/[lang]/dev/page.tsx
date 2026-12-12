@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { contact, dictionaries, locales, siteConfig, type Locale } from "@/content/site";
+import { dictionaries, locales, siteConfig, type Locale } from "@/content/site";
 import { CodeViewer } from "@/components/CodeViewer";
 import { Header } from "@/components/Header";
 import { ModeProvider } from "@/components/mode";
@@ -32,15 +32,15 @@ export default async function DevPage({ params }: PageProps<"/[lang]/dev">) {
             <a href={`/${lang}/automation/`} className="inline-block py-2 underline underline-offset-4 hover:text-wine sm:py-3">
               {d.nav.automation} →
             </a>
-            {contact.github ? (
-              <a href={contact.github} className="inline-block py-2 underline underline-offset-4 hover:text-wine sm:py-3">
+            {siteConfig.portfolioRepo ? (
+              <a href={siteConfig.portfolioRepo} className="inline-block py-2 underline underline-offset-4 hover:text-wine sm:py-3">
                 {t.github} →
               </a>
             ) : null}
           </p>
         </div>
         <div className="mt-6 sm:mt-10">
-          <CodeViewer d={d} />
+          <CodeViewer d={d} repo={siteConfig.portfolioRepo} />
         </div>
         <p className="mt-10 font-mono text-sm sm:mt-12">
           <a href={`/${lang}/`} className="inline-block py-3 underline underline-offset-4 hover:text-wine">

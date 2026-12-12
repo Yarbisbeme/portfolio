@@ -89,18 +89,42 @@ function scenarioLabel(feature: Feature, i: number) {
   const s = feature.scenarios[i];
   const twins = feature.scenarios.filter((x) => x.name === s.name);
   if (twins.length < 2) return s.name;
-  // Scenario Outline: muestra el primer parámetro que distingue este ejemplo de sus gemelos.
-  const params = (sc: typeof s) => sc.steps.flatMap((st) => [...st.text.matchAll(/"([^"]*)"/g)].map((m) => m[1]));
-  const mine = params(s);
-  const k = mine.findIndex((v, idx) => twins.some((tw) => params(tw)[idx] !== v));
-  return k >= 0 ? `${s.name} · ${mine[k]}` : s.name;
+  // Scenario Outline: muestra los valores entre comillas que cambian entre gemelos («320», «suite · es»,
+  // «YBank»). Las listas largas se omiten porque repiten lo que el nombre ya dice.
+  const quoted = (text = "") => [...text.matchAll(/"([^"]*)"/g)].map((m) => m[1]);
+  const parts: string[] = [];
+  s.steps.forEach((st, n) => {
+    const others = twins.filter((tw) => tw !== s).map((tw) => tw.steps[n]?.text ?? "");
+    if (others.every((o) => o === st.text)) return;
+    // Primero las palabras sueltas que cambian («suite», «code»), luego los valores entre comillas.
+    const bare = (text: string) => text.replace(/"[^"]*"/g, '""').split(/\s+/);
+    parts.push(...bare(st.text).filter((w, k) => w !== '""' && others.some((o) => bare(o)[k] !== w)));
+    parts.push(...quoted(st.text).filter((q, k) => !q.includes(", ") && others.some((o) => quoted(o)[k] !== q)));
+  });
+  const shown = [...new Set(parts)].slice(0, 3);
+  return shown.length ? `${s.name} · ${shown.join(" · ")}` : s.name;
+}
+
+/** Índice del primer paso que falló, o 0 si el escenario pasó. */
+function failedStep(steps: Step[]) {
+  return Math.max(0, steps.findIndex((st) => st.status === "failed"));
+}
+
+/** Posición del primer escenario en rojo, para abrir la página donde está el problema. */
+function firstFailure(features: Feature[]): [number, number] | null {
+  for (let f = 0; f < features.length; f++) {
+    const s = features[f].scenarios.findIndex((x) => x.status === "failed");
+    if (s >= 0) return [f, s];
+  }
+  return null;
 }
 
 export function SuitePlayer({ d, features, live }: { d: Dictionary; features: Feature[]; live: boolean }) {
   const t = d.automation;
-  const [fi, setFi] = useState(0);
-  const [si, setSi] = useState(0);
-  const [step, setStep] = useState(0);
+  const failure = useMemo(() => firstFailure(features), [features]);
+  const [fi, setFi] = useState(failure?.[0] ?? 0);
+  const [si, setSi] = useState(failure?.[1] ?? 0);
+  const [step, setStep] = useState(failure ? failedStep(features[failure[0]].scenarios[failure[1]].steps) : 0);
   const [playing, setPlaying] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
@@ -152,13 +176,14 @@ export function SuitePlayer({ d, features, live }: { d: Dictionary; features: Fe
   const choose = (f: number, s: number) => {
     setFi(f);
     setSi(s);
-    setStep(0);
+    // Un escenario en rojo se abre en el paso que falló, con su error a la vista.
+    setStep(failedStep(features[f].scenarios[s].steps));
     setPlaying(false);
   };
 
   return (
     <div className="grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
-      <nav aria-label={t.scenarios} className="hidden flex-col gap-8 lg:flex">
+      <nav aria-label={t.scenarios} data-scenario-list className="hidden flex-col gap-8 lg:flex">
         {features.map((f, fIdx) => (
           <div key={f.uri}>
             <h2 className="text-2xl italic leading-tight">{f.name}</h2>
@@ -171,6 +196,7 @@ export function SuitePlayer({ d, features, live }: { d: Dictionary; features: Fe
                     <button
                       type="button"
                       aria-current={on ? "true" : undefined}
+                      data-status={s.status}
                       onClick={() => choose(fIdx, sIdx)}
                       className={`grid min-h-11 w-full cursor-pointer grid-cols-[1.5rem_minmax(0,1fr)] items-baseline gap-1 py-2 text-left text-base ${on ? "text-wine" : "text-ink hover:text-wine"}`}
                     >
@@ -190,7 +216,7 @@ export function SuitePlayer({ d, features, live }: { d: Dictionary; features: Fe
         ))}
       </nav>
 
-      <section aria-live="polite" className="flex min-w-0 flex-col gap-5 sm:gap-6 lg:sticky lg:top-6 lg:self-start">
+      <section aria-live="polite" className="flex min-w-0 flex-col gap-5 sm:gap-6 lg:sticky lg:top-[calc(var(--header-h,0px)+1.5rem)] lg:self-start">
         <div className="lg:hidden">
           <button
             type="button"

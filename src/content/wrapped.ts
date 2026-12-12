@@ -78,10 +78,10 @@ const es: WrappedCopy = {
     next: "Siguiente",
     pause: "Pausar",
     play: "Reproducir",
-    close: "Volver al portfolio",
+    close: "Volver al portafolio",
     share: "Compartir",
     copied: "Enlace copiado",
-    back: "Ver el portfolio",
+    back: "Ver el portafolio",
     hashtag: "#DevWrapped2026",
   },
   intro: { kicker: "2026 Wrapped", title: "Este fue tu año a dos voces", edition: "Build & Verify Edition" },
@@ -90,7 +90,7 @@ const es: WrappedCopy = {
     title: "No fue un año de mantenimiento. Fue un refactor de carrera.",
     items: [
       { title: "Ascenso desbloqueado", body: "En Eikôn pasaste de soporte e implementación de ERP a Web & Back-End .NET Developer." },
-      { title: "Modo doble hilo", body: "En paralelo, QA en TMM: suites E2E con Cypress y servicios vigilados con SigNoz." },
+      { title: "Modo doble hilo", body: "En paralelo, QA en TMM: automatización con WebdriverIO, Appium y Cucumber, y servicios vigilados con SigNoz." },
       { title: "Misión académica cumplida", body: "Pensum de Desarrollo de Software completo en el ITLA, con la mira puesta en ingeniería." },
     ],
   },
@@ -113,7 +113,7 @@ const es: WrappedCopy = {
     kicker: "Tus canciones más repetidas",
     title: "Top 5 proyectos",
     list: [
-      { n: "01", title: "YBank", tag: "Tu hit #1", body: "IA leyendo notificaciones bancarias en piloto automático. También fue tu proyecto final en el ITLA.", stack: "Next.js · TypeScript · Supabase · n8n" },
+      { n: "01", title: "YBank", tag: "Tu hit #1", body: "Finanzas en pesos y dólares, con las alertas del banco convertidas en transacciones solas. También fue tu proyecto final en el ITLA.", stack: "Next.js · TypeScript · Supabase · Cloudflare" },
       { n: "02", title: "Modernización de un ERP legacy", tag: "El tema más pesado", body: "De Visual FoxPro a aplicaciones web modernas. Pocos devs domaron FoxPro en 2026.", stack: "C# · .NET · Blazor · SQL Server" },
       { n: "03", title: "Portfolio «Partitura»", tag: "Tu pista más creativa", body: "Donde el código y la música se cruzan, con una suite que se prueba a sí misma.", stack: "Next.js · GSAP · Cypress + Cucumber" },
       { n: "04", title: "Microservicio de NLP", tag: "El remix de IA", body: "Emparejamiento de texto con TF-IDF dentro de un ERP.", stack: "Python · FastAPI · Pandas · Scikit-Learn" },
@@ -126,7 +126,7 @@ const es: WrappedCopy = {
     list: [
       { name: "Back-End & Legacy", items: ["C#", ".NET", "Blazor", "ASP.NET", "SQL Server", "Python · FastAPI", "Visual FoxPro"] },
       { name: "Front-End & Mobile", items: ["TypeScript", "Next.js", "Tailwind CSS", "Flutter · Dart"] },
-      { name: "QA & Observabilidad", items: ["Cypress", "Cucumber", "Playwright", "Postman", "SigNoz", "GitHub Actions"] },
+      { name: "QA & Observabilidad", items: ["Cypress", "WebdriverIO", "Appium", "Cucumber", "Playwright", "Postman", "SigNoz", "GitHub Actions"] },
       { name: "IA & Automatización", items: ["n8n", "Supabase", "Scikit-Learn", "Coding Agents", "MCP"] },
     ],
   },
@@ -146,7 +146,7 @@ const es: WrappedCopy = {
     body: "Lo escuchas todos los días y, por fin, confías en lo que te dice.",
     options: ["Soltero, sin pruebas", "Es complicado"],
     chosen: "Relación estable",
-    proof: (n) => `${n} escenarios en Cypress + Cucumber vigilan este portfolio en cada push.`,
+    proof: (n) => `${n} escenarios en Cypress + Cucumber vigilan este portafolio en cada push.`,
   },
   persona: {
     kicker: "Tu personalidad dev 2026",
@@ -194,7 +194,7 @@ const en: WrappedCopy = {
     title: "Not a maintenance year. A full career refactor.",
     items: [
       { title: "Promotion unlocked", body: "At Eikôn you went from ERP support and rollout to Web & Back-End .NET Developer." },
-      { title: "Dual-thread mode", body: "In parallel, QA at TMM: E2E suites in Cypress and services watched with SigNoz." },
+      { title: "Dual-thread mode", body: "In parallel, QA at TMM: automation with WebdriverIO, Appium and Cucumber, and services watched with SigNoz." },
       { title: "Academic quest complete", body: "Finished the Software Development curriculum at ITLA, with engineering as the next target." },
     ],
   },
@@ -217,7 +217,7 @@ const en: WrappedCopy = {
     kicker: "Your most replayed tracks",
     title: "Top 5 projects",
     list: [
-      { n: "01", title: "YBank", tag: "Your #1 hit", body: "AI reading bank notifications on autopilot. It was also your final project at ITLA.", stack: "Next.js · TypeScript · Supabase · n8n" },
+      { n: "01", title: "YBank", tag: "Your #1 hit", body: "Personal finance in pesos and dollars, with bank alerts turned into transactions on their own. It was also your final project at ITLA.", stack: "Next.js · TypeScript · Supabase · Cloudflare" },
       { n: "02", title: "Modernizing a legacy ERP", tag: "The heaviest track", body: "From Visual FoxPro to modern web apps. Few devs tamed FoxPro in 2026.", stack: "C# · .NET · Blazor · SQL Server" },
       { n: "03", title: "“Partitura” portfolio", tag: "Your most creative track", body: "Where code and music meet, with a suite that tests itself.", stack: "Next.js · GSAP · Cypress + Cucumber" },
       { n: "04", title: "NLP microservice", tag: "The AI remix", body: "TF-IDF text matching inside an ERP.", stack: "Python · FastAPI · Pandas · Scikit-Learn" },
@@ -230,7 +230,7 @@ const en: WrappedCopy = {
     list: [
       { name: "Back-End & Legacy", items: ["C#", ".NET", "Blazor", "ASP.NET", "SQL Server", "Python · FastAPI", "Visual FoxPro"] },
       { name: "Front-End & Mobile", items: ["TypeScript", "Next.js", "Tailwind CSS", "Flutter · Dart"] },
-      { name: "QA & Observability", items: ["Cypress", "Cucumber", "Playwright", "Postman", "SigNoz", "GitHub Actions"] },
+      { name: "QA & Observability", items: ["Cypress", "WebdriverIO", "Appium", "Cucumber", "Playwright", "Postman", "SigNoz", "GitHub Actions"] },
       { name: "AI & Automation", items: ["n8n", "Supabase", "Scikit-Learn", "Coding Agents", "MCP"] },
     ],
   },

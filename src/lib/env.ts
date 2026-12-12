@@ -24,6 +24,16 @@ export const siteConfig = {
       qa: read(process.env.NEXT_PUBLIC_CV_QA_URL, "/cv/yarbis-beltre-qa-automation.pdf"),
     },
   },
+  /** Repositorio de este portafolio; el visor de código enlaza cada archivo a su rama main. */
+  portfolioRepo: read(process.env.NEXT_PUBLIC_PORTFOLIO_REPO_URL, "https://github.com/Yarbisbeme/portfolio"),
+  /** Enlaces de los proyectos propios; vacíos no se muestran. */
+  projectLinks: {
+    ybank: {
+      repo: read(process.env.NEXT_PUBLIC_YBANK_REPO_URL, "https://github.com/Yarbisbeme/ybank-v2"),
+      demo: read(process.env.NEXT_PUBLIC_YBANK_DEMO_URL, "https://ybankapp.com"),
+      report: read(process.env.NEXT_PUBLIC_YBANK_REPORT_URL, "https://yarbisbeme.github.io/ybank-v2/"),
+    },
+  },
   copy: {
     es: {
       metaDescription: read(process.env.NEXT_PUBLIC_META_DESC_ES, ""),

@@ -1,10 +1,11 @@
 "use client";
 
-import { playNote, playPhrase, soundEnabled, staffPitch } from "@/lib/sound";
-import { MODE_PHRASE } from "@/lib/music";
+import { playNote, playPhrase, setSoundEnabled, soundEnabled, staffPitch, useSoundEnabled } from "@/lib/sound";
+import { HELLO, MODE_PHRASE } from "@/lib/music";
+import { SpeakerGlyph } from "./VoiceSwitch";
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
-import { MOTION_OK, SplitText, afterFonts, gsap, revealPage, useGSAP } from "@/lib/motion";
+import { MOTION_OK, afterFonts, gsap, revealPage, useGSAP } from "@/lib/motion";
 import { projects, staves, type Dictionary, type Mode } from "@/content/site";
 import { ContactLinks } from "./ContactLinks";
 import { Media } from "./Media";
@@ -123,7 +124,6 @@ export function Hero({ d }: { d: Dictionary }) {
         const run = contextSafe!(() => {
           if (started) return;
           started = true;
-          const split = SplitText.create(q("h1"), { type: "words" });
           const notes = (q("[data-grand-staff] [data-note]") as HTMLElement[])
             .filter((n) => n.offsetParent)
             .sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left);
@@ -133,14 +133,12 @@ export function Hero({ d }: { d: Dictionary }) {
               document.documentElement.dataset.intro = "done";
             },
           });
-          tl.from(q("[data-intro=kicker]"), { opacity: 0, y: 8, duration: 0.35 })
-            .from(split.words, { yPercent: 70, opacity: 0, duration: 0.65, stagger: 0.055 }, "-=0.15")
-            .from(q("[data-staff-line]"), { scaleX: 0, transformOrigin: "left center", duration: 0.7, stagger: 0.035, ease: "power2.inOut" }, "-=0.45")
+          // El titular ya está pintado (es lo primero que se lee): la entrada empieza por el pentagrama.
+          tl.from(q("[data-staff-line]"), { scaleX: 0, transformOrigin: "left center", duration: 0.7, stagger: 0.035, ease: "power2.inOut" })
             .from(q("[data-brace] path"), { drawSVG: "50% 50%", duration: 0.55, ease: "power2.inOut" }, "<")
             .from(q("[data-voice-name]"), { opacity: 0, x: -10, duration: 0.4, stagger: 0.1 }, "<0.15")
             .from(notes, { y: -22, opacity: 0, duration: 0.5, stagger: 0.045, ease: "back.out(2.2)" }, "-=0.35")
             .from(q("[data-intro=selector]"), { opacity: 0, y: 12, duration: 0.45 }, "-=0.35")
-            .from(q("[data-intro=aside]"), { opacity: 0, x: 24, duration: 0.65 }, "<")
             .from(q("[data-intro=foot]"), { opacity: 0, duration: 0.45 }, "<0.15");
           revealPage();
         });
@@ -252,10 +250,10 @@ export function Hero({ d }: { d: Dictionary }) {
   const current = projects[active];
 
   return (
-    <section ref={heroRef} data-hero aria-labelledby="hero-title" className="mx-auto flex min-h-[calc(100svh-3.75rem)] max-w-[90rem] flex-col justify-between px-5 pt-5 sm:px-8 sm:pt-8 lg:block lg:min-h-0 lg:px-16 lg:pt-12">
-      <div className="grid flex-1 gap-8 pb-4 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-16 lg:pb-12">
-        <div className="flex flex-1 flex-col justify-between gap-6 py-1 sm:gap-8 lg:justify-start lg:gap-10 lg:py-0">
-          <div className="flex flex-col gap-3 sm:gap-6">
+    <section ref={heroRef} data-hero aria-labelledby="hero-title" className="mx-auto flex max-w-[90rem] flex-col px-5 pt-5 sm:px-8 sm:pt-8 lg:block lg:min-h-0 lg:px-16 lg:pt-12">
+      <div className="grid gap-8 pb-4 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-16 lg:pb-12">
+        <div className="flex flex-col gap-7 py-1 sm:gap-8 lg:gap-10 lg:py-0">
+          <div data-hero-static className="flex flex-col gap-3 sm:gap-6">
             <p data-intro="kicker" className="kicker">
               <span className="sm:hidden">{d.hero.eyebrowShort}</span>
               <span className="hidden sm:inline">{d.hero.eyebrow}</span>
@@ -275,7 +273,7 @@ export function Hero({ d }: { d: Dictionary }) {
                 { name: "Build", on: buildOn },
                 { name: "Verify", on: verifyOn },
               ].map((v) => (
-                <span key={v.name} data-voice-name className={`text-xl italic transition-colors duration-300 xs:text-2xl lg:text-3xl ${lit ? "text-ink" : v.on ? "text-ink" : "text-muted"}`}>
+                <span key={v.name} data-voice-name className={`text-xl italic transition-colors duration-300 xs:text-2xl ${lit ? "text-ink" : v.on ? "text-ink" : "text-muted"}`}>
                   <span aria-hidden="true" className="xs:hidden">
                     {v.name[0]}.
                   </span>
@@ -300,8 +298,9 @@ export function Hero({ d }: { d: Dictionary }) {
               <Staff label="Verify" notes={staves.verify} isOn={isOn} onNote={setFocusNote} usedInLabel={usedInLabel} />
             </div>
           </figure>
+          <SoundHint d={d} />
 
-          <div data-intro="selector" className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6 lg:mt-auto">
+          <div data-intro="selector" className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
             <span id="listen-label" className="sr-only sm:not-sr-only sm:kicker">{d.hero.listen}</span>
             <div role="group" aria-labelledby="listen-label" className="grid grid-cols-3 rule-top rule-bottom sm:flex">
               {modes.map((m: Mode, i) => {
@@ -324,9 +323,20 @@ export function Hero({ d }: { d: Dictionary }) {
               })}
             </div>
           </div>
+
+          {/* En pantallas sin la vista del proyecto, un paso directo a Trabajo. */}
+          <a
+            href="#trabajo"
+            data-see-work
+            className="inline-flex min-h-11 items-center self-start font-mono text-sm text-ink underline decoration-wine decoration-1 underline-offset-4 hover:text-wine lg:hidden"
+          >
+            {d.hero.seeWork} ↓
+          </a>
         </div>
 
-        <aside data-intro="aside" aria-label={d.hero.preview} className="hidden flex-col gap-5 lg:flex">
+        {/* La vista del proyecto se pinta desde el inicio, igual que el titular: es la prueba de trabajo
+            de la primera pantalla y no debe esperar a la entrada del pentagrama. */}
+        <aside data-hero-static data-intro="aside" aria-label={d.hero.preview} className="hidden flex-col gap-5 lg:flex">
           <figure className="m-0 flex flex-col gap-2">
             <div data-preview className="relative aspect-[4/3] overflow-hidden border-l-[6px] border-wine bg-panel">
               {projects.map((p, i) => {
@@ -339,10 +349,10 @@ export function Hero({ d }: { d: Dictionary }) {
                     className={`absolute inset-0 transition-[opacity,transform] duration-700 ease-out motion-reduce:transition-none ${shown ? "scale-100 opacity-100" : "scale-[1.03] opacity-0"}`}
                   >
                     <Media
-                      name={p.image}
+                      name={p.heroImage ?? p.image}
                       loop={p.loop}
                       play={shown}
-                      alt={shown ? d.work.items[p.slug].alt : ""}
+                      alt={shown ? (p.heroImage && d.work.items[p.slug].heroAlt) || d.work.items[p.slug].alt : ""}
                       priority={i === 0}
                       sizes="(min-width: 1024px) 30vw, 100vw"
                       className="h-full w-full"
@@ -400,5 +410,35 @@ export function Hero({ d }: { d: Dictionary }) {
         <ContactLinks d={d} className="rule-top py-3 sm:py-2" />
       </div>
     </section>
+  );
+}
+
+/**
+ * Invitación junto al pentagrama, solo con ratón (en táctil no hay cursor que lo recorra):
+ * en silencio ofrece encender el sonido; con sonido, explica cómo tocarlo.
+ */
+function SoundHint({ d }: { d: Dictionary }) {
+  const on = useSoundEnabled();
+  return (
+    <p data-sound-hint className="-mt-3 hidden min-h-11 items-center gap-3 font-mono text-xs text-muted pointer-fine:lg:flex">
+      <SpeakerGlyph on={on} className={on ? "text-wine" : ""} />
+      {on ? (
+        <span>{d.hero.playHint}</span>
+      ) : (
+        <>
+          <span>{d.hero.soundHint}</span>
+          <button
+            type="button"
+            onClick={() => {
+              setSoundEnabled(true);
+              playPhrase(HELLO);
+            }}
+            className="inline-flex min-h-11 cursor-pointer items-center text-ink underline decoration-wine decoration-1 underline-offset-4 hover:text-wine"
+          >
+            {d.nav.soundCta} →
+          </button>
+        </>
+      )}
+    </p>
   );
 }

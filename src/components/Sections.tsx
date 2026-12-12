@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Flip, MOTION_OK, ScrollTrigger, gsap, useGSAP } from "@/lib/motion";
-import { contact, projects, stackGroups, type Dictionary } from "@/content/site";
+import { contact, projects, stackGroups, stackUsage, type Dictionary, type Project } from "@/content/site";
 import { Media } from "./Media";
 import { NoteHead, Rehearsal, VoiceSign } from "./Score";
 import { Polyphony } from "./Polyphony";
@@ -29,7 +29,7 @@ function SectionHead({
       <h2 id={id} className="text-4xl font-normal leading-tight xs:text-[2.625rem] sm:text-5xl lg:text-6xl lg:leading-none">
         {title}
       </h2>
-      {intro ? <p className={`max-w-md text-base text-muted sm:text-lg sm:text-ink ${hideIntroMobile ? "hidden sm:block" : ""}`}>{intro}</p> : null}
+      {intro ? <p data-lines className={`max-w-md text-base text-muted sm:text-lg sm:text-ink ${hideIntroMobile ? "hidden sm:block" : ""}`}>{intro}</p> : null}
     </div>
   );
 }
@@ -39,7 +39,6 @@ const grid = "grid gap-6 sm:gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg
 
 export function Work({ d }: { d: Dictionary }) {
   const { mode } = useMode();
-  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const sectionRef = useRef<HTMLElement>(null);
   const listRef = useRef<HTMLOListElement>(null);
   const flipState = useRef<Flip.FlipState | null>(null);
@@ -80,31 +79,51 @@ export function Work({ d }: { d: Dictionary }) {
     { scope: sectionRef },
   );
 
-  // "Ver más" en móvil cambia el alto de la lista: las animaciones de más abajo recalculan.
-  useEffect(() => {
-    const id = window.requestAnimationFrame(() => ScrollTrigger.refresh());
-    return () => window.cancelAnimationFrame(id);
-  }, [expanded]);
   const ordered = [...projects].sort((a, b) => {
     const ra = mode === "general" || a.modes.includes(mode) ? 0 : 1;
     const rb = mode === "general" || b.modes.includes(mode) ? 0 : 1;
     return ra - rb;
   });
 
+  // Proyecto en pantalla: el que cruza una franja en el tercio superior de la ventana.
+  const [inView, setInView] = useState<string | null>(null);
+  useEffect(() => {
+    const items = listRef.current?.querySelectorAll<HTMLElement>("[data-work]");
+    if (!items?.length) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setInView((e.target as HTMLElement).dataset.work ?? null);
+      },
+      { rootMargin: "-35% 0px -60% 0px" },
+    );
+    items.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
   return (
     <section ref={sectionRef} id="trabajo" aria-labelledby="work-title" className="bar-double surface-panel section-y">
       <div className={`${wrap} ${grid}`}>
-        <SectionHead id="work-title" kicker={d.work.kicker} label={d.nav.section} title={d.work.title} intro={d.work.intro} hideIntroMobile />
+        {/* En escritorio la columna izquierda acompaña la lista: el título y un índice que marca el proyecto en pantalla. */}
+        <div className="flex flex-col gap-8 lg:sticky lg:top-[calc(var(--header-h,4rem)+2.5rem)] lg:self-start">
+          <SectionHead id="work-title" kicker={d.work.kicker} label={d.nav.section} title={d.work.title} intro={d.work.intro} hideIntroMobile />
+          <WorkIndex d={d} order={ordered.map((p) => p.slug)} active={inView} />
+        </div>
         <ol ref={listRef} className="rule-top">
           {ordered.map((p) => {
             const it = d.work.items[p.slug];
             const relevant = mode !== "general" && p.modes.includes(mode);
             const silent = mode !== "general" && !p.modes.includes(mode);
-            const isOpen = Boolean(expanded[p.slug]);
             return (
-              <li key={p.slug} id={`trabajo-${p.slug}`} data-work={p.slug} data-silent={silent} className="scroll-mt-24 rule-bottom grid gap-4 py-6 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10 md:py-8">
-                <div data-curtain className="overflow-hidden">
-                  <Media name={p.image} loop={p.loop} alt={it.alt} sizes="(min-width: 768px) 30vw, 100vw" className={`aspect-[16/9] transition-[filter] duration-500 md:aspect-[4/3] ${silent ? "grayscale-[0.85]" : ""}`} />
+              <li key={p.slug} id={`trabajo-${p.slug}`} data-work={p.slug} data-silent={silent} className="group scroll-mt-24 rule-bottom grid gap-4 py-6 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10 md:py-8">
+                {/* Al pasar el cursor la imagen se acerca un poco; la de YBank viaja a la página del caso. */}
+                <div data-curtain className="overflow-hidden" style={p.links?.case ? { viewTransitionName: `case-${p.slug}` } : undefined}>
+                  <Media
+                    name={p.image}
+                    loop={p.loop}
+                    alt={it.alt}
+                    sizes="(min-width: 768px) 30vw, 100vw"
+                    className={`aspect-[16/9] transition-[filter,scale] duration-700 ease-out motion-safe:group-hover:scale-[1.035] md:aspect-[4/3] ${silent ? "grayscale-[0.85]" : ""}`}
+                  />
                 </div>
                 <div className={`flex flex-col gap-2 sm:gap-3 ${relevant ? `border-l-[3px] ${mode === "qa" ? "border-verify" : "border-wine"} pl-3 sm:border-l-0 sm:pl-0` : ""}`}>
                   <p className="flex flex-wrap items-baseline gap-x-3 font-mono text-sm text-muted">
@@ -129,30 +148,21 @@ export function Work({ d }: { d: Dictionary }) {
                     </em>
                   </h3>
                   {relevant ? <p className={`hidden font-mono text-xs uppercase tracking-[0.12em] sm:block ${mode === "qa" ? "text-verify" : "text-wine"}`}>{d.work.relevant}</p> : null}
-                  <p className={`max-w-[60ch] text-[0.9375rem] leading-relaxed md:text-base ${isOpen ? "" : "line-clamp-2 md:line-clamp-none"}`}>
+                  <p data-summary className="max-w-[60ch] text-[0.9375rem] leading-relaxed md:text-base">
                     {it.summary}
                   </p>
                   {it.note ? (
-                    <p className={`text-sm italic text-muted md:text-base ${isOpen ? "" : "hidden md:block"}`}>{it.note}</p>
+                    <p className="text-sm italic text-muted md:text-base">{it.note}</p>
                   ) : null}
-                  {isOpen ? (
-                    <ul className="flex flex-wrap gap-1.5 pt-1 md:hidden">
-                      {p.stack.map((tech) => (
-                        <li key={tech} className="bg-panel px-2.5 py-0.5 font-mono text-xs text-ink">
-                          {tech}
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
+                  <ul className="flex flex-wrap gap-1.5 pt-1 md:hidden">
+                    {p.stack.map((tech) => (
+                      <li key={tech} className="bg-panel px-2.5 py-0.5 font-mono text-xs text-ink">
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
                   <p className="hidden font-mono text-[0.8125rem] leading-relaxed text-muted md:block">{p.stack.join(" · ")}</p>
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    onClick={() => setExpanded((prev) => ({ ...prev, [p.slug]: !prev[p.slug] }))}
-                    className="inline-flex min-h-11 w-fit cursor-pointer items-center font-mono text-xs uppercase tracking-[0.08em] text-wine underline underline-offset-4 md:hidden"
-                  >
-                    {isOpen ? d.work.less : d.work.more}
-                  </button>
+                  <ProjectLinks links={p.links} labels={d.work.links} external={d.work.external} />
                 </div>
               </li>
             );
@@ -160,6 +170,79 @@ export function Work({ d }: { d: Dictionary }) {
         </ol>
       </div>
     </section>
+  );
+}
+
+/** Índice de Trabajo (solo escritorio): número, nombre y rol de cada proyecto; resalta el que está en pantalla. */
+function WorkIndex({ d, order, active }: { d: Dictionary; order: Project["slug"][]; active: string | null }) {
+  const { mode } = useMode();
+  return (
+    <nav aria-label={d.work.indexLabel} data-work-index className="hidden lg:block">
+      <ol className="rule-top">
+        {order.map((slug) => {
+          const p = projects.find((x) => x.slug === slug)!;
+          const on = active === slug;
+          const silent = mode !== "general" && !p.modes.includes(mode);
+          return (
+            <li key={slug} className="rule-bottom">
+              <a
+                href={`#trabajo-${slug}`}
+                aria-current={on ? "true" : undefined}
+                data-index-item={slug}
+                className={`group grid min-h-14 grid-cols-[2.5rem_minmax(0,1fr)] items-baseline py-2.5 no-underline transition-colors duration-300 hover:text-wine ${on ? "text-wine" : silent ? "text-muted" : "text-ink"}`}
+              >
+                <span className="font-mono text-sm">{p.num}</span>
+                <span>
+                  <span className={`relative block text-xl leading-tight transition-transform duration-300 ${on ? "translate-x-1 italic" : "group-hover:translate-x-1"}`}>
+                    {p.name}
+                  </span>
+                  <span className="block font-mono text-xs text-muted">{d.work.items[slug].role}</span>
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
+  );
+}
+
+/** Fila de acciones del proyecto: solo las que tienen dirección. Las externas abren aparte. */
+function ProjectLinks({
+  links,
+  labels,
+  external,
+}: {
+  links?: { case?: string; repo?: string; demo?: string; report?: string };
+  labels: { case: string; repo: string; demo: string; report: string };
+  external: string;
+}) {
+  const items = (["case", "demo", "repo", "report"] as const).filter((k) => links?.[k]).map((k) => [k, links![k]!] as const);
+  if (items.length === 0) return null;
+  return (
+    <ul data-project-links className="flex flex-wrap gap-x-6 gap-y-1 pt-1">
+      {items.map(([k, href]) => {
+        const out = /^https?:\/\//.test(href);
+        return (
+          <li key={k}>
+            <a
+              href={href}
+              data-project-link={k}
+              {...(out ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              className="inline-flex min-h-11 items-center gap-1.5 font-mono text-xs uppercase tracking-[0.08em] text-wine underline underline-offset-4 hover:text-ink"
+            >
+              {labels[k]}
+              {out ? (
+                <>
+                  <span aria-hidden="true">↗</span>
+                  <span className="sr-only"> ({external})</span>
+                </>
+              ) : null}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
@@ -179,6 +262,33 @@ function RepeatSign({ side }: { side: "start" | "end" }) {
       <span className="h-full w-px bg-ink" />
       <span className="w-1" />
       {dots}
+    </span>
+  );
+}
+
+/** Voz de cada grupo del Stack: construir y datos suenan en vino; verificar y observar, en esmeralda. */
+const stackVoice = (id: string) => (id === "verify" || id === "observe" ? "verify" : "wine");
+
+/** Números romanos de los proyectos donde se usó una tecnología, enlazados a su ficha en Trabajo. */
+function UsedIn({ tech, label }: { tech: string; label: string }) {
+  const used = stackUsage[tech];
+  if (!used?.length) return null;
+  return (
+    <span data-used-in={used.join(",")} className={`ml-2 inline-flex gap-1 font-mono text-[0.6875rem] text-muted`}>
+      <span className="sr-only">({label} </span>
+      {used.map((slug, i) => {
+        const p = projects.find((x) => x.slug === slug)!;
+        return (
+          <a key={slug} href={`#trabajo-${slug}`} title={p.name} className="no-underline hover:text-wine hover:underline">
+            <span aria-hidden="true">{p.num}</span>
+            <span className="sr-only">
+              {p.name}
+              {i < used.length - 1 ? ", " : ""}
+            </span>
+          </a>
+        );
+      })}
+      <span className="sr-only">)</span>
     </span>
   );
 }
@@ -254,13 +364,14 @@ export function Stack({ d }: { d: Dictionary }) {
           {primary.map((g) => (
             <div key={g.id} data-stack-mobile className="rule-bottom py-4">
               <p className="flex items-baseline gap-2 text-xl italic">
-                <NoteHead on tone={g.id === "verify" ? "verify" : "wine"} className="self-center text-base" />
+                <NoteHead on tone={stackVoice(g.id)} className="self-center text-base" />
                 {d.stack.groups[g.id]}
               </p>
               <ul className="mt-3 flex flex-wrap gap-1.5 font-mono text-xs">
-                {g.items.map((it) => (
-                  <li key={it} className="bg-panel px-2.5 py-1 text-ink">
+                {[...g.items].sort((a, b) => Number(!stackUsage[a]?.length) - Number(!stackUsage[b]?.length)).map((it) => (
+                  <li key={it} data-evidence={Boolean(stackUsage[it]?.length)} className={`bg-panel px-2.5 py-1 ${stackUsage[it]?.length ? "text-ink" : "text-muted"}`}>
                     {it}
+                    <UsedIn tech={it} label={d.stack.usedIn} />
                   </li>
                 ))}
               </ul>
@@ -304,17 +415,18 @@ export function Stack({ d }: { d: Dictionary }) {
           {(mode === "general" ? ordered : stackGroups).map((g, i) => {
             const silent = mode !== "general" && !(g.modes as readonly string[]).includes(mode);
             return (
-              <div key={g.id} data-stack={g.id} data-silent={silent} className={`rule-bottom py-6 transition-colors duration-300 lg:border-b-0 lg:px-6 ${i > 0 ? "lg:border-l lg:border-ink" : ""} ${g.id === "verify" ? "bg-verify-soft" : g.id === "build" || g.id === "data" ? "bg-wine-soft" : ""}`}>
+              <div key={g.id} data-stack={g.id} data-silent={silent} className={`rule-bottom py-6 transition-colors duration-300 lg:border-b-0 lg:px-6 ${i > 0 ? "lg:border-l lg:border-ink" : ""} ${stackVoice(g.id) === "verify" ? "bg-verify-soft" : "bg-wine-soft"}`} data-voice={stackVoice(g.id)}>
                 <dt className={`flex items-baseline gap-2 text-2xl italic transition-colors duration-300 ${silent ? "text-muted" : ""}`}>
-                  <NoteHead on={!silent} tone={g.id === "verify" ? "verify" : "wine"} className="self-center text-lg" />
+                  <NoteHead on={!silent} tone={stackVoice(g.id)} className="self-center text-lg" />
                   {d.stack.groups[g.id]}
                   {silent ? <span className="sr-only">({d.nav.silent})</span> : null}
                 </dt>
                 <dd className="mt-4">
                   <ul className={`flex flex-wrap gap-1.5 font-mono text-sm transition-colors duration-300 lg:flex-col lg:gap-1.5 ${silent ? "text-muted" : "text-ink"}`}>
-                    {g.items.map((it) => (
-                      <li key={it} className="bg-panel px-2.5 py-1 lg:bg-transparent lg:p-0">
+                    {[...g.items].sort((a, b) => Number(!stackUsage[a]?.length) - Number(!stackUsage[b]?.length)).map((it) => (
+                      <li key={it} data-evidence={Boolean(stackUsage[it]?.length)} className={`bg-panel px-2.5 py-1 lg:bg-transparent lg:p-0 ${!silent && !stackUsage[it]?.length ? "text-muted" : ""}`}>
                         {it}
+                        <UsedIn tech={it} label={d.stack.usedIn} />
                       </li>
                     ))}
                   </ul>
@@ -324,6 +436,7 @@ export function Stack({ d }: { d: Dictionary }) {
           })}
         </dl>
         </div>
+        <p data-stack-legend className="mt-4 font-mono text-xs text-muted">{d.stack.legend}</p>
       </div>
     </section>
   );
@@ -333,9 +446,9 @@ export function About({ d, now }: { d: Dictionary; now: string }) {
   return (
     <section id="sobre-mi" aria-labelledby="about-title" className="bar-double section-y">
       <div className={`${wrap} ${grid}`}>
-        <div className="flex flex-col gap-5 sm:gap-8">
+        <div className="flex flex-col gap-5 sm:gap-8 lg:sticky lg:top-[calc(var(--header-h,4rem)+2.5rem)] lg:self-start">
           <SectionHead id="about-title" kicker={d.about.kicker} label={d.nav.section} title={d.about.title} />
-          <Media name="firma-piano" alt={d.about.alt} sizes="(min-width: 1024px) 30vw, 100vw" className="aspect-[21/9] border-l-[6px] border-wine md:aspect-[4/3]" />
+          <Media name="retrato" ratio={1150 / 1600} alt={d.about.alt} sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 18rem" className="aspect-[23/32] w-full max-w-[18rem] border-l-[6px] border-wine md:max-w-none" />
         </div>
         <div className="flex flex-col gap-6 sm:gap-12">
           <div className="flex max-w-[60ch] flex-col gap-3 text-base leading-relaxed sm:gap-4 sm:text-xl lg:text-2xl">
@@ -365,34 +478,70 @@ export function About({ d, now }: { d: Dictionary; now: string }) {
             </details>
           </div>
 
-          <div className="gap-10 md:grid md:grid-cols-2">
-            <div className="sr-only md:not-sr-only">
-              <h3 className="kicker mb-3">{d.about.timelineTitle}</h3>
-              <ol className="rule-top" data-timeline>
-                {d.about.timeline.map((t) => (
-                  <li key={t.when + t.what} className="rule-bottom py-3">
-                    <p className="font-mono text-xs text-muted">{t.when}</p>
-                    <p>
-                      {t.what} <span className="italic text-muted">— {t.where}</span>
-                    </p>
-                  </li>
-                ))}
-              </ol>
-            </div>
-            <div className="hidden md:block">
-              <h3 className="kicker mb-3">{d.about.eduTitle}</h3>
-              <ul className="rule-top">
-                {d.about.edu.map((e) => (
-                  <li key={e} className="rule-bottom py-3">
-                    {e}
-                  </li>
-                ))}
-              </ul>
-            </div>
+          {/* La trayectoria se ve una sola vez (en la figura de arriba); esta lista es su texto para lectores de pantalla. */}
+          <div className="sr-only">
+            <h3>{d.about.timelineTitle}</h3>
+            <ol data-timeline>
+              {d.about.timeline.map((t) => (
+                <li key={t.when + t.what}>
+                  {t.when}: {t.what}, {t.where}
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="hidden md:block">
+            <h3 className="kicker mb-3">{d.about.eduTitle}</h3>
+            <ul className="rule-top">
+              {d.about.edu.map((e) => (
+                <li key={e} className="rule-bottom py-3">
+                  {e}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
     </section>
+  );
+}
+
+/** Evita que un compuesto con guion ("back-end") se parta al final de una línea. */
+function keepCompoundsWhole(text: string) {
+  return text.split(/(\S+-\S+)/).map((part, i) =>
+    i % 2 === 1 ? (
+      <span key={i} className="whitespace-nowrap">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  );
+}
+
+/** Copiar el correo: sirve aunque el visitante no tenga un cliente de correo configurado. */
+function CopyEmail({ email, label, done }: { email: string; label: string; done: string }) {
+  const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    if (!copied) return;
+    const t = window.setTimeout(() => setCopied(false), 2500);
+    return () => window.clearTimeout(t);
+  }, [copied]);
+  return (
+    <p className="flex items-center gap-3 font-mono text-sm">
+      <button
+        type="button"
+        data-copy-email
+        onClick={() => {
+          void navigator.clipboard?.writeText(email).then(() => setCopied(true));
+        }}
+        className="inline-flex min-h-11 w-fit cursor-pointer items-center border border-paper px-3 hover:bg-paper hover:text-wine"
+      >
+        {label}
+      </button>
+      <span role="status" aria-live="polite" data-copy-status>
+        {copied ? `✓ ${done}` : ""}
+      </span>
+    </p>
   );
 }
 
@@ -432,11 +581,14 @@ export function Contact({ d }: { d: Dictionary }) {
           </h2>
         </div>
         <div className="flex flex-col gap-7 sm:gap-10">
-          <p className="max-w-[40ch] text-xl leading-snug sm:text-2xl lg:text-3xl">{d.contact.body}</p>
+          <p data-lines className="max-w-[40ch] text-xl leading-snug sm:text-2xl lg:text-3xl">{keepCompoundsWhole(d.contact.body)}</p>
           {contact.email ? (
-            <a href={`mailto:${contact.email}`} className="w-fit break-all text-xl italic underline decoration-1 underline-offset-[6px] hover:text-panel sm:text-3xl lg:text-4xl">
-              {contact.email}
-            </a>
+            <div className="flex flex-col gap-3">
+              <a href={`mailto:${contact.email}`} className="w-fit break-all text-xl italic underline decoration-1 underline-offset-[6px] hover:text-panel sm:text-3xl lg:text-4xl">
+                {contact.email}
+              </a>
+              <CopyEmail email={contact.email} label={d.contact.copy} done={d.contact.copied} />
+            </div>
           ) : null}
           <ul className="flex flex-wrap gap-x-8 gap-y-2 font-mono text-sm">
             {contact.github ? (

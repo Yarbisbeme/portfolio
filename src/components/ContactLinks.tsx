@@ -3,7 +3,8 @@
 import { contact, type Dictionary } from "@/content/site";
 import { useMode } from "./mode";
 
-/** Email · GitHub · LinkedIn · CV según el enfoque. Se usa al pie del hero y en el contacto. */
+/** Email · GitHub · LinkedIn · CV según el enfoque. Se usa al pie del hero y en el contacto.
+ *  Los CV son botones vino en todos los anchos: es la acción principal del pie. */
 export function ContactLinks({ d, className = "", showEmail = true }: { d: Dictionary; className?: string; showEmail?: boolean }) {
   const { mode } = useMode();
   const cvs = (
@@ -40,14 +41,14 @@ export function ContactLinks({ d, className = "", showEmail = true }: { d: Dicti
           </a>
         </li>
       ) : null}
-      <li className="order-first flex w-full flex-wrap gap-2 pt-2 sm:order-none sm:ml-auto sm:w-auto sm:gap-x-8 sm:pt-0">
+      <li className="order-first flex w-full flex-wrap gap-2 pt-2 sm:order-none sm:ml-auto sm:w-auto sm:gap-3 sm:pt-0">
         {cvs.map((c) => (
           <a
             key={c.href}
             href={c.href}
             data-cv
             download
-            className="inline-flex min-h-11 flex-1 items-center justify-center border border-wine bg-wine px-3.5 text-center text-paper no-underline hover:border-ink hover:bg-ink sm:inline-block sm:min-h-0 sm:flex-none sm:border-0 sm:bg-transparent sm:px-0 sm:py-3 sm:text-left sm:text-wine sm:underline sm:decoration-1 sm:underline-offset-4 sm:hover:bg-transparent sm:hover:text-ink"
+            className="inline-flex min-h-11 flex-1 items-center justify-center border border-wine bg-wine px-4 text-center text-paper no-underline transition-colors hover:border-ink hover:bg-ink sm:flex-none"
           >
             {c.label} ↓
           </a>

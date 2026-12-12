@@ -34,7 +34,7 @@
     font-family: var(--font-serif);
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: calc(var(--header-h, 4rem) + 1rem);
   }
 
   body {
@@ -315,15 +315,19 @@
   top: 3px;
 }
 
-/* Mientras GSAP prepara la entrada del hero, el hero no se pinta. Solo con CSS (sin scripts en
-   <head>, que rompían la hidratación cuando una herramienta inyecta los suyos, como Cypress):
-   - GSAP pone html.motion-ready al empezar la entrada;
-   - si el JS no llega, el hero aparece igual a los 2.5 s;
+/* Mientras GSAP prepara la entrada del hero, lo que se anima no se pinta. Solo con CSS (sin scripts
+   en <head>, que rompían la hidratación cuando una herramienta inyecta los suyos, como Cypress):
+   - el titular y su antetítulo ([data-hero-static]) se ven desde el primer pintado: son el LCP;
+   - GSAP pone html.motion-ready al empezar la entrada del resto;
+   - si el JS no llega, el resto aparece igual a los 0.8 s;
    - con "reducir movimiento" nunca se oculta. */
 @media (prefers-reduced-motion: no-preference) {
   html:not(.motion-ready) [data-hero] {
     visibility: hidden;
-    animation: hero-fallback 0s linear 2.5s forwards;
+    animation: hero-fallback 0s linear 0.8s forwards;
+  }
+  html:not(.motion-ready) [data-hero] [data-hero-static] {
+    visibility: visible;
   }
 }
 @keyframes hero-fallback {
@@ -344,4 +348,71 @@
   top: 4px;
   height: 5px;
   background: currentColor;
+}
+
+/* Sonido: un punto vino invita a encenderlo; late tres veces cuando termina la intro y se queda quieto. */
+.sound-invite {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  background: var(--color-wine);
+  box-shadow: 0 0 0 2px var(--color-paper);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-intro="done"] .sound-invite::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--color-wine);
+    animation: sound-invite 1.4s ease-out 0.6s 3 both;
+  }
+  .sound-wave {
+    animation: sound-wave 1.6s ease-in-out infinite;
+  }
+}
+@keyframes sound-invite {
+  from { transform: scale(1); opacity: 0.7; }
+  to { transform: scale(3.2); opacity: 0; }
+}
+@keyframes sound-wave {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* Fase 3 de movimiento. Todo queda quieto con "reducir movimiento".
+   - Las imágenes se funden sobre el color del panel al cargar (solo cuando hay JS que lo marque).
+   - Al ir de una página a otra del sitio, la vista se funde; la imagen de un proyecto viaja
+     hasta la cabecera de su caso (View Transitions entre documentos, donde el navegador las tenga). */
+@media (prefers-reduced-motion: no-preference) {
+  html.motion-ready img[data-fade]:not([data-loaded]) {
+    opacity: 0;
+  }
+  img[data-fade] {
+    transition: opacity 0.6s ease-out;
+  }
+
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root) {
+    animation: page-out 0.28s ease-in both;
+  }
+  ::view-transition-new(root) {
+    animation: page-in 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  ::view-transition-group(*) {
+    animation-duration: 0.55s;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+}
+@keyframes page-out {
+  to { opacity: 0; transform: translateY(-12px); }
+}
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(16px); }
 }

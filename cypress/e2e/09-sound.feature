@@ -23,3 +23,10 @@ Feature: Sound is opt-in and never plays on its own
   Scenario: Listening to the suite is a request for sound in itself
     When I listen to the latest run
     Then audio has been started
+
+  Scenario: On a phone the sound switch is in the bar and the language is in the menu
+    Given I am on a phone screen
+    Then the sound switch is in the top bar
+    And the language switch is not in the top bar
+    When I open the menu
+    Then I can switch the language from the menu

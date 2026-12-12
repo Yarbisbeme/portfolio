@@ -14,6 +14,8 @@ Given("I open the portfolio in {string}", (lang: Lang) => home.visit(lang));
 
 Given("I open the portfolio in {string} with the focus {string}", (lang: Lang, focus: Focus) => home.visit(lang, focus));
 
+Given("I open the portfolio in {string} at the section {string}", (lang: Lang, hash: string) => home.visit(lang, undefined, hash));
+
 Given("the visitor prefers reduced motion", () => {
   cy.wrap(
     Cypress.automation("remote:debugger:protocol", {
@@ -90,6 +92,27 @@ Then("the headline reads {string}", (text: string) => {
   cy.get("h1").should("contain.text", text);
 });
 
+Then("the page does not show {string}", (text: string) => {
+  home.pageText().should("not.contain", text);
+});
+
+Then("the navigation link to the {word} page reads {string}", (path: string, label: string) => {
+  home.navLinkTo(path).should("have.text", label);
+});
+
+// ── Coda · contacto ───────────────────────────────────────────
+When("I copy the email address from the coda", () => home.copyEmailFromCoda());
+
+Then("the clipboard holds the email address", () => {
+  home.codaEmail().then((email) => {
+    cy.get("@clipboardWrite").should("have.been.calledOnceWith", email);
+  });
+});
+
+Then("the page announces {string}", (text: string) => {
+  home.copyStatus().should("contain.text", text);
+});
+
 // ── Accesibilidad ─────────────────────────────────────────────
 Then("the page has no serious accessibility violations", () => {
   // Se evalúa la página en reposo: la entrada animada del hero ya terminó.
@@ -155,11 +178,10 @@ Then("I am back at the top of the score", () => {
   cy.window().its("scrollY").should("be.lt", 50);
 });
 
-When("I read the score as {string} from the header", (label: string) => {
-  cy.viewport(1440, 900);
-  cy.get("[data-header-mode]").contains(label).click();
+When("I scroll {int} pixels down", (px: number) => {
+  cy.window().then((win) => win.scrollTo({ top: win.scrollY + px, behavior: "instant" }));
+  cy.window().its("scrollY").should("be.gte", px - 2);
 });
-
 Then("the work {string} is silent", (slug: string) => {
   cy.get(`[data-work="${slug}"]`).should("have.attr", "data-silent", "true");
 });
@@ -243,11 +265,18 @@ Given("I am on a phone held sideways", () => {
   cy.get('#como-trabajo[data-how-layout="flow"]').should("exist");
 });
 
+// Desplazamiento instantáneo (el html usa scroll-behavior: smooth) y comprobado: si un
+// refresh de ScrollTrigger tras el cambio de viewport devuelve la página arriba, se repite.
 When("I scroll to the end of {string}", () => {
   cy.get("#como-trabajo > div").first().then(($track) => {
     const el = $track[0];
-    const top = el.getBoundingClientRect().top + pageScrollY(el);
-    cy.scrollTo(0, Math.round(top + el.offsetHeight - pageHeight(el) - 4), { duration: 0 });
+    const win = el.ownerDocument.defaultView!;
+    const target = () =>
+      Math.round(el.getBoundingClientRect().top + pageScrollY(el) + el.offsetHeight - pageHeight(el) - 4);
+    cy.wrap(null, { timeout: 4000 }).should(() => {
+      if (Math.abs(win.scrollY - target()) > 2) win.scrollTo({ top: target(), behavior: "instant" });
+      expect(Math.abs(win.scrollY - target()), "scroll at the end of the section").to.be.at.most(2);
+    });
   });
 });
 
@@ -296,7 +325,7 @@ Then("every cliché I passed is struck through", () => {
 });
 
 // ── 08 · /automation y /dev ───────────────────────────────────────────────
-const pagePath: Record<string, string> = { suite: "automation", code: "dev" };
+const pagePath: Record<string, string> = { suite: "automation", code: "dev", ybank: "ybank" };
 
 Given("I open the {word} page in {string}", (page: string, lang: string) => {
   cy.visit(`/${lang}/${pagePath[page]}/`);
@@ -305,6 +334,23 @@ Given("I open the {word} page in {string}", (page: string, lang: string) => {
 
 Then("the playhead is on step {int}", (n: number) => {
   cy.get("[data-playhead]").should("have.attr", "data-playhead", String(n - 1));
+});
+
+When("I choose the scenario {string}", (name: string) => {
+  cy.contains("[data-scenario-list] button", name).click();
+});
+
+Then("the player opens on the failing step of the first red scenario, if there is one", () => {
+  // Con una ejecución toda en verde no hay nada que abrir: el reproductor empieza en el paso 1.
+  cy.get("[data-scenario-list] button").then(($b) => {
+    const red = [...$b].find((b) => b.getAttribute("data-status") === "failed");
+    if (!red) {
+      cy.get("[data-playhead]").should("have.attr", "data-playhead", "0");
+      return;
+    }
+    cy.wrap(red).should("have.attr", "aria-current", "true");
+    cy.get('[data-step-staff] [data-step-note="failed"]').should("have.length", 1);
+  });
 });
 
 When("I go to the next step", () => {
@@ -362,6 +408,25 @@ Then("no audio has been started", () => {
 
 Then("audio has been started", () => {
   cy.window().its("__audio").should("be.gte", 1);
+});
+
+// En móvil el idioma ya se toma del navegador: la barra se queda con el sonido.
+Then("the sound switch is in the top bar", () => {
+  cy.get("header > div [data-sound-toggle]").filter(":visible").should("have.length", 1).and("have.attr", "aria-pressed", "false");
+});
+
+Then("the language switch is not in the top bar", () => {
+  cy.get("header > div a[hreflang]").should("not.be.visible");
+});
+
+When("I open the menu", () => {
+  cy.get('[aria-controls="menu-movil"]').click();
+});
+
+Then("I can switch the language from the menu", () => {
+  cy.get("#menu-movil a[hreflang]").should("be.visible").click();
+  cy.location("pathname").should("eq", "/en/");
+  cy.get("html").should("have.attr", "lang", "en");
 });
 
 Then("sound is off", () => {
@@ -610,4 +675,157 @@ When("I go to the last screen of the story", () => {
 
 Then("the story offers a way back to the portfolio", () => {
   cy.get('[data-slide="9"] [data-wrapped-back]').should("be.visible").and("have.attr", "href").and("match", /^\/(es|en)\/$/);
+});
+
+// ── 12 · Navegación y proyectos ───────────────────────────────────────────
+Then("the header is still at the top of the screen", () => {
+  home.siteHeader().should("be.visible").then(($h) => {
+    expect($h[0].getBoundingClientRect().top).to.be.within(-1, 1);
+  });
+});
+
+Then("the header offers the sections {string}", (list: string) => {
+  home.headerAnchors().then(($a) => {
+    expect([...$a].map((a) => a.textContent?.trim())).to.deep.eq(list.split(","));
+  });
+});
+
+When("I open the extras", () => home.openExtras());
+
+Then("the extras lead to the pages {string}", (list: string) => {
+  home.extrasLinks().then(($a) => {
+    const paths = [...$a].map((a) => a.getAttribute("href")?.replace(/^\/(es|en)\//, "").replace(/\/$/, ""));
+    expect(paths).to.deep.eq(list.split(","));
+  });
+});
+
+Then("the header has no focus selector of its own", () => {
+  home.visibleHeaderFocusSwitches().should("have.length", 0);
+});
+
+Then("every project summary reads in full", () => {
+  home.workSummaries().each(($p) => {
+    const style = $p[0].ownerDocument.defaultView!.getComputedStyle($p[0]);
+    expect(style.webkitLineClamp === "" || style.webkitLineClamp === "none", "no line clamp").to.eq(true);
+    expect($p[0].scrollHeight, "nothing hidden").to.be.at.most($p[0].clientHeight + 1);
+  });
+});
+
+Then("every project link that leaves the site opens safely", () => {
+  home.projectLinks().each(($a) => {
+    const href = $a.attr("href") ?? "";
+    if (/^https?:\/\//.test(href)) {
+      expect($a.attr("target")).to.eq("_blank");
+      expect($a.attr("rel") ?? "").to.contain("noopener");
+    }
+  });
+});
+
+// ── 13 · Sistema de voces ─────────────────────────────────────────────────
+Then("the stack column {string} sounds in the {string} voice", (id: string, voice: string) => {
+  home.stackColumn(id).should("have.attr", "data-voice", voice);
+});
+
+Then("the stack says {string} was used in {string}", (tech: string, slugs: string) => {
+  cy.viewport(1440, 900);
+  home.stackUsage(tech).should("eq", slugs);
+});
+
+Then("every note head of the tuning staff is at least {int} pixels tall", (px: number) => {
+  cy.viewport(1440, 900);
+  cy.get("[data-tuning]").first().scrollIntoView({ offset: { top: -200, left: 0 } });
+  cy.get("[data-tuning] svg").should(($svgs) => {
+    const heads = [...$svgs]
+      .filter((s) => s.getBoundingClientRect().width > 0)
+      .flatMap((s) => Array.from(s.querySelectorAll("[data-tuning-note] ellipse")));
+    expect(heads.length).to.be.greaterThan(0);
+    heads.forEach((h) => expect(h.getBoundingClientRect().height).to.be.at.least(px));
+  });
+});
+
+Then("the double bar of {string} is fully drawn", (id: string) => {
+  cy.get(`#${id}.bar-double`).should(($s) => {
+    const win = $s[0].ownerDocument.defaultView!;
+    expect(win.getComputedStyle($s[0]).getPropertyValue("--bar").trim()).to.eq("100%");
+  });
+});
+
+When("I follow the case study link of {string}", (slug: string) => {
+  cy.get(`#trabajo-${slug} [data-project-link="case"]`).click();
+});
+
+Then("I am on the {string} case study", (slug: string) => {
+  cy.location("pathname").should("match", new RegExp(`/${slug}/$`));
+  cy.get(`main[data-case="${slug}"] h1`).should("be.visible");
+});
+
+Then("every screenshot of the case has a description", () => {
+  cy.get("[data-case-screen] img").should("have.length.at.least", 4).each(($img) => {
+    expect(($img.attr("alt") ?? "").trim().length, "alt").to.be.greaterThan(20);
+  });
+});
+
+Then("every link that leaves the case opens safely", () => {
+  cy.get("[data-case-link]").should("have.length.at.least", 2).each(($a) => {
+    expect($a.attr("target")).to.eq("_blank");
+    expect($a.attr("rel") ?? "").to.contain("noopener");
+  });
+});
+
+Then("the case explains how it is tested with {string}", (csv: string) => {
+  const tools = csv.split(",").map((s) => s.trim());
+  cy.get("[data-case-tests]").within(() => tools.forEach((t) => cy.contains("dt", t)));
+});
+
+Then("the work image of {string} is a real screenshot", (slug: string) => {
+  cy.get(`#trabajo-${slug} img`).first().should("have.attr", "alt").and("not.match", /^(Bodegón|Still life)/);
+});
+
+Then("each role in the career appears once on screen", () => {
+  cy.get("[data-timeline]").should(($ol) => {
+    const win = $ol[0].ownerDocument.defaultView!;
+    // La lista queda para lectores de pantalla: su caja es de 1 px y recorta lo que tiene dentro.
+    const wrap = $ol.parent()[0];
+    const box = wrap.getBoundingClientRect();
+    expect(box.width * box.height, "visible area of the list").to.be.lessThan(4);
+    expect(win.getComputedStyle(wrap).overflow).to.eq("hidden");
+  });
+  cy.get("[data-polyphony] figcaption").should("be.visible");
+  cy.get("[data-polyphony-hint]").should("be.visible");
+});
+
+// ── Primera pantalla, CV y nombre del menú ────────────────────
+When("I follow {string} from the opening", (label: string) => {
+  cy.get("[data-see-work]").should("be.visible").and("contain.text", label).click();
+});
+
+Then("the work section is in view", () => {
+  cy.get("#trabajo").should(($s) => {
+    const top = $s[0].getBoundingClientRect().top;
+    expect(top).to.be.lessThan(Cypress.config("viewportHeight") / 2);
+  });
+});
+
+Then("every CV link is a solid wine button", () => {
+  cy.get("[data-hero] [data-cv]").each(($a) => {
+    const bg = getComputedStyle($a[0]).backgroundColor;
+    expect(bg, "fondo del CV").not.to.match(/rgba\(0, 0, 0, 0\)|transparent/);
+  });
+});
+
+Then("the main navigation is named {string}", (name: string) => {
+  cy.get("header nav").first().should("have.attr", "aria-label", name);
+});
+
+// ── Sitemap ───────────────────────────────────────────────────
+When("I request {string}", (path: string) => {
+  cy.request(path).as("response");
+});
+
+Then("the response lists {string} and {string}", (a: string, b: string) => {
+  cy.get<Cypress.Response<string>>("@response").then((r) => {
+    expect(r.status).to.eq(200);
+    expect(r.body).to.include(`${a}</loc>`);
+    expect(r.body).to.include(`${b}</loc>`);
+  });
 });

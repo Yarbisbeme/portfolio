@@ -12,9 +12,9 @@ const GRAND = "[data-grand-staff]";
 const focusLabel: Record<string, Focus> = { General: "general", "Back-End": "backend", QA: "qa" };
 
 export class HomePage {
-  visit(lang: Lang, focus?: Focus) {
+  visit(lang: Lang, focus?: Focus, hash = "") {
     const query = focus && focus !== "general" ? `?enfoque=${focus}` : "";
-    cy.visit(`/${lang}/${query}`);
+    cy.visit(`/${lang}/${query}${hash ? `#${hash}` : ""}`);
     cy.get("h1").should("be.visible");
     // La página está lista cuando el hero terminó su entrada (o no la tuvo: movimiento reducido).
     cy.get("html.motion-ready", { timeout: 8000 }).should("not.have.attr", "data-intro", "running");
@@ -67,6 +67,76 @@ export class HomePage {
 
   preview() {
     return cy.get('[data-preview] [data-shown="true"]');
+  }
+
+  /** Texto visible de la página entera (header, secciones y coda). */
+  pageText() {
+    return cy.get("body").invoke("text");
+  }
+
+  /** Enlace de la navegación principal que lleva a una ruta (p. ej. "automation"). */
+  navLinkTo(path: string) {
+    return cy.get(`header nav a[href$="/${path}/"]`).first();
+  }
+
+  /** Correo que ofrece la Coda (el del enlace mailto). */
+  codaEmail() {
+    return cy.get('#contacto a[href^="mailto:"]').first().invoke("attr", "href").then((href) => String(href).replace("mailto:", ""));
+  }
+
+  /** Pulsa "Copiar correo" con el portapapeles del navegador observado (sin pedir permisos reales). */
+  copyEmailFromCoda() {
+    cy.window().then((win) => {
+      if (!win.navigator.clipboard) {
+        Object.defineProperty(win.navigator, "clipboard", { value: { writeText: () => Promise.resolve() }, configurable: true });
+      }
+      cy.stub(win.navigator.clipboard, "writeText").as("clipboardWrite").resolves();
+    });
+    cy.get("[data-copy-email]").scrollIntoView().click();
+  }
+
+  copyStatus() {
+    return cy.get("[data-copy-status]");
+  }
+
+  siteHeader() {
+    return cy.get("[data-site-header]");
+  }
+
+  /** Enlaces visibles de la navegación principal en escritorio. */
+  headerAnchors() {
+    return cy.get("[data-site-header] nav > ul > li > a").filter(":visible");
+  }
+
+  openExtras() {
+    cy.get("[data-extras]").click();
+    cy.get("[data-extras]").should("have.attr", "aria-expanded", "true");
+  }
+
+  extrasLinks() {
+    return cy.get("#menu-extras a").filter(":visible");
+  }
+
+  /** Selectores de enfoque («Leer como») que se ven ahora mismo, fuera del hero. */
+  visibleHeaderFocusSwitches() {
+    return cy.get("body").then(($b) => Cypress.$($b).find("[data-header-mode]").filter(":visible"));
+  }
+
+  workSummaries() {
+    return cy.get("[data-work] [data-summary]");
+  }
+
+  stackColumn(id: string) {
+    return cy.get(`[data-stack="${id}"]`);
+  }
+
+  /** Proyectos (por slug) que la columna del Stack atribuye a una tecnología. */
+  stackUsage(tech: string) {
+    return cy.get("[data-stack-grid] li").contains(tech).closest("li").find("[data-used-in]").invoke("attr", "data-used-in");
+  }
+
+  projectLinks() {
+    return cy.get("#trabajo").then(($s) => Cypress.$($s).find("[data-project-link]"));
   }
 }
 

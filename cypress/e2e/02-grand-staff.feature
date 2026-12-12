@@ -11,7 +11,7 @@ Feature: The grand staff responds to the projects
 
     Examples:
       | project      | notes                                               |
-      | YBank        | PostgreSQL, WebdriverIO, Appium                     |
+      | YBank        | PostgreSQL, Playwright                              |
       | Eikôn        | C#, .NET Core, FastAPI, SQL Server, xUnit, Playwright |
       | TMM          | WebdriverIO, Appium, Cucumber, SigNoz               |
       | Los Hidalgos | C#, ASP.NET, SQL Server                             |

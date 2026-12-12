@@ -67,7 +67,7 @@ export function Polyphony({ d, now }: { d: Dictionary; now: string }) {
 
   return (
     <figure ref={figRef} className="flex flex-col gap-2" data-polyphony>
-      <figcaption className="kicker md:sr-only">{d.about.timelineTitle}</figcaption>
+      <figcaption className="kicker">{d.about.timelineTitle}</figcaption>
       <div aria-hidden="true" title={d.about.timelineStaff} className="grid grid-cols-[3.25rem_minmax(0,1fr)] gap-x-2 sm:grid-cols-[5rem_minmax(0,1fr)]">
         <div className="relative h-36 font-serif text-base italic text-muted sm:h-40 sm:text-xl">
           <span className="absolute top-[30%] -translate-y-1/2">Build</span>
@@ -95,10 +95,10 @@ export function Polyphony({ d, now }: { d: Dictionary; now: string }) {
             const on = sounds(v);
             const left = pct(from);
             const width = `calc(${pct(to - from)} - 3px)`;
-            const bar = (voice: "build" | "verify") => `absolute h-[5px] -translate-y-1/2 transition-colors duration-300 ${on ? (voice === "verify" ? "bg-verify" : "bg-wine") : "bg-rest"}`;
+            const bar = (voice: "build" | "verify") => `absolute h-[5px] -translate-y-1/2 after:absolute after:inset-x-0 after:-inset-y-2.5 after:content-[''] transition-colors duration-300 ${on ? (voice === "verify" ? "bg-verify" : "bg-wine") : "bg-rest"}`;
             const label = `absolute whitespace-nowrap font-mono text-[0.6875rem] leading-none transition-colors duration-300 sm:text-xs ${on ? "text-ink" : "text-muted"}`;
             return (
-              <div key={t.when + t.what} data-voice={v} data-sounding={on} data-at={(from / total).toFixed(4)} data-len={((to - from) / total).toFixed(4)}>
+              <div key={t.when + t.what} title={`${t.what} — ${t.where} · ${t.when}`} data-voice={v} data-sounding={on} data-at={(from / total).toFixed(4)} data-len={((to - from) / total).toFixed(4)}>
                 {v !== "verify" ? <span data-pbar className={`${bar("build")} top-[30%]`} style={{ left, width }} /> : null}
                 {v !== "build" ? <span data-pbar className={`${bar("verify")} top-[70%]`} style={{ left, width }} /> : null}
                 {v === "both" ? <span data-ptie className={`absolute top-[30%] h-[40%] w-[1.5px] ${on ? "bg-wine" : "bg-rest"}`} style={{ left }} /> : null}
@@ -110,6 +110,10 @@ export function Polyphony({ d, now }: { d: Dictionary; now: string }) {
           })}
         </div>
       </div>
+      <p className="mt-6 max-w-[60ch] text-sm text-muted" data-polyphony-hint>
+        {d.about.timelineHint}
+        <span className="hidden [@media(hover:hover)]:inline"> {d.about.timelineHover}</span>
+      </p>
     </figure>
   );
 }
