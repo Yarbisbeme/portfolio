@@ -14,3 +14,7 @@ Feature: Bilingual portfolio
     Then the navigation link to the automation page reads "Automatización"
     And the page does not show "Data & APIs"
     And the page does not show "Automate & Observe"
+
+  Scenario: Search engines get a sitemap with both languages
+    When I request "/sitemap.xml"
+    Then the response lists "/es/" and "/en/"

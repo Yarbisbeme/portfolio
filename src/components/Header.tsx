@@ -66,7 +66,7 @@ export function Header({ d, lang }: { d: Dictionary; lang: Locale }) {
           <a href={`/${lang}/`} className="py-3 font-medium no-underline">
             {siteConfig.authorName}
           </a>
-          <nav aria-label="Principal" className="hidden lg:block">
+          <nav aria-label={d.nav.main} className="hidden lg:block">
             <ul className="flex items-center gap-6 xl:gap-9">
               {anchors.map(([href, label]) => (
                 <li key={href}>
@@ -130,7 +130,7 @@ export function Header({ d, lang }: { d: Dictionary; lang: Locale }) {
           </div>
         </div>
         {open ? (
-          <nav id="menu-movil" aria-label="Principal" className="rule-top max-h-[calc(100svh-var(--header-h,4rem))] overflow-y-auto lg:hidden">
+          <nav id="menu-movil" aria-label={d.nav.main} className="rule-top max-h-[calc(100svh-var(--header-h,4rem))] overflow-y-auto lg:hidden">
             <div className="mx-auto max-w-[90rem] px-5 pt-4 sm:px-8 lg:hidden">
               <VoiceSwitch d={d} variant="full" />
             </div>

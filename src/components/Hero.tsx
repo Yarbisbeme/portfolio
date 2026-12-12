@@ -139,7 +139,6 @@ export function Hero({ d }: { d: Dictionary }) {
             .from(q("[data-voice-name]"), { opacity: 0, x: -10, duration: 0.4, stagger: 0.1 }, "<0.15")
             .from(notes, { y: -22, opacity: 0, duration: 0.5, stagger: 0.045, ease: "back.out(2.2)" }, "-=0.35")
             .from(q("[data-intro=selector]"), { opacity: 0, y: 12, duration: 0.45 }, "-=0.35")
-            .from(q("[data-intro=aside]"), { opacity: 0, x: 24, duration: 0.65 }, "<")
             .from(q("[data-intro=foot]"), { opacity: 0, duration: 0.45 }, "<0.15");
           revealPage();
         });
@@ -251,9 +250,9 @@ export function Hero({ d }: { d: Dictionary }) {
   const current = projects[active];
 
   return (
-    <section ref={heroRef} data-hero aria-labelledby="hero-title" className="mx-auto flex min-h-[calc(100svh-3.75rem)] max-w-[90rem] flex-col justify-between px-5 pt-5 sm:px-8 sm:pt-8 lg:block lg:min-h-0 lg:px-16 lg:pt-12">
-      <div className="grid flex-1 gap-8 pb-4 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-16 lg:pb-12">
-        <div className="flex flex-1 flex-col justify-between gap-6 py-1 sm:gap-8 lg:justify-start lg:gap-10 lg:py-0">
+    <section ref={heroRef} data-hero aria-labelledby="hero-title" className="mx-auto flex max-w-[90rem] flex-col px-5 pt-5 sm:px-8 sm:pt-8 lg:block lg:min-h-0 lg:px-16 lg:pt-12">
+      <div className="grid gap-8 pb-4 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-16 lg:pb-12">
+        <div className="flex flex-col gap-7 py-1 sm:gap-8 lg:gap-10 lg:py-0">
           <div data-hero-static className="flex flex-col gap-3 sm:gap-6">
             <p data-intro="kicker" className="kicker">
               <span className="sm:hidden">{d.hero.eyebrowShort}</span>
@@ -324,9 +323,20 @@ export function Hero({ d }: { d: Dictionary }) {
               })}
             </div>
           </div>
+
+          {/* En pantallas sin la vista del proyecto, un paso directo a Trabajo. */}
+          <a
+            href="#trabajo"
+            data-see-work
+            className="inline-flex min-h-11 items-center self-start font-mono text-sm text-ink underline decoration-wine decoration-1 underline-offset-4 hover:text-wine lg:hidden"
+          >
+            {d.hero.seeWork} ↓
+          </a>
         </div>
 
-        <aside data-intro="aside" aria-label={d.hero.preview} className="hidden flex-col gap-5 lg:flex">
+        {/* La vista del proyecto se pinta desde el inicio, igual que el titular: es la prueba de trabajo
+            de la primera pantalla y no debe esperar a la entrada del pentagrama. */}
+        <aside data-hero-static data-intro="aside" aria-label={d.hero.preview} className="hidden flex-col gap-5 lg:flex">
           <figure className="m-0 flex flex-col gap-2">
             <div data-preview className="relative aspect-[4/3] overflow-hidden border-l-[6px] border-wine bg-panel">
               {projects.map((p, i) => {

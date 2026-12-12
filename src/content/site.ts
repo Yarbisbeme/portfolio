@@ -132,7 +132,7 @@ const es = {
       `Back-End Engineer (.NET / Python) y QA Automation (SDET) en ${siteConfig.location}. Construyo el sistema y demuestro que aguanta.`,
   },
   skip: "Saltar al contenido",
-  nav: { work: "Trabajo", how: "Cómo trabajo", about: "Sobre mí", contact: "Contacto", automation: "Automatización", code: "Código", menu: "Menú", close: "Cerrar", section: "Sección", voices: "Leer como", silent: "en silencio para este enfoque", sound: "Sonido", soundOn: "sí", soundOff: "no", soundCta: "Activar sonido", wrapped: "Wrapped 2026", extras: "Extras" },
+  nav: { work: "Trabajo", how: "Cómo trabajo", about: "Sobre mí", contact: "Contacto", automation: "Automatización", code: "Código", menu: "Menú", close: "Cerrar", section: "Sección", voices: "Leer como", silent: "en silencio para este enfoque", sound: "Sonido", soundOn: "sí", soundOff: "no", soundCta: "Activar sonido", wrapped: "Wrapped 2026", extras: "Extras", main: "Principal" },
   langSwitch: { label: "English", short: "EN", aria: "Ver el sitio en inglés" },
   hero: {
     eyebrow: `${siteConfig.roleTagline} · ${siteConfig.location}`,
@@ -142,6 +142,7 @@ const es = {
     staffLabel: "Mi stack en dos pentagramas: lo que construyo y cómo lo verifico",
     listen: "Leer como",
     seeCase: "Ver en Trabajo",
+    seeWork: "Ver proyectos",
     soundHint: "Este pentagrama se puede tocar.",
     playHint: "Pasa el cursor por el pentagrama: cada nota suena en piano.",
     usedIn: "Se usa en",
@@ -372,7 +373,7 @@ const en: Dict = {
       `Back-End Engineer (.NET / Python) and QA Automation (SDET) based in ${siteConfig.location}. I build the system and prove it holds.`,
   },
   skip: "Skip to content",
-  nav: { work: "Work", how: "How I work", about: "About", contact: "Contact", automation: "Automation", code: "Code", menu: "Menu", close: "Close", section: "Section", voices: "Read as", silent: "silent for this focus", sound: "Sound", soundOn: "on", soundOff: "off", soundCta: "Turn sound on", wrapped: "Wrapped 2026", extras: "Extras" },
+  nav: { work: "Work", how: "How I work", about: "About", contact: "Contact", automation: "Automation", code: "Code", menu: "Menu", close: "Close", section: "Section", voices: "Read as", silent: "silent for this focus", sound: "Sound", soundOn: "on", soundOff: "off", soundCta: "Turn sound on", wrapped: "Wrapped 2026", extras: "Extras", main: "Main" },
   langSwitch: { label: "Español", short: "ES", aria: "View the site in Spanish" },
   hero: {
     eyebrow: `${siteConfig.roleTagline} · ${siteConfig.location}`,
@@ -382,6 +383,7 @@ const en: Dict = {
     staffLabel: "My stack on two staves: what I build and how I verify it",
     listen: "Read as",
     seeCase: "See in Work",
+    seeWork: "See projects",
     soundHint: "This staff can be played.",
     playHint: "Run your cursor along the staff: every note sounds on a piano.",
     usedIn: "Used in",
