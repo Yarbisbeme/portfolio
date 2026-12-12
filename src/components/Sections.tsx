@@ -213,11 +213,11 @@ function ProjectLinks({
   labels,
   external,
 }: {
-  links?: { case?: string; repo?: string; demo?: string };
-  labels: { case: string; repo: string; demo: string };
+  links?: { case?: string; repo?: string; demo?: string; report?: string };
+  labels: { case: string; repo: string; demo: string; report: string };
   external: string;
 }) {
-  const items = (["case", "demo", "repo"] as const).filter((k) => links?.[k]).map((k) => [k, links![k]!] as const);
+  const items = (["case", "demo", "repo", "report"] as const).filter((k) => links?.[k]).map((k) => [k, links![k]!] as const);
   if (items.length === 0) return null;
   return (
     <ul data-project-links className="flex flex-wrap gap-x-6 gap-y-1 pt-1">

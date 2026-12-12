@@ -41,7 +41,7 @@ export type Project = {
   /** Notas del pentagrama que usa este proyecto (se encienden al enfocarlo). */
   notes: string[];
   /** Adónde lleva el proyecto. Solo se pintan los que tienen dirección. */
-  links?: { case?: string; repo?: string; demo?: string };
+  links?: { case?: string; repo?: string; demo?: string; report?: string };
 };
 
 export const projects: Project[] = [
@@ -54,7 +54,12 @@ export const projects: Project[] = [
     image: "ybank",
     heroImage: "ybank-hero",
     notes: ["PostgreSQL", "Playwright"],
-    links: { case: "ybank/", repo: siteConfig.projectLinks.ybank.repo, demo: siteConfig.projectLinks.ybank.demo },
+    links: {
+      case: "ybank/",
+      repo: siteConfig.projectLinks.ybank.repo,
+      demo: siteConfig.projectLinks.ybank.demo,
+      report: siteConfig.projectLinks.ybank.report,
+    },
   },
   {
     slug: "eikon",
@@ -151,7 +156,7 @@ const es = {
     relevant: "Relevante para este enfoque",
     solo: "Solo",
     ensemble: "Ensamble",
-    links: { case: "Leer el caso", repo: "Ver el código", demo: "Abrir la app" },
+    links: { case: "Leer el caso", repo: "Ver el código", demo: "Abrir la app", report: "Ver el reporte de pruebas" },
     external: "abre en otra pestaña",
     items: {
       ybank: {
@@ -391,7 +396,7 @@ const en: Dict = {
     relevant: "Relevant to this focus",
     solo: "Solo",
     ensemble: "Ensemble",
-    links: { case: "Read the case study", repo: "View the code", demo: "Open the app" },
+    links: { case: "Read the case study", repo: "View the code", demo: "Open the app", report: "View the test report" },
     external: "opens in a new tab",
     items: {
       ybank: {
