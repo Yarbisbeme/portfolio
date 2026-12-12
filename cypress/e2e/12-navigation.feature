@@ -28,3 +28,18 @@ Feature: The header goes with me and every project leads somewhere
 
   Scenario: Project links that leave the site open safely
     Then every project link that leaves the site opens safely
+
+  Scenario: On a phone the opening screen leads straight to the projects
+    Given I am on a phone screen
+    When I follow "Ver proyectos" from the opening
+    Then the work section is in view
+
+  Scenario: The CVs look the same on a phone and on a desktop
+    Given I am on a desktop screen
+    Then every CV link is a solid wine button
+
+  Scenario: The main navigation is named in the page's language
+    Given I am on a desktop screen
+    Then the main navigation is named "Principal"
+    When I switch the language
+    Then the main navigation is named "Main"

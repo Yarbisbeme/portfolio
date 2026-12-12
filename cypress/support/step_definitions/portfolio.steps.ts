@@ -793,3 +793,39 @@ Then("each role in the career appears once on screen", () => {
   cy.get("[data-polyphony] figcaption").should("be.visible");
   cy.get("[data-polyphony-hint]").should("be.visible");
 });
+
+// ── Primera pantalla, CV y nombre del menú ────────────────────
+When("I follow {string} from the opening", (label: string) => {
+  cy.get("[data-see-work]").should("be.visible").and("contain.text", label).click();
+});
+
+Then("the work section is in view", () => {
+  cy.get("#trabajo").should(($s) => {
+    const top = $s[0].getBoundingClientRect().top;
+    expect(top).to.be.lessThan(Cypress.config("viewportHeight") / 2);
+  });
+});
+
+Then("every CV link is a solid wine button", () => {
+  cy.get("[data-hero] [data-cv]").each(($a) => {
+    const bg = getComputedStyle($a[0]).backgroundColor;
+    expect(bg, "fondo del CV").not.to.match(/rgba\(0, 0, 0, 0\)|transparent/);
+  });
+});
+
+Then("the main navigation is named {string}", (name: string) => {
+  cy.get("header nav").first().should("have.attr", "aria-label", name);
+});
+
+// ── Sitemap ───────────────────────────────────────────────────
+When("I request {string}", (path: string) => {
+  cy.request(path).as("response");
+});
+
+Then("the response lists {string} and {string}", (a: string, b: string) => {
+  cy.get<Cypress.Response<string>>("@response").then((r) => {
+    expect(r.status).to.eq(200);
+    expect(r.body).to.include(`${a}</loc>`);
+    expect(r.body).to.include(`${b}</loc>`);
+  });
+});
