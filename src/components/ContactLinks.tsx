@@ -19,7 +19,7 @@ export function ContactLinks({ d, className = "", showEmail = true }: { d: Dicti
   ).filter((c) => Boolean(c.href));
   return (
     <ul className={`flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-sm sm:gap-x-8 sm:gap-y-1 ${className}`}>
-      {showEmail && contact.email ? (
+      {showEmail ? (
         <li>
           <a href={`mailto:${contact.email}`} className="inline-block py-2 underline decoration-1 underline-offset-4 hover:text-wine sm:py-3">
             <span className="sm:hidden">{d.contact.emailShort}</span>

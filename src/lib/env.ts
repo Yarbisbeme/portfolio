@@ -16,7 +16,8 @@ export const siteConfig = {
   roleShort: read(process.env.NEXT_PUBLIC_ROLE_SHORT, "Back-End & QA"),
   timeZone: read(process.env.NEXT_PUBLIC_TIMEZONE, "America/Santo_Domingo"),
   contact: {
-    email: read(process.env.NEXT_PUBLIC_CONTACT_EMAIL, ""),
+    // Fijo en el código: es el correo público del portafolio y así el botón de copiarlo siempre aparece.
+    email: "yarbisbeme@gmail.com",
     github: read(process.env.NEXT_PUBLIC_GITHUB_URL, ""),
     linkedin: read(process.env.NEXT_PUBLIC_LINKEDIN_URL, ""),
     cv: {
