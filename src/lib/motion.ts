@@ -13,6 +13,7 @@ import { useGSAP } from "@gsap/react";
  * Nunca se reemplaza el scroll nativo: todo se engancha a él.
  */
 if (typeof window !== "undefined") gsap.registerPlugin(ScrollTrigger, SplitText, DrawSVGPlugin, Flip, useGSAP);
+if (typeof window !== "undefined") (window as unknown as { ScrollTrigger: typeof ScrollTrigger }).ScrollTrigger = ScrollTrigger;
 
 /** Condición común: solo hay movimiento si el visitante no pidió reducirlo. */
 export const MOTION_OK = "(prefers-reduced-motion: no-preference)";

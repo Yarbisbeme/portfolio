@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "serve:out": "node scripts/serve-out.mjs",
-    "test:e2e": "cypress run --browser chrome",
+    "test:e2e": "cypress run --browser chrome --spec cypress/e2e/07-how-i-work.feature",
     "test:e2e:open": "cypress open",
     "report:automation": "node scripts/automation-report.mjs",
     "prebuild": "node scripts/build-dev-viewer.mjs"

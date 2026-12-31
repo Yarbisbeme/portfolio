@@ -336,7 +336,21 @@ Then("no cliché is struck yet", () => {
 });
 
 Then("every cliché I passed is struck through", () => {
-  cy.get("#como-trabajo [data-row]").each(($r) => cy.wrap($r, { timeout: 4000 }).should("have.attr", "data-struck", "true"));
+  cy.wait(1500);
+  cy.window().then((win) => {
+    const sec = win.document.querySelector("#como-trabajo")!;
+    const track = sec.querySelector(":scope > div")!;
+    const tr = track.getBoundingClientRect();
+    const rows = [...sec.querySelectorAll("[data-row]")].map((li) => {
+      const r = li.getBoundingClientRect();
+      const cs = win.getComputedStyle(li);
+      return `#${(li as HTMLElement).dataset.row} struck=${(li as HTMLElement).dataset.struck} prog=${(li as HTMLElement).dataset.progress} top=${r.top.toFixed(0)} h=${r.height.toFixed(0)} tf=${cs.transform} op=${cs.opacity} vis=${cs.visibility}`;
+    });
+    const st = (win as unknown as { ScrollTrigger?: { getAll(): { start: number; end: number; progress: number; trigger?: Element }[] } }).ScrollTrigger;
+    const sts = st ? st.getAll().filter((t) => t.trigger && sec.contains(t.trigger)).map((t) => `${t.start.toFixed(0)}-${t.end.toFixed(0)}@${t.progress.toFixed(2)}`) : ["no global ST"];
+    const msg = `DIAG layout=${sec.getAttribute("data-how-layout")} scrollY=${win.scrollY} ih=${win.innerHeight} docH=${win.document.documentElement.scrollHeight} trackTop=${tr.top.toFixed(0)} trackH=${tr.height.toFixed(0)} | ${rows.join(" | ")} | ST: ${sts.join(", ")}`;
+    expect(rows.every((r) => r.includes("struck=true")), msg).to.eq(true);
+  });
 });
 
 // ── 08 · /automation y /dev ───────────────────────────────────────────────
