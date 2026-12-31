@@ -1,13 +1,13 @@
 {
-  "runAt": "2026-12-12T17:36:57.627Z",
-  "durationMs": 374121,
-  "commit": "953c932ed3fa3bafb636633b348e2ee51120aade",
-  "runUrl": "https://github.com/Yarbisbeme/portfolio/actions/runs/49004066686",
+  "runAt": "2026-12-31T02:14:04.523Z",
+  "durationMs": 379026,
+  "commit": "46ba61324a1d9a6c34a2d7314ae31a84e86139d4",
+  "runUrl": "https://github.com/Yarbisbeme/portfolio/actions/runs/52883715960",
   "browser": "chrome",
   "totals": {
     "scenarios": 86,
-    "passed": 84,
-    "failed": 2,
+    "passed": 80,
+    "failed": 6,
     "other": 0,
     "steps": 318
   },
@@ -20,7 +20,7 @@
         {
           "name": "Back-End focus silences the Verify staff",
           "status": "passed",
-          "durationMs": 2950,
+          "durationMs": 2725,
           "attempt": 0,
           "steps": [
             {
@@ -28,7 +28,7 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2620,
+              "durationMs": 2463,
               "error": null,
               "shot": "/automation/shots/001.webp"
             },
@@ -37,7 +37,7 @@
               "text": "I read the portfolio as \"Back-End\"",
               "table": null,
               "status": "passed",
-              "durationMs": 115,
+              "durationMs": 134,
               "error": null,
               "shot": "/automation/shots/002.webp"
             },
@@ -46,7 +46,7 @@
               "text": "the \"build\" staff is sounding",
               "table": null,
               "status": "passed",
-              "durationMs": 35,
+              "durationMs": 37,
               "error": null,
               "shot": "/automation/shots/003.webp"
             },
@@ -55,7 +55,7 @@
               "text": "the \"verify\" staff is silent",
               "table": null,
               "status": "passed",
-              "durationMs": 56,
+              "durationMs": 24,
               "error": null,
               "shot": "/automation/shots/004.webp"
             },
@@ -64,7 +64,7 @@
               "text": "the address keeps the focus \"backend\"",
               "table": null,
               "status": "passed",
-              "durationMs": 63,
+              "durationMs": 31,
               "error": null,
               "shot": "/automation/shots/005.webp"
             },
@@ -73,7 +73,7 @@
               "text": "the CV link offers the \"backend\" version",
               "table": null,
               "status": "passed",
-              "durationMs": 34,
+              "durationMs": 13,
               "error": null,
               "shot": "/automation/shots/006.webp"
             }
@@ -82,7 +82,7 @@
         {
           "name": "QA focus silences the Build staff",
           "status": "passed",
-          "durationMs": 2492,
+          "durationMs": 2454,
           "attempt": 0,
           "steps": [
             {
@@ -90,7 +90,7 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2199,
+              "durationMs": 2261,
               "error": null,
               "shot": "/automation/shots/007.webp"
             },
@@ -99,7 +99,7 @@
               "text": "I read the portfolio as \"QA\"",
               "table": null,
               "status": "passed",
-              "durationMs": 114,
+              "durationMs": 100,
               "error": null,
               "shot": "/automation/shots/008.webp"
             },
@@ -108,7 +108,7 @@
               "text": "the \"verify\" staff is sounding",
               "table": null,
               "status": "passed",
-              "durationMs": 32,
+              "durationMs": 27,
               "error": null,
               "shot": "/automation/shots/009.webp"
             },
@@ -117,7 +117,7 @@
               "text": "the \"build\" staff is silent",
               "table": null,
               "status": "passed",
-              "durationMs": 75,
+              "durationMs": 22,
               "error": null,
               "shot": "/automation/shots/010.webp"
             },
@@ -126,7 +126,7 @@
               "text": "the address keeps the focus \"qa\"",
               "table": null,
               "status": "passed",
-              "durationMs": 52,
+              "durationMs": 26,
               "error": null,
               "shot": "/automation/shots/011.webp"
             },
@@ -144,7 +144,7 @@
         {
           "name": "General focus offers both CVs",
           "status": "passed",
-          "durationMs": 2379,
+          "durationMs": 2423,
           "attempt": 0,
           "steps": [
             {
@@ -152,7 +152,7 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2229,
+              "durationMs": 2224,
               "error": null,
               "shot": "/automation/shots/013.webp"
             },
@@ -161,7 +161,7 @@
               "text": "I read the portfolio as \"General\"",
               "table": null,
               "status": "passed",
-              "durationMs": 96,
+              "durationMs": 127,
               "error": null,
               "shot": "/automation/shots/014.webp"
             },
@@ -170,7 +170,7 @@
               "text": "both staves are sounding",
               "table": null,
               "status": "passed",
-              "durationMs": 36,
+              "durationMs": 52,
               "error": null,
               "shot": "/automation/shots/015.webp"
             },
@@ -179,7 +179,7 @@
               "text": "the CV links offer 2 versions",
               "table": null,
               "status": "passed",
-              "durationMs": 11,
+              "durationMs": 12,
               "error": null,
               "shot": "/automation/shots/016.webp"
             }
@@ -187,16 +187,16 @@
         },
         {
           "name": "A shared link opens with its focus applied",
-          "status": "passed",
-          "durationMs": 4491,
-          "attempt": 0,
+          "status": "failed",
+          "durationMs": 2951,
+          "attempt": 1,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2188,
+              "durationMs": 2219,
               "error": null,
               "shot": "/automation/shots/017.webp"
             },
@@ -204,19 +204,19 @@
               "keyword": "Given",
               "text": "I open the portfolio in \"es\" with the focus \"qa\"",
               "table": null,
-              "status": "passed",
-              "durationMs": 2270,
-              "error": null,
-              "shot": "/automation/shots/018.webp"
+              "status": "failed",
+              "durationMs": 723,
+              "error": "The following error originated from your application code, not from Cypress. It was caused by an unhandled promise rejection.\n\n  > Transition was aborted because of invalid state. ViewTransition opt-in disabled\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
+              "shot": null
             },
             {
               "keyword": "Then",
               "text": "the selected focus is \"qa\"",
               "table": null,
-              "status": "passed",
-              "durationMs": 25,
+              "status": "skipped",
+              "durationMs": 0,
               "error": null,
-              "shot": "/automation/shots/019.webp"
+              "shot": null
             }
           ]
         }
@@ -230,7 +230,7 @@
         {
           "name": "Focusing a project lights only its notes",
           "status": "passed",
-          "durationMs": 2313,
+          "durationMs": 2314,
           "attempt": 0,
           "steps": [
             {
@@ -238,34 +238,34 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2241,
+              "durationMs": 2246,
               "error": null,
-              "shot": "/automation/shots/020.webp"
+              "shot": "/automation/shots/018.webp"
             },
             {
               "keyword": "When",
               "text": "I focus the project \"YBank\"",
               "table": null,
               "status": "passed",
-              "durationMs": 44,
+              "durationMs": 32,
               "error": null,
-              "shot": "/automation/shots/021.webp"
+              "shot": "/automation/shots/019.webp"
             },
             {
               "keyword": "Then",
               "text": "only these notes are sounding: \"PostgreSQL, Playwright\"",
               "table": null,
               "status": "passed",
-              "durationMs": 16,
+              "durationMs": 25,
               "error": null,
-              "shot": "/automation/shots/022.webp"
+              "shot": "/automation/shots/020.webp"
             }
           ]
         },
         {
           "name": "Focusing a project lights only its notes",
           "status": "passed",
-          "durationMs": 2257,
+          "durationMs": 2326,
           "attempt": 0,
           "steps": [
             {
@@ -273,34 +273,34 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2193,
+              "durationMs": 2248,
               "error": null,
-              "shot": "/automation/shots/023.webp"
+              "shot": "/automation/shots/021.webp"
             },
             {
               "keyword": "When",
               "text": "I focus the project \"Eikôn\"",
               "table": null,
               "status": "passed",
-              "durationMs": 16,
+              "durationMs": 44,
               "error": null,
-              "shot": "/automation/shots/024.webp"
+              "shot": "/automation/shots/022.webp"
             },
             {
               "keyword": "Then",
               "text": "only these notes are sounding: \"C#, .NET Core, FastAPI, SQL Server, xUnit, Playwright\"",
               "table": null,
               "status": "passed",
-              "durationMs": 41,
+              "durationMs": 26,
               "error": null,
-              "shot": "/automation/shots/025.webp"
+              "shot": "/automation/shots/023.webp"
             }
           ]
         },
         {
           "name": "Focusing a project lights only its notes",
           "status": "passed",
-          "durationMs": 2263,
+          "durationMs": 2217,
           "attempt": 0,
           "steps": [
             {
@@ -308,34 +308,34 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2209,
+              "durationMs": 2145,
               "error": null,
-              "shot": "/automation/shots/026.webp"
+              "shot": "/automation/shots/024.webp"
             },
             {
               "keyword": "When",
               "text": "I focus the project \"TMM\"",
               "table": null,
               "status": "passed",
-              "durationMs": 25,
+              "durationMs": 31,
               "error": null,
-              "shot": "/automation/shots/027.webp"
+              "shot": "/automation/shots/025.webp"
             },
             {
               "keyword": "Then",
               "text": "only these notes are sounding: \"WebdriverIO, Appium, Cucumber, SigNoz\"",
               "table": null,
               "status": "passed",
-              "durationMs": 19,
+              "durationMs": 29,
               "error": null,
-              "shot": "/automation/shots/028.webp"
+              "shot": "/automation/shots/026.webp"
             }
           ]
         },
         {
           "name": "Focusing a project lights only its notes",
           "status": "passed",
-          "durationMs": 2237,
+          "durationMs": 2348,
           "attempt": 0,
           "steps": [
             {
@@ -343,34 +343,34 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2181,
+              "durationMs": 2275,
               "error": null,
-              "shot": "/automation/shots/029.webp"
+              "shot": "/automation/shots/027.webp"
             },
             {
               "keyword": "When",
               "text": "I focus the project \"Los Hidalgos\"",
               "table": null,
               "status": "passed",
-              "durationMs": 26,
+              "durationMs": 24,
               "error": null,
-              "shot": "/automation/shots/030.webp"
+              "shot": "/automation/shots/028.webp"
             },
             {
               "keyword": "Then",
               "text": "only these notes are sounding: \"C#, ASP.NET, SQL Server\"",
               "table": null,
               "status": "passed",
-              "durationMs": 22,
+              "durationMs": 33,
               "error": null,
-              "shot": "/automation/shots/031.webp"
+              "shot": "/automation/shots/029.webp"
             }
           ]
         },
         {
           "name": "A note marks the projects that use it",
           "status": "passed",
-          "durationMs": 2247,
+          "durationMs": 2309,
           "attempt": 0,
           "steps": [
             {
@@ -378,34 +378,34 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2216,
+              "durationMs": 2266,
               "error": null,
-              "shot": "/automation/shots/032.webp"
+              "shot": "/automation/shots/030.webp"
             },
             {
               "keyword": "When",
               "text": "I point at the note \"SQL Server\"",
               "table": null,
               "status": "passed",
-              "durationMs": 12,
+              "durationMs": 14,
               "error": null,
-              "shot": "/automation/shots/033.webp"
+              "shot": "/automation/shots/031.webp"
             },
             {
               "keyword": "Then",
               "text": "these projects are marked: \"eikon, los-hidalgos\"",
               "table": null,
               "status": "passed",
-              "durationMs": 11,
+              "durationMs": 19,
               "error": null,
-              "shot": "/automation/shots/034.webp"
+              "shot": "/automation/shots/032.webp"
             }
           ]
         },
         {
           "name": "A note used by one project marks only that project",
           "status": "passed",
-          "durationMs": 2249,
+          "durationMs": 2260,
           "attempt": 0,
           "steps": [
             {
@@ -413,34 +413,34 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2202,
+              "durationMs": 2205,
               "error": null,
-              "shot": "/automation/shots/035.webp"
+              "shot": "/automation/shots/033.webp"
             },
             {
               "keyword": "When",
               "text": "I point at the note \"Cucumber\"",
               "table": null,
               "status": "passed",
-              "durationMs": 21,
+              "durationMs": 26,
               "error": null,
-              "shot": "/automation/shots/036.webp"
+              "shot": "/automation/shots/034.webp"
             },
             {
               "keyword": "Then",
               "text": "these projects are marked: \"tmm\"",
               "table": null,
               "status": "passed",
-              "durationMs": 19,
+              "durationMs": 20,
               "error": null,
-              "shot": "/automation/shots/037.webp"
+              "shot": "/automation/shots/035.webp"
             }
           ]
         },
         {
           "name": "The grand staff fits at every width",
           "status": "passed",
-          "durationMs": 2241,
+          "durationMs": 2246,
           "attempt": 0,
           "steps": [
             {
@@ -448,18 +448,18 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2188,
+              "durationMs": 2186,
               "error": null,
-              "shot": "/automation/shots/038.webp"
+              "shot": "/automation/shots/036.webp"
             },
             {
               "keyword": "Given",
               "text": "I am on a 320 pixels wide screen",
               "table": null,
               "status": "passed",
-              "durationMs": 8,
+              "durationMs": 15,
               "error": null,
-              "shot": "/automation/shots/039.webp"
+              "shot": "/automation/shots/037.webp"
             },
             {
               "keyword": "Then",
@@ -468,14 +468,14 @@
               "status": "passed",
               "durationMs": 38,
               "error": null,
-              "shot": "/automation/shots/040.webp"
+              "shot": "/automation/shots/038.webp"
             }
           ]
         },
         {
           "name": "The grand staff fits at every width",
           "status": "passed",
-          "durationMs": 2264,
+          "durationMs": 2274,
           "attempt": 0,
           "steps": [
             {
@@ -483,18 +483,53 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2208,
+              "durationMs": 2196,
               "error": null,
-              "shot": "/automation/shots/041.webp"
+              "shot": "/automation/shots/039.webp"
             },
             {
               "keyword": "Given",
               "text": "I am on a 375 pixels wide screen",
               "table": null,
               "status": "passed",
-              "durationMs": 17,
+              "durationMs": 10,
+              "error": null,
+              "shot": "/automation/shots/040.webp"
+            },
+            {
+              "keyword": "Then",
+              "text": "the grand staff fits inside the page",
+              "table": null,
+              "status": "passed",
+              "durationMs": 59,
+              "error": null,
+              "shot": "/automation/shots/041.webp"
+            }
+          ]
+        },
+        {
+          "name": "The grand staff fits at every width",
+          "status": "passed",
+          "durationMs": 2287,
+          "attempt": 0,
+          "steps": [
+            {
+              "keyword": "Given",
+              "text": "I open the portfolio in \"es\"",
+              "table": null,
+              "status": "passed",
+              "durationMs": 2239,
               "error": null,
               "shot": "/automation/shots/042.webp"
+            },
+            {
+              "keyword": "Given",
+              "text": "I am on a 430 pixels wide screen",
+              "table": null,
+              "status": "passed",
+              "durationMs": 9,
+              "error": null,
+              "shot": "/automation/shots/043.webp"
             },
             {
               "keyword": "Then",
@@ -503,14 +538,14 @@
               "status": "passed",
               "durationMs": 33,
               "error": null,
-              "shot": "/automation/shots/043.webp"
+              "shot": "/automation/shots/044.webp"
             }
           ]
         },
         {
           "name": "The grand staff fits at every width",
           "status": "passed",
-          "durationMs": 2252,
+          "durationMs": 2268,
           "attempt": 0,
           "steps": [
             {
@@ -518,69 +553,34 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2202,
-              "error": null,
-              "shot": "/automation/shots/044.webp"
-            },
-            {
-              "keyword": "Given",
-              "text": "I am on a 430 pixels wide screen",
-              "table": null,
-              "status": "passed",
-              "durationMs": 7,
+              "durationMs": 2194,
               "error": null,
               "shot": "/automation/shots/045.webp"
-            },
-            {
-              "keyword": "Then",
-              "text": "the grand staff fits inside the page",
-              "table": null,
-              "status": "passed",
-              "durationMs": 32,
-              "error": null,
-              "shot": "/automation/shots/046.webp"
-            }
-          ]
-        },
-        {
-          "name": "The grand staff fits at every width",
-          "status": "passed",
-          "durationMs": 2240,
-          "attempt": 0,
-          "steps": [
-            {
-              "keyword": "Given",
-              "text": "I open the portfolio in \"es\"",
-              "table": null,
-              "status": "passed",
-              "durationMs": 2185,
-              "error": null,
-              "shot": "/automation/shots/047.webp"
             },
             {
               "keyword": "Given",
               "text": "I am on a 768 pixels wide screen",
               "table": null,
               "status": "passed",
-              "durationMs": 8,
+              "durationMs": 26,
               "error": null,
-              "shot": "/automation/shots/048.webp"
+              "shot": "/automation/shots/046.webp"
             },
             {
               "keyword": "Then",
               "text": "the grand staff fits inside the page",
               "table": null,
               "status": "passed",
-              "durationMs": 40,
+              "durationMs": 41,
               "error": null,
-              "shot": "/automation/shots/049.webp"
+              "shot": "/automation/shots/047.webp"
             }
           ]
         },
         {
           "name": "The grand staff fits at every width",
           "status": "passed",
-          "durationMs": 2294,
+          "durationMs": 2273,
           "attempt": 0,
           "steps": [
             {
@@ -588,34 +588,34 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2225,
+              "durationMs": 2196,
               "error": null,
-              "shot": "/automation/shots/050.webp"
+              "shot": "/automation/shots/048.webp"
             },
             {
               "keyword": "Given",
               "text": "I am on a 1024 pixels wide screen",
               "table": null,
               "status": "passed",
-              "durationMs": 8,
+              "durationMs": 27,
               "error": null,
-              "shot": "/automation/shots/051.webp"
+              "shot": "/automation/shots/049.webp"
             },
             {
               "keyword": "Then",
               "text": "the grand staff fits inside the page",
               "table": null,
               "status": "passed",
-              "durationMs": 37,
+              "durationMs": 42,
               "error": null,
-              "shot": "/automation/shots/052.webp"
+              "shot": "/automation/shots/050.webp"
             }
           ]
         },
         {
           "name": "The grand staff fits at every width",
           "status": "passed",
-          "durationMs": 2257,
+          "durationMs": 2262,
           "attempt": 0,
           "steps": [
             {
@@ -625,32 +625,32 @@
               "status": "passed",
               "durationMs": 2207,
               "error": null,
-              "shot": "/automation/shots/053.webp"
+              "shot": "/automation/shots/051.webp"
             },
             {
               "keyword": "Given",
               "text": "I am on a 1280 pixels wide screen",
               "table": null,
               "status": "passed",
-              "durationMs": 9,
+              "durationMs": 6,
               "error": null,
-              "shot": "/automation/shots/054.webp"
+              "shot": "/automation/shots/052.webp"
             },
             {
               "keyword": "Then",
               "text": "the grand staff fits inside the page",
               "table": null,
               "status": "passed",
-              "durationMs": 34,
+              "durationMs": 40,
               "error": null,
-              "shot": "/automation/shots/055.webp"
+              "shot": "/automation/shots/053.webp"
             }
           ]
         },
         {
           "name": "The grand staff fits at every width",
           "status": "passed",
-          "durationMs": 2253,
+          "durationMs": 2351,
           "attempt": 0,
           "steps": [
             {
@@ -658,27 +658,27 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2200,
+              "durationMs": 2248,
               "error": null,
-              "shot": "/automation/shots/056.webp"
+              "shot": "/automation/shots/054.webp"
             },
             {
               "keyword": "Given",
               "text": "I am on a 1440 pixels wide screen",
               "table": null,
               "status": "passed",
-              "durationMs": 11,
+              "durationMs": 18,
               "error": null,
-              "shot": "/automation/shots/057.webp"
+              "shot": "/automation/shots/055.webp"
             },
             {
               "keyword": "Then",
               "text": "the grand staff fits inside the page",
               "table": null,
               "status": "passed",
-              "durationMs": 34,
+              "durationMs": 49,
               "error": null,
-              "shot": "/automation/shots/058.webp"
+              "shot": "/automation/shots/056.webp"
             }
           ]
         }
@@ -692,7 +692,7 @@
         {
           "name": "Switching language keeps the reading focus",
           "status": "passed",
-          "durationMs": 2645,
+          "durationMs": 2664,
           "attempt": 0,
           "steps": [
             {
@@ -700,27 +700,27 @@
               "text": "I open the portfolio in \"es\" with the focus \"qa\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2222,
+              "durationMs": 2244,
               "error": null,
-              "shot": "/automation/shots/059.webp"
+              "shot": "/automation/shots/057.webp"
             },
             {
               "keyword": "When",
               "text": "I switch the language",
               "table": null,
               "status": "passed",
-              "durationMs": 339,
+              "durationMs": 341,
               "error": null,
-              "shot": "/automation/shots/060.webp"
+              "shot": "/automation/shots/058.webp"
             },
             {
               "keyword": "Then",
               "text": "I am on the \"en\" version with the focus \"qa\"",
               "table": null,
               "status": "passed",
-              "durationMs": 62,
+              "durationMs": 58,
               "error": null,
-              "shot": "/automation/shots/061.webp"
+              "shot": "/automation/shots/059.webp"
             },
             {
               "keyword": "And",
@@ -729,14 +729,14 @@
               "status": "passed",
               "durationMs": 10,
               "error": null,
-              "shot": "/automation/shots/062.webp"
+              "shot": "/automation/shots/060.webp"
             }
           ]
         },
         {
           "name": "Spanish headline",
           "status": "passed",
-          "durationMs": 2286,
+          "durationMs": 2282,
           "attempt": 0,
           "steps": [
             {
@@ -744,25 +744,25 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2228,
+              "durationMs": 2248,
               "error": null,
-              "shot": "/automation/shots/063.webp"
+              "shot": "/automation/shots/061.webp"
             },
             {
               "keyword": "Then",
               "text": "the headline reads \"Construyo el sistema.\"",
               "table": null,
               "status": "passed",
-              "durationMs": 50,
+              "durationMs": 24,
               "error": null,
-              "shot": "/automation/shots/064.webp"
+              "shot": "/automation/shots/062.webp"
             }
           ]
         },
         {
           "name": "The Spanish version names its sections in Spanish",
           "status": "passed",
-          "durationMs": 2334,
+          "durationMs": 2362,
           "attempt": 0,
           "steps": [
             {
@@ -770,43 +770,43 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2218,
+              "durationMs": 2250,
               "error": null,
-              "shot": "/automation/shots/065.webp"
+              "shot": "/automation/shots/063.webp"
             },
             {
               "keyword": "Then",
               "text": "the navigation link to the automation page reads \"Automatización\"",
               "table": null,
               "status": "passed",
-              "durationMs": 22,
+              "durationMs": 54,
               "error": null,
-              "shot": "/automation/shots/066.webp"
+              "shot": "/automation/shots/064.webp"
             },
             {
               "keyword": "And",
               "text": "the page does not show \"Data & APIs\"",
               "table": null,
               "status": "passed",
-              "durationMs": 33,
+              "durationMs": 26,
               "error": null,
-              "shot": "/automation/shots/067.webp"
+              "shot": "/automation/shots/065.webp"
             },
             {
               "keyword": "And",
               "text": "the page does not show \"Automate & Observe\"",
               "table": null,
               "status": "passed",
-              "durationMs": 55,
+              "durationMs": 25,
               "error": null,
-              "shot": "/automation/shots/068.webp"
+              "shot": "/automation/shots/066.webp"
             }
           ]
         },
         {
           "name": "Search engines get a sitemap with both languages",
           "status": "passed",
-          "durationMs": 71,
+          "durationMs": 32,
           "attempt": 0,
           "steps": [
             {
@@ -814,18 +814,18 @@
               "text": "I request \"/sitemap.xml\"",
               "table": null,
               "status": "passed",
-              "durationMs": 21,
+              "durationMs": 14,
               "error": null,
-              "shot": "/automation/shots/069.webp"
+              "shot": "/automation/shots/067.webp"
             },
             {
               "keyword": "Then",
               "text": "the response lists \"/es/\" and \"/en/\"",
               "table": null,
               "status": "passed",
-              "durationMs": 18,
+              "durationMs": 11,
               "error": null,
-              "shot": "/automation/shots/070.webp"
+              "shot": "/automation/shots/068.webp"
             }
           ]
         }
@@ -839,7 +839,7 @@
         {
           "name": "No serious or critical accessibility violations",
           "status": "passed",
-          "durationMs": 2956,
+          "durationMs": 2823,
           "attempt": 0,
           "steps": [
             {
@@ -847,7 +847,33 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2338,
+              "durationMs": 2231,
+              "error": null,
+              "shot": "/automation/shots/069.webp"
+            },
+            {
+              "keyword": "Then",
+              "text": "the page has no serious accessibility violations",
+              "table": null,
+              "status": "passed",
+              "durationMs": 582,
+              "error": null,
+              "shot": "/automation/shots/070.webp"
+            }
+          ]
+        },
+        {
+          "name": "No serious or critical accessibility violations",
+          "status": "passed",
+          "durationMs": 2711,
+          "attempt": 0,
+          "steps": [
+            {
+              "keyword": "Given",
+              "text": "I open the portfolio in \"en\"",
+              "table": null,
+              "status": "passed",
+              "durationMs": 2238,
               "error": null,
               "shot": "/automation/shots/071.webp"
             },
@@ -856,42 +882,16 @@
               "text": "the page has no serious accessibility violations",
               "table": null,
               "status": "passed",
-              "durationMs": 606,
+              "durationMs": 466,
               "error": null,
               "shot": "/automation/shots/072.webp"
             }
           ]
         },
         {
-          "name": "No serious or critical accessibility violations",
-          "status": "passed",
-          "durationMs": 2744,
-          "attempt": 0,
-          "steps": [
-            {
-              "keyword": "Given",
-              "text": "I open the portfolio in \"en\"",
-              "table": null,
-              "status": "passed",
-              "durationMs": 2231,
-              "error": null,
-              "shot": "/automation/shots/073.webp"
-            },
-            {
-              "keyword": "Then",
-              "text": "the page has no serious accessibility violations",
-              "table": null,
-              "status": "passed",
-              "durationMs": 503,
-              "error": null,
-              "shot": "/automation/shots/074.webp"
-            }
-          ]
-        },
-        {
           "name": "Keyboard users can skip straight to the content",
           "status": "passed",
-          "durationMs": 2308,
+          "durationMs": 2222,
           "attempt": 0,
           "steps": [
             {
@@ -899,34 +899,34 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2238,
+              "durationMs": 2180,
               "error": null,
-              "shot": "/automation/shots/075.webp"
+              "shot": "/automation/shots/073.webp"
             },
             {
               "keyword": "When",
               "text": "I press Tab",
               "table": null,
               "status": "passed",
-              "durationMs": 39,
+              "durationMs": 22,
               "error": null,
-              "shot": "/automation/shots/076.webp"
+              "shot": "/automation/shots/074.webp"
             },
             {
               "keyword": "Then",
               "text": "the skip link is focused and visible",
               "table": null,
               "status": "passed",
-              "durationMs": 22,
+              "durationMs": 11,
               "error": null,
-              "shot": "/automation/shots/077.webp"
+              "shot": "/automation/shots/075.webp"
             }
           ]
         },
         {
           "name": "Every image describes itself",
           "status": "passed",
-          "durationMs": 2220,
+          "durationMs": 2214,
           "attempt": 0,
           "steps": [
             {
@@ -934,9 +934,9 @@
               "text": "I open the portfolio in \"en\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2188,
+              "durationMs": 2184,
               "error": null,
-              "shot": "/automation/shots/078.webp"
+              "shot": "/automation/shots/076.webp"
             },
             {
               "keyword": "Then",
@@ -945,7 +945,7 @@
               "status": "passed",
               "durationMs": 24,
               "error": null,
-              "shot": "/automation/shots/079.webp"
+              "shot": "/automation/shots/077.webp"
             }
           ]
         }
@@ -959,7 +959,7 @@
         {
           "name": "A project with a loop plays it in the preview",
           "status": "passed",
-          "durationMs": 2290,
+          "durationMs": 2291,
           "attempt": 0,
           "steps": [
             {
@@ -967,34 +967,34 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2232,
+              "durationMs": 2231,
               "error": null,
-              "shot": "/automation/shots/080.webp"
+              "shot": "/automation/shots/078.webp"
             },
             {
               "keyword": "When",
               "text": "I focus the project \"TMM\"",
               "table": null,
               "status": "passed",
-              "durationMs": 23,
+              "durationMs": 27,
               "error": null,
-              "shot": "/automation/shots/081.webp"
+              "shot": "/automation/shots/079.webp"
             },
             {
               "keyword": "Then",
               "text": "the preview plays a loop",
               "table": null,
               "status": "passed",
-              "durationMs": 24,
+              "durationMs": 21,
               "error": null,
-              "shot": "/automation/shots/082.webp"
+              "shot": "/automation/shots/080.webp"
             }
           ]
         },
         {
           "name": "Reduced motion keeps the still image",
           "status": "passed",
-          "durationMs": 1150,
+          "durationMs": 1184,
           "attempt": 0,
           "steps": [
             {
@@ -1002,43 +1002,43 @@
               "text": "the visitor prefers reduced motion",
               "table": null,
               "status": "passed",
-              "durationMs": 8,
+              "durationMs": 9,
               "error": null,
-              "shot": "/automation/shots/083.webp"
+              "shot": "/automation/shots/081.webp"
             },
             {
               "keyword": "And",
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 303,
+              "durationMs": 335,
               "error": null,
-              "shot": "/automation/shots/084.webp"
+              "shot": "/automation/shots/082.webp"
             },
             {
               "keyword": "When",
               "text": "I focus the project \"TMM\"",
               "table": null,
               "status": "passed",
-              "durationMs": 15,
+              "durationMs": 16,
               "error": null,
-              "shot": "/automation/shots/085.webp"
+              "shot": "/automation/shots/083.webp"
             },
             {
               "keyword": "Then",
               "text": "the preview shows only a still image",
               "table": null,
               "status": "passed",
-              "durationMs": 817,
+              "durationMs": 816,
               "error": null,
-              "shot": "/automation/shots/086.webp"
+              "shot": "/automation/shots/084.webp"
             }
           ]
         },
         {
           "name": "The score plays its entrance and then rests",
           "status": "passed",
-          "durationMs": 2270,
+          "durationMs": 2296,
           "attempt": 0,
           "steps": [
             {
@@ -1046,9 +1046,9 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2195,
+              "durationMs": 2238,
               "error": null,
-              "shot": "/automation/shots/087.webp"
+              "shot": "/automation/shots/085.webp"
             },
             {
               "keyword": "Then",
@@ -1057,23 +1057,23 @@
               "status": "passed",
               "durationMs": 8,
               "error": null,
-              "shot": "/automation/shots/088.webp"
+              "shot": "/automation/shots/086.webp"
             },
             {
               "keyword": "And",
               "text": "the whole grand staff is visible",
               "table": null,
               "status": "passed",
-              "durationMs": 50,
+              "durationMs": 43,
               "error": null,
-              "shot": "/automation/shots/089.webp"
+              "shot": "/automation/shots/087.webp"
             }
           ]
         },
         {
           "name": "A playback cursor follows the pointer over the grand staff",
           "status": "passed",
-          "durationMs": 2800,
+          "durationMs": 2769,
           "attempt": 0,
           "steps": [
             {
@@ -1081,61 +1081,61 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2163,
+              "durationMs": 2193,
               "error": null,
-              "shot": "/automation/shots/090.webp"
+              "shot": "/automation/shots/088.webp"
             },
             {
               "keyword": "And",
               "text": "I am on a desktop screen",
               "table": null,
               "status": "passed",
-              "durationMs": 21,
+              "durationMs": 20,
               "error": null,
-              "shot": "/automation/shots/091.webp"
+              "shot": "/automation/shots/089.webp"
             },
             {
               "keyword": "And",
               "text": "the entrance of the score finishes",
               "table": null,
               "status": "passed",
-              "durationMs": 8,
+              "durationMs": 10,
               "error": null,
-              "shot": "/automation/shots/092.webp"
+              "shot": "/automation/shots/090.webp"
             },
             {
               "keyword": "When",
               "text": "I sweep the pointer across the grand staff",
               "table": null,
               "status": "passed",
-              "durationMs": 583,
+              "durationMs": 515,
               "error": null,
-              "shot": "/automation/shots/093.webp"
+              "shot": "/automation/shots/091.webp"
             },
             {
               "keyword": "Then",
               "text": "the playback cursor is shown",
               "table": null,
               "status": "passed",
-              "durationMs": 9,
+              "durationMs": 11,
               "error": null,
-              "shot": "/automation/shots/094.webp"
+              "shot": "/automation/shots/092.webp"
             },
             {
               "keyword": "And",
               "text": "the notes it crossed were struck",
               "table": null,
               "status": "passed",
-              "durationMs": 8,
+              "durationMs": 13,
               "error": null,
-              "shot": "/automation/shots/095.webp"
+              "shot": "/automation/shots/093.webp"
             }
           ]
         },
         {
           "name": "Reduced motion shows the score at rest from the start",
           "status": "passed",
-          "durationMs": 366,
+          "durationMs": 349,
           "attempt": 0,
           "steps": [
             {
@@ -1143,43 +1143,43 @@
               "text": "the visitor prefers reduced motion",
               "table": null,
               "status": "passed",
-              "durationMs": 8,
+              "durationMs": 7,
               "error": null,
-              "shot": "/automation/shots/096.webp"
+              "shot": "/automation/shots/094.webp"
             },
             {
               "keyword": "And",
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 314,
+              "durationMs": 306,
               "error": null,
-              "shot": "/automation/shots/097.webp"
+              "shot": "/automation/shots/095.webp"
             },
             {
               "keyword": "Then",
               "text": "the score was never hidden",
               "table": null,
               "status": "passed",
-              "durationMs": 12,
+              "durationMs": 13,
               "error": null,
-              "shot": "/automation/shots/098.webp"
+              "shot": "/automation/shots/096.webp"
             },
             {
               "keyword": "And",
               "text": "every section closes with a full double barline",
               "table": null,
               "status": "passed",
-              "durationMs": 24,
+              "durationMs": 14,
               "error": null,
-              "shot": "/automation/shots/099.webp"
+              "shot": "/automation/shots/097.webp"
             }
           ]
         },
         {
           "name": "Projects slide to their new place when the focus changes",
           "status": "passed",
-          "durationMs": 2498,
+          "durationMs": 2374,
           "attempt": 0,
           "steps": [
             {
@@ -1187,52 +1187,52 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2241,
+              "durationMs": 2205,
               "error": null,
-              "shot": "/automation/shots/100.webp"
+              "shot": "/automation/shots/098.webp"
             },
             {
               "keyword": "And",
               "text": "the entrance of the score finishes",
               "table": null,
               "status": "passed",
-              "durationMs": 30,
+              "durationMs": 6,
               "error": null,
-              "shot": "/automation/shots/101.webp"
+              "shot": "/automation/shots/099.webp"
             },
             {
               "keyword": "When",
               "text": "I read the portfolio as \"QA\"",
               "table": null,
               "status": "passed",
-              "durationMs": 124,
+              "durationMs": 118,
               "error": null,
-              "shot": "/automation/shots/102.webp"
+              "shot": "/automation/shots/100.webp"
             },
             {
               "keyword": "Then",
               "text": "the projects are sliding to their new order",
               "table": null,
               "status": "passed",
-              "durationMs": 34,
+              "durationMs": 14,
               "error": null,
-              "shot": "/automation/shots/103.webp"
+              "shot": "/automation/shots/101.webp"
             },
             {
               "keyword": "And",
               "text": "the projects end at rest in the order \"ybank,tmm,los-hidalgos,eikon\"",
               "table": null,
               "status": "passed",
-              "durationMs": 62,
+              "durationMs": 14,
               "error": null,
-              "shot": "/automation/shots/104.webp"
+              "shot": "/automation/shots/102.webp"
             }
           ]
         },
         {
           "name": "A playback cursor sweeps the four functions of the stack",
           "status": "passed",
-          "durationMs": 3839,
+          "durationMs": 3841,
           "attempt": 0,
           "steps": [
             {
@@ -1240,9 +1240,62 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2186,
+              "durationMs": 2169,
+              "error": null,
+              "shot": "/automation/shots/103.webp"
+            },
+            {
+              "keyword": "And",
+              "text": "I am on a desktop screen",
+              "table": null,
+              "status": "passed",
+              "durationMs": 14,
+              "error": null,
+              "shot": "/automation/shots/104.webp"
+            },
+            {
+              "keyword": "When",
+              "text": "I scroll to the stack",
+              "table": null,
+              "status": "passed",
+              "durationMs": 20,
               "error": null,
               "shot": "/automation/shots/105.webp"
+            },
+            {
+              "keyword": "Then",
+              "text": "the stack playback cursor passes",
+              "table": null,
+              "status": "passed",
+              "durationMs": 388,
+              "error": null,
+              "shot": "/automation/shots/106.webp"
+            },
+            {
+              "keyword": "And",
+              "text": "every function of the stack ends visible",
+              "table": null,
+              "status": "passed",
+              "durationMs": 1244,
+              "error": null,
+              "shot": "/automation/shots/107.webp"
+            }
+          ]
+        },
+        {
+          "name": "The career timeline is written by the scroll",
+          "status": "passed",
+          "durationMs": 4412,
+          "attempt": 0,
+          "steps": [
+            {
+              "keyword": "Given",
+              "text": "I open the portfolio in \"es\"",
+              "table": null,
+              "status": "passed",
+              "durationMs": 2202,
+              "error": null,
+              "shot": "/automation/shots/108.webp"
             },
             {
               "keyword": "And",
@@ -1251,103 +1304,50 @@
               "status": "passed",
               "durationMs": 19,
               "error": null,
-              "shot": "/automation/shots/106.webp"
-            },
-            {
-              "keyword": "When",
-              "text": "I scroll to the stack",
-              "table": null,
-              "status": "passed",
-              "durationMs": 21,
-              "error": null,
-              "shot": "/automation/shots/107.webp"
-            },
-            {
-              "keyword": "Then",
-              "text": "the stack playback cursor passes",
-              "table": null,
-              "status": "passed",
-              "durationMs": 376,
-              "error": null,
-              "shot": "/automation/shots/108.webp"
-            },
-            {
-              "keyword": "And",
-              "text": "every function of the stack ends visible",
-              "table": null,
-              "status": "passed",
-              "durationMs": 1231,
-              "error": null,
               "shot": "/automation/shots/109.webp"
-            }
-          ]
-        },
-        {
-          "name": "The career timeline is written by the scroll",
-          "status": "passed",
-          "durationMs": 4360,
-          "attempt": 0,
-          "steps": [
-            {
-              "keyword": "Given",
-              "text": "I open the portfolio in \"es\"",
-              "table": null,
-              "status": "passed",
-              "durationMs": 2140,
-              "error": null,
-              "shot": "/automation/shots/110.webp"
-            },
-            {
-              "keyword": "And",
-              "text": "I am on a desktop screen",
-              "table": null,
-              "status": "passed",
-              "durationMs": 27,
-              "error": null,
-              "shot": "/automation/shots/111.webp"
             },
             {
               "keyword": "When",
               "text": "I bring the career timeline into view",
               "table": null,
               "status": "passed",
-              "durationMs": 920,
+              "durationMs": 924,
               "error": null,
-              "shot": "/automation/shots/112.webp"
+              "shot": "/automation/shots/110.webp"
             },
             {
               "keyword": "Then",
               "text": "the career timeline is partly written",
               "table": null,
               "status": "passed",
-              "durationMs": 28,
+              "durationMs": 33,
               "error": null,
-              "shot": "/automation/shots/113.webp"
+              "shot": "/automation/shots/111.webp"
             },
             {
               "keyword": "When",
               "text": "I scroll past the career timeline",
               "table": null,
               "status": "passed",
-              "durationMs": 1217,
+              "durationMs": 1216,
               "error": null,
-              "shot": "/automation/shots/114.webp"
+              "shot": "/automation/shots/112.webp"
             },
             {
               "keyword": "Then",
               "text": "the career timeline is fully written",
               "table": null,
               "status": "passed",
-              "durationMs": 21,
+              "durationMs": 11,
               "error": null,
-              "shot": "/automation/shots/115.webp"
+              "shot": "/automation/shots/113.webp"
             }
           ]
         },
         {
           "name": "The tuning staff plays its notes in sequence and rests",
           "status": "passed",
-          "durationMs": 3191,
+          "durationMs": 3197,
           "attempt": 0,
           "steps": [
             {
@@ -1355,34 +1355,34 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2209,
+              "durationMs": 2187,
               "error": null,
-              "shot": "/automation/shots/116.webp"
+              "shot": "/automation/shots/114.webp"
             },
             {
               "keyword": "When",
               "text": "I scroll to the tuning staff",
               "table": null,
               "status": "passed",
-              "durationMs": 21,
+              "durationMs": 13,
               "error": null,
-              "shot": "/automation/shots/117.webp"
+              "shot": "/automation/shots/115.webp"
             },
             {
               "keyword": "Then",
               "text": "every note of the tuning staff ends visible",
               "table": null,
               "status": "passed",
-              "durationMs": 953,
+              "durationMs": 990,
               "error": null,
-              "shot": "/automation/shots/118.webp"
+              "shot": "/automation/shots/116.webp"
             }
           ]
         },
         {
           "name": "The coda draws its final barline and the da capo rewinds the score",
           "status": "passed",
-          "durationMs": 5193,
+          "durationMs": 5176,
           "attempt": 0,
           "steps": [
             {
@@ -1390,63 +1390,63 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2182,
+              "durationMs": 2202,
               "error": null,
-              "shot": "/automation/shots/119.webp"
+              "shot": "/automation/shots/117.webp"
             },
             {
               "keyword": "And",
               "text": "I am on a desktop screen",
               "table": null,
               "status": "passed",
-              "durationMs": 28,
+              "durationMs": 18,
               "error": null,
-              "shot": "/automation/shots/120.webp"
+              "shot": "/automation/shots/118.webp"
             },
             {
               "keyword": "When",
               "text": "I scroll to the coda",
               "table": null,
               "status": "passed",
-              "durationMs": 9,
+              "durationMs": 18,
               "error": null,
-              "shot": "/automation/shots/121.webp"
+              "shot": "/automation/shots/119.webp"
             },
             {
               "keyword": "Then",
               "text": "the final barline is fully drawn",
               "table": null,
               "status": "passed",
-              "durationMs": 1825,
+              "durationMs": 1813,
               "error": null,
-              "shot": "/automation/shots/122.webp"
+              "shot": "/automation/shots/120.webp"
             },
             {
               "keyword": "When",
               "text": "I follow the da capo",
               "table": null,
               "status": "passed",
-              "durationMs": 112,
+              "durationMs": 82,
               "error": null,
-              "shot": "/automation/shots/123.webp"
+              "shot": "/automation/shots/121.webp"
             },
             {
               "keyword": "Then",
               "text": "I am back at the top of the score",
               "table": null,
               "status": "passed",
-              "durationMs": 888,
+              "durationMs": 890,
               "error": null,
-              "shot": "/automation/shots/124.webp"
+              "shot": "/automation/shots/122.webp"
             },
             {
               "keyword": "And",
               "text": "the playback cursor rewinds across the grand staff",
               "table": null,
               "status": "passed",
-              "durationMs": 143,
+              "durationMs": 146,
               "error": null,
-              "shot": "/automation/shots/125.webp"
+              "shot": "/automation/shots/123.webp"
             }
           ]
         }
@@ -1460,7 +1460,7 @@
         {
           "name": "Sections are marked with rehearsal letters in order",
           "status": "passed",
-          "durationMs": 2361,
+          "durationMs": 2331,
           "attempt": 0,
           "steps": [
             {
@@ -1468,34 +1468,34 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2275,
+              "durationMs": 2242,
               "error": null,
-              "shot": "/automation/shots/126.webp"
+              "shot": "/automation/shots/124.webp"
             },
             {
               "keyword": "Then",
               "text": "the rehearsal marks read \"A,B,C,D\"",
               "table": null,
               "status": "passed",
-              "durationMs": 35,
+              "durationMs": 34,
               "error": null,
-              "shot": "/automation/shots/127.webp"
+              "shot": "/automation/shots/125.webp"
             },
             {
               "keyword": "And",
               "text": "every rehearsal mark is announced as a section",
               "table": null,
               "status": "passed",
-              "durationMs": 39,
+              "durationMs": 41,
               "error": null,
-              "shot": "/automation/shots/128.webp"
+              "shot": "/automation/shots/126.webp"
             }
           ]
         },
         {
           "name": "The piece ends with a final barline and a da capo",
           "status": "passed",
-          "durationMs": 3183,
+          "durationMs": 3090,
           "attempt": 0,
           "steps": [
             {
@@ -1503,43 +1503,43 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2227,
+              "durationMs": 2177,
               "error": null,
-              "shot": "/automation/shots/129.webp"
+              "shot": "/automation/shots/127.webp"
             },
             {
               "keyword": "Then",
               "text": "the contact closes with a final barline",
               "table": null,
               "status": "passed",
-              "durationMs": 10,
+              "durationMs": 32,
               "error": null,
-              "shot": "/automation/shots/130.webp"
+              "shot": "/automation/shots/128.webp"
             },
             {
               "keyword": "When",
               "text": "I follow the da capo",
               "table": null,
               "status": "passed",
-              "durationMs": 199,
+              "durationMs": 195,
               "error": null,
-              "shot": "/automation/shots/131.webp"
+              "shot": "/automation/shots/129.webp"
             },
             {
               "keyword": "Then",
               "text": "I am back at the top of the score",
               "table": null,
               "status": "passed",
-              "durationMs": 739,
+              "durationMs": 679,
               "error": null,
-              "shot": "/automation/shots/132.webp"
+              "shot": "/automation/shots/130.webp"
             }
           ]
         },
         {
           "name": "The focus I pick stays with me down the page",
           "status": "passed",
-          "durationMs": 2485,
+          "durationMs": 2549,
           "attempt": 0,
           "steps": [
             {
@@ -1547,36 +1547,36 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2212,
+              "durationMs": 2219,
               "error": null,
-              "shot": "/automation/shots/133.webp"
+              "shot": "/automation/shots/131.webp"
             },
             {
               "keyword": "Given",
               "text": "I am on a desktop screen",
               "table": null,
               "status": "passed",
-              "durationMs": 22,
+              "durationMs": 20,
               "error": null,
-              "shot": "/automation/shots/134.webp"
+              "shot": "/automation/shots/132.webp"
             },
             {
               "keyword": "When",
               "text": "I read the portfolio as \"Back-End\"",
               "table": null,
               "status": "passed",
-              "durationMs": 120,
+              "durationMs": 115,
               "error": null,
-              "shot": "/automation/shots/135.webp"
+              "shot": "/automation/shots/133.webp"
             },
             {
               "keyword": "And",
               "text": "I scroll 1500 pixels down",
               "table": null,
               "status": "passed",
-              "durationMs": 46,
+              "durationMs": 53,
               "error": null,
-              "shot": "/automation/shots/136.webp"
+              "shot": "/automation/shots/134.webp"
             },
             {
               "keyword": "Then",
@@ -1585,41 +1585,41 @@
               "status": "passed",
               "durationMs": 15,
               "error": null,
-              "shot": "/automation/shots/137.webp"
+              "shot": "/automation/shots/135.webp"
             },
             {
               "keyword": "And",
               "text": "the selected focus is \"backend\"",
               "table": null,
               "status": "passed",
-              "durationMs": 21,
+              "durationMs": 22,
               "error": null,
-              "shot": "/automation/shots/138.webp"
+              "shot": "/automation/shots/136.webp"
             },
             {
               "keyword": "And",
               "text": "the address keeps the focus \"backend\"",
               "table": null,
               "status": "passed",
-              "durationMs": 29,
+              "durationMs": 61,
               "error": null,
-              "shot": "/automation/shots/139.webp"
+              "shot": "/automation/shots/137.webp"
             },
             {
               "keyword": "And",
               "text": "the header is still at the top of the screen",
               "table": null,
               "status": "passed",
-              "durationMs": 13,
+              "durationMs": 36,
               "error": null,
-              "shot": "/automation/shots/140.webp"
+              "shot": "/automation/shots/138.webp"
             }
           ]
         },
         {
           "name": "Silent work stays readable and is announced",
           "status": "passed",
-          "durationMs": 2968,
+          "durationMs": 2976,
           "attempt": 0,
           "steps": [
             {
@@ -1627,36 +1627,36 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2204,
+              "durationMs": 2255,
               "error": null,
-              "shot": "/automation/shots/141.webp"
+              "shot": "/automation/shots/139.webp"
             },
             {
               "keyword": "When",
               "text": "I read the portfolio as \"QA\"",
               "table": null,
               "status": "passed",
-              "durationMs": 119,
+              "durationMs": 118,
               "error": null,
-              "shot": "/automation/shots/142.webp"
+              "shot": "/automation/shots/140.webp"
             },
             {
               "keyword": "Then",
               "text": "the work \"eikon\" is silent",
               "table": null,
               "status": "passed",
-              "durationMs": 20,
+              "durationMs": 18,
               "error": null,
-              "shot": "/automation/shots/143.webp"
+              "shot": "/automation/shots/141.webp"
             },
             {
               "keyword": "And",
               "text": "the work \"tmm\" is sounding",
               "table": null,
               "status": "passed",
-              "durationMs": 33,
+              "durationMs": 10,
               "error": null,
-              "shot": "/automation/shots/144.webp"
+              "shot": "/automation/shots/142.webp"
             },
             {
               "keyword": "And",
@@ -1665,14 +1665,40 @@
               "status": "passed",
               "durationMs": 13,
               "error": null,
-              "shot": "/automation/shots/145.webp"
+              "shot": "/automation/shots/143.webp"
             },
             {
               "keyword": "And",
               "text": "the page has no serious accessibility violations",
               "table": null,
               "status": "passed",
-              "durationMs": 571,
+              "durationMs": 553,
+              "error": null,
+              "shot": "/automation/shots/144.webp"
+            }
+          ]
+        },
+        {
+          "name": "Each project signs the voices it plays",
+          "status": "passed",
+          "durationMs": 2225,
+          "attempt": 0,
+          "steps": [
+            {
+              "keyword": "Given",
+              "text": "I open the portfolio in \"es\"",
+              "table": null,
+              "status": "passed",
+              "durationMs": 2200,
+              "error": null,
+              "shot": "/automation/shots/145.webp"
+            },
+            {
+              "keyword": "Then",
+              "text": "the work \"ybank\" is signed as \"Ensamble · Build + Verify\"",
+              "table": null,
+              "status": "passed",
+              "durationMs": 19,
               "error": null,
               "shot": "/automation/shots/146.webp"
             }
@@ -1681,7 +1707,7 @@
         {
           "name": "Each project signs the voices it plays",
           "status": "passed",
-          "durationMs": 2204,
+          "durationMs": 2206,
           "attempt": 0,
           "steps": [
             {
@@ -1695,7 +1721,7 @@
             },
             {
               "keyword": "Then",
-              "text": "the work \"ybank\" is signed as \"Ensamble · Build + Verify\"",
+              "text": "the work \"eikon\" is signed as \"Solo · Build\"",
               "table": null,
               "status": "passed",
               "durationMs": 19,
@@ -1707,7 +1733,7 @@
         {
           "name": "Each project signs the voices it plays",
           "status": "passed",
-          "durationMs": 2202,
+          "durationMs": 2214,
           "attempt": 0,
           "steps": [
             {
@@ -1715,16 +1741,16 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2177,
+              "durationMs": 2189,
               "error": null,
               "shot": "/automation/shots/149.webp"
             },
             {
               "keyword": "Then",
-              "text": "the work \"eikon\" is signed as \"Solo · Build\"",
+              "text": "the work \"tmm\" is signed as \"Solo · Verify\"",
               "table": null,
               "status": "passed",
-              "durationMs": 20,
+              "durationMs": 19,
               "error": null,
               "shot": "/automation/shots/150.webp"
             }
@@ -1733,7 +1759,7 @@
         {
           "name": "Each project signs the voices it plays",
           "status": "passed",
-          "durationMs": 2205,
+          "durationMs": 2230,
           "attempt": 0,
           "steps": [
             {
@@ -1741,13 +1767,13 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2179,
+              "durationMs": 2203,
               "error": null,
               "shot": "/automation/shots/151.webp"
             },
             {
               "keyword": "Then",
-              "text": "the work \"tmm\" is signed as \"Solo · Verify\"",
+              "text": "the work \"los-hidalgos\" is signed as \"Ensamble · Build + Verify\"",
               "table": null,
               "status": "passed",
               "durationMs": 20,
@@ -1757,35 +1783,9 @@
           ]
         },
         {
-          "name": "Each project signs the voices it plays",
-          "status": "passed",
-          "durationMs": 2174,
-          "attempt": 0,
-          "steps": [
-            {
-              "keyword": "Given",
-              "text": "I open the portfolio in \"es\"",
-              "table": null,
-              "status": "passed",
-              "durationMs": 2140,
-              "error": null,
-              "shot": "/automation/shots/153.webp"
-            },
-            {
-              "keyword": "Then",
-              "text": "the work \"los-hidalgos\" is signed as \"Ensamble · Build + Verify\"",
-              "table": null,
-              "status": "passed",
-              "durationMs": 27,
-              "error": null,
-              "shot": "/automation/shots/154.webp"
-            }
-          ]
-        },
-        {
           "name": "The career reads as two voices in time",
           "status": "passed",
-          "durationMs": 2366,
+          "durationMs": 2355,
           "attempt": 0,
           "steps": [
             {
@@ -1793,62 +1793,9 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2188,
+              "durationMs": 2183,
               "error": null,
-              "shot": "/automation/shots/155.webp"
-            },
-            {
-              "keyword": "When",
-              "text": "I read the portfolio as \"QA\"",
-              "table": null,
-              "status": "passed",
-              "durationMs": 116,
-              "error": null,
-              "shot": "/automation/shots/156.webp"
-            },
-            {
-              "keyword": "Then",
-              "text": "the career voice \"verify\" is sounding",
-              "table": null,
-              "status": "passed",
-              "durationMs": 17,
-              "error": null,
-              "shot": "/automation/shots/157.webp"
-            },
-            {
-              "keyword": "And",
-              "text": "the career voice \"build\" is silent",
-              "table": null,
-              "status": "passed",
-              "durationMs": 22,
-              "error": null,
-              "shot": "/automation/shots/158.webp"
-            },
-            {
-              "keyword": "And",
-              "text": "the career voice \"both\" is sounding",
-              "table": null,
-              "status": "passed",
-              "durationMs": 13,
-              "error": null,
-              "shot": "/automation/shots/159.webp"
-            }
-          ]
-        },
-        {
-          "name": "The stack repeats its four functions and silences the other voice",
-          "status": "passed",
-          "durationMs": 2352,
-          "attempt": 0,
-          "steps": [
-            {
-              "keyword": "Given",
-              "text": "I open the portfolio in \"es\"",
-              "table": null,
-              "status": "passed",
-              "durationMs": 2180,
-              "error": null,
-              "shot": "/automation/shots/160.webp"
+              "shot": "/automation/shots/153.webp"
             },
             {
               "keyword": "When",
@@ -1857,41 +1804,41 @@
               "status": "passed",
               "durationMs": 112,
               "error": null,
-              "shot": "/automation/shots/161.webp"
+              "shot": "/automation/shots/154.webp"
             },
             {
               "keyword": "Then",
-              "text": "the stack function \"verify\" is sounding",
+              "text": "the career voice \"verify\" is sounding",
               "table": null,
               "status": "passed",
-              "durationMs": 21,
+              "durationMs": 16,
               "error": null,
-              "shot": "/automation/shots/162.webp"
+              "shot": "/automation/shots/155.webp"
             },
             {
               "keyword": "And",
-              "text": "the stack function \"build\" is silent",
+              "text": "the career voice \"build\" is silent",
               "table": null,
               "status": "passed",
-              "durationMs": 20,
+              "durationMs": 25,
               "error": null,
-              "shot": "/automation/shots/163.webp"
+              "shot": "/automation/shots/156.webp"
             },
             {
               "keyword": "And",
-              "text": "the stack function \"data\" is silent",
+              "text": "the career voice \"both\" is sounding",
               "table": null,
               "status": "passed",
               "durationMs": 11,
               "error": null,
-              "shot": "/automation/shots/164.webp"
+              "shot": "/automation/shots/157.webp"
             }
           ]
         },
         {
-          "name": "The tuning staff plays one note per scenario of the last run",
+          "name": "The stack repeats its four functions and silences the other voice",
           "status": "passed",
-          "durationMs": 2399,
+          "durationMs": 2425,
           "attempt": 0,
           "steps": [
             {
@@ -1899,27 +1846,80 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2225,
+              "durationMs": 2206,
               "error": null,
-              "shot": "/automation/shots/165.webp"
+              "shot": "/automation/shots/158.webp"
+            },
+            {
+              "keyword": "When",
+              "text": "I read the portfolio as \"QA\"",
+              "table": null,
+              "status": "passed",
+              "durationMs": 115,
+              "error": null,
+              "shot": "/automation/shots/159.webp"
+            },
+            {
+              "keyword": "Then",
+              "text": "the stack function \"verify\" is sounding",
+              "table": null,
+              "status": "passed",
+              "durationMs": 38,
+              "error": null,
+              "shot": "/automation/shots/160.webp"
+            },
+            {
+              "keyword": "And",
+              "text": "the stack function \"build\" is silent",
+              "table": null,
+              "status": "passed",
+              "durationMs": 11,
+              "error": null,
+              "shot": "/automation/shots/161.webp"
+            },
+            {
+              "keyword": "And",
+              "text": "the stack function \"data\" is silent",
+              "table": null,
+              "status": "passed",
+              "durationMs": 19,
+              "error": null,
+              "shot": "/automation/shots/162.webp"
+            }
+          ]
+        },
+        {
+          "name": "The tuning staff plays one note per scenario of the last run",
+          "status": "passed",
+          "durationMs": 2364,
+          "attempt": 0,
+          "steps": [
+            {
+              "keyword": "Given",
+              "text": "I open the portfolio in \"es\"",
+              "table": null,
+              "status": "passed",
+              "durationMs": 2202,
+              "error": null,
+              "shot": "/automation/shots/163.webp"
             },
             {
               "keyword": "Then",
               "text": "the tuning staff has one note per scenario in its count",
               "table": null,
               "status": "passed",
-              "durationMs": 29,
+              "durationMs": 28,
               "error": null,
-              "shot": "/automation/shots/166.webp"
+              "shot": "/automation/shots/164.webp"
             },
             {
               "keyword": "And",
               "text": "no note is out of tune unless it is marked with a cross",
               "table": null,
               "status": "passed",
-              "durationMs": 139,
+              "durationMs": 127,
               "error": null,
-              "shot": "/automation/shots/167.webp"
+              "shot": "/automation/shots/165.webp"
             }
           ]
         }
@@ -1933,7 +1933,7 @@
         {
           "name": "On desktop the section follows my scroll and leaves me where I stop",
           "status": "passed",
-          "durationMs": 3634,
+          "durationMs": 3566,
           "attempt": 0,
           "steps": [
             {
@@ -1941,52 +1941,52 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2278,
+              "durationMs": 2228,
               "error": null,
-              "shot": "/automation/shots/168.webp"
+              "shot": "/automation/shots/166.webp"
             },
             {
               "keyword": "Given",
               "text": "I am on a desktop screen",
               "table": null,
               "status": "passed",
-              "durationMs": 30,
+              "durationMs": 33,
               "error": null,
-              "shot": "/automation/shots/169.webp"
+              "shot": "/automation/shots/167.webp"
             },
             {
               "keyword": "When",
               "text": "I stop scrolling halfway through \"How I work\"",
               "table": null,
               "status": "passed",
-              "durationMs": 27,
+              "durationMs": 22,
               "error": null,
-              "shot": "/automation/shots/170.webp"
+              "shot": "/automation/shots/168.webp"
             },
             {
               "keyword": "Then",
               "text": "the page stays where I left it",
               "table": null,
               "status": "passed",
-              "durationMs": 1248,
+              "durationMs": 1235,
               "error": null,
-              "shot": "/automation/shots/171.webp"
+              "shot": "/automation/shots/169.webp"
             },
             {
               "keyword": "And",
               "text": "the measure in focus is 2",
               "table": null,
               "status": "passed",
-              "durationMs": 40,
+              "durationMs": 37,
               "error": null,
-              "shot": "/automation/shots/172.webp"
+              "shot": "/automation/shots/170.webp"
             }
           ]
         },
         {
           "name": "I can skip the section",
           "status": "passed",
-          "durationMs": 2521,
+          "durationMs": 2481,
           "attempt": 0,
           "steps": [
             {
@@ -1994,43 +1994,43 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2226,
+              "durationMs": 2196,
               "error": null,
-              "shot": "/automation/shots/173.webp"
+              "shot": "/automation/shots/171.webp"
             },
             {
               "keyword": "Given",
               "text": "I am on a desktop screen",
               "table": null,
               "status": "passed",
-              "durationMs": 17,
+              "durationMs": 20,
               "error": null,
-              "shot": "/automation/shots/174.webp"
+              "shot": "/automation/shots/172.webp"
             },
             {
               "keyword": "When",
               "text": "I skip \"How I work\"",
               "table": null,
               "status": "passed",
-              "durationMs": 140,
+              "durationMs": 132,
               "error": null,
-              "shot": "/automation/shots/175.webp"
+              "shot": "/automation/shots/173.webp"
             },
             {
               "keyword": "Then",
               "text": "the stack section is in view",
               "table": null,
               "status": "passed",
-              "durationMs": 131,
+              "durationMs": 126,
               "error": null,
-              "shot": "/automation/shots/176.webp"
+              "shot": "/automation/shots/174.webp"
             }
           ]
         },
         {
           "name": "On a phone the measures also come one at a time",
           "status": "passed",
-          "durationMs": 3553,
+          "durationMs": 3639,
           "attempt": 0,
           "steps": [
             {
@@ -2038,18 +2038,18 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2205,
+              "durationMs": 2240,
               "error": null,
-              "shot": "/automation/shots/177.webp"
+              "shot": "/automation/shots/175.webp"
             },
             {
               "keyword": "Given",
               "text": "I am on a phone screen",
               "table": null,
               "status": "passed",
-              "durationMs": 40,
+              "durationMs": 41,
               "error": null,
-              "shot": "/automation/shots/178.webp"
+              "shot": "/automation/shots/176.webp"
             },
             {
               "keyword": "Then",
@@ -2058,59 +2058,59 @@
               "status": "passed",
               "durationMs": 12,
               "error": null,
-              "shot": "/automation/shots/179.webp"
+              "shot": "/automation/shots/177.webp"
             },
             {
               "keyword": "When",
               "text": "I stop scrolling halfway through \"How I work\"",
               "table": null,
               "status": "passed",
-              "durationMs": 11,
+              "durationMs": 16,
               "error": null,
-              "shot": "/automation/shots/180.webp"
+              "shot": "/automation/shots/178.webp"
             },
             {
               "keyword": "Then",
               "text": "the page stays where I left it",
               "table": null,
               "status": "passed",
-              "durationMs": 1230,
+              "durationMs": 1233,
               "error": null,
-              "shot": "/automation/shots/181.webp"
+              "shot": "/automation/shots/179.webp"
             },
             {
               "keyword": "And",
               "text": "the measure in focus is 2",
               "table": null,
               "status": "passed",
-              "durationMs": 16,
+              "durationMs": 17,
               "error": null,
-              "shot": "/automation/shots/182.webp"
+              "shot": "/automation/shots/180.webp"
             },
             {
               "keyword": "When",
               "text": "I scroll to the end of \"How I work\"",
               "table": null,
               "status": "passed",
-              "durationMs": 12,
+              "durationMs": 38,
               "error": null,
-              "shot": "/automation/shots/183.webp"
+              "shot": "/automation/shots/181.webp"
             },
             {
               "keyword": "Then",
               "text": "every cliché I passed is struck through",
               "table": null,
               "status": "passed",
-              "durationMs": 19,
+              "durationMs": 16,
               "error": null,
-              "shot": "/automation/shots/184.webp"
+              "shot": "/automation/shots/182.webp"
             }
           ]
         },
         {
           "name": "On a phone held sideways each cliché is struck through as it comes into view",
           "status": "failed",
-          "durationMs": 6810,
+          "durationMs": 6780,
           "attempt": 1,
           "steps": [
             {
@@ -2118,43 +2118,43 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2272,
+              "durationMs": 2266,
               "error": null,
-              "shot": "/automation/shots/185.webp"
+              "shot": "/automation/shots/183.webp"
             },
             {
               "keyword": "Given",
               "text": "I am on a phone held sideways",
               "table": null,
               "status": "passed",
-              "durationMs": 120,
+              "durationMs": 103,
               "error": null,
-              "shot": "/automation/shots/186.webp"
+              "shot": "/automation/shots/184.webp"
             },
             {
               "keyword": "Then",
               "text": "no cliché is struck yet",
               "table": null,
               "status": "passed",
-              "durationMs": 10,
+              "durationMs": 9,
               "error": null,
-              "shot": "/automation/shots/187.webp"
+              "shot": "/automation/shots/185.webp"
             },
             {
               "keyword": "When",
               "text": "I scroll to the end of \"How I work\"",
               "table": null,
               "status": "passed",
-              "durationMs": 20,
+              "durationMs": 12,
               "error": null,
-              "shot": "/automation/shots/188.webp"
+              "shot": "/automation/shots/186.webp"
             },
             {
               "keyword": "Then",
               "text": "every cliché I passed is struck through",
               "table": null,
               "status": "failed",
-              "durationMs": 4379,
+              "durationMs": 4381,
               "error": "Timed out retrying after 4000ms: expected '<li.flex.flex-col.items-center>' to have attribute 'data-struck' with the value 'true', but the value was 'false'",
               "shot": null
             }
@@ -2163,7 +2163,7 @@
         {
           "name": "The choreography follows the scroll in both directions",
           "status": "passed",
-          "durationMs": 9419,
+          "durationMs": 9489,
           "attempt": 0,
           "steps": [
             {
@@ -2171,18 +2171,18 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2212,
+              "durationMs": 2223,
               "error": null,
-              "shot": "/automation/shots/189.webp"
+              "shot": "/automation/shots/187.webp"
             },
             {
               "keyword": "Given",
               "text": "I am on a desktop screen",
               "table": null,
               "status": "passed",
-              "durationMs": 19,
+              "durationMs": 18,
               "error": null,
-              "shot": "/automation/shots/190.webp"
+              "shot": "/automation/shots/188.webp"
             },
             {
               "keyword": "When",
@@ -2191,7 +2191,7 @@
               "status": "passed",
               "durationMs": 3570,
               "error": null,
-              "shot": "/automation/shots/191.webp"
+              "shot": "/automation/shots/189.webp"
             },
             {
               "keyword": "Then",
@@ -2200,25 +2200,25 @@
               "status": "passed",
               "durationMs": 28,
               "error": null,
-              "shot": "/automation/shots/192.webp"
+              "shot": "/automation/shots/190.webp"
             },
             {
               "keyword": "When",
               "text": "I scroll back up through \"How I work\" in small steps",
               "table": null,
               "status": "passed",
-              "durationMs": 3554,
+              "durationMs": 3567,
               "error": null,
-              "shot": "/automation/shots/193.webp"
+              "shot": "/automation/shots/191.webp"
             },
             {
               "keyword": "Then",
               "text": "the progress of every measure only shrank",
               "table": null,
               "status": "passed",
-              "durationMs": 30,
+              "durationMs": 59,
               "error": null,
-              "shot": "/automation/shots/194.webp"
+              "shot": "/automation/shots/192.webp"
             }
           ]
         }
@@ -2232,7 +2232,7 @@
         {
           "name": "The playhead follows the step I choose",
           "status": "passed",
-          "durationMs": 491,
+          "durationMs": 541,
           "attempt": 0,
           "steps": [
             {
@@ -2240,69 +2240,121 @@
               "text": "I open the suite page in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 212,
+              "durationMs": 221,
               "error": null,
-              "shot": "/automation/shots/195.webp"
+              "shot": "/automation/shots/193.webp"
             },
             {
               "keyword": "When",
               "text": "I choose the scenario \"Back-End focus silences the Verify staff\"",
               "table": null,
               "status": "passed",
-              "durationMs": 130,
+              "durationMs": 132,
               "error": null,
-              "shot": "/automation/shots/196.webp"
+              "shot": "/automation/shots/194.webp"
             },
             {
               "keyword": "Then",
               "text": "the playhead is on step 1",
               "table": null,
               "status": "passed",
-              "durationMs": 14,
+              "durationMs": 12,
               "error": null,
-              "shot": "/automation/shots/197.webp"
+              "shot": "/automation/shots/195.webp"
             },
             {
               "keyword": "When",
               "text": "I go to the next step",
               "table": null,
               "status": "passed",
-              "durationMs": 88,
+              "durationMs": 108,
               "error": null,
-              "shot": "/automation/shots/198.webp"
+              "shot": "/automation/shots/196.webp"
             },
             {
               "keyword": "Then",
               "text": "the playhead is on step 2",
               "table": null,
               "status": "passed",
-              "durationMs": 20,
+              "durationMs": 28,
               "error": null,
-              "shot": "/automation/shots/199.webp"
+              "shot": "/automation/shots/197.webp"
             },
             {
               "keyword": "And",
               "text": "the first 2 notes have sounded",
               "table": null,
               "status": "passed",
-              "durationMs": 16,
+              "durationMs": 30,
               "error": null,
-              "shot": "/automation/shots/200.webp"
+              "shot": "/automation/shots/198.webp"
             }
           ]
         },
         {
           "name": "The suite and code pages are accessible",
-          "status": "passed",
-          "durationMs": 618,
-          "attempt": 0,
+          "status": "failed",
+          "durationMs": 960,
+          "attempt": 1,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the suite page in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 198,
+              "durationMs": 221,
+              "error": null,
+              "shot": "/automation/shots/199.webp"
+            },
+            {
+              "keyword": "Then",
+              "text": "the page has no serious accessibility violations",
+              "table": null,
+              "status": "failed",
+              "durationMs": 724,
+              "error": "Violaciones de accesibilidad:\nscrollable-region-focusable (serious): pre: expected [ Array(1) ] to have a length of 0 but got 1",
+              "shot": null
+            }
+          ]
+        },
+        {
+          "name": "The suite and code pages are accessible",
+          "status": "failed",
+          "durationMs": 866,
+          "attempt": 1,
+          "steps": [
+            {
+              "keyword": "Given",
+              "text": "I open the suite page in \"en\"",
+              "table": null,
+              "status": "passed",
+              "durationMs": 171,
+              "error": null,
+              "shot": "/automation/shots/200.webp"
+            },
+            {
+              "keyword": "Then",
+              "text": "the page has no serious accessibility violations",
+              "table": null,
+              "status": "failed",
+              "durationMs": 677,
+              "error": "Violaciones de accesibilidad:\nscrollable-region-focusable (serious): pre: expected [ Array(1) ] to have a length of 0 but got 1",
+              "shot": null
+            }
+          ]
+        },
+        {
+          "name": "The suite and code pages are accessible",
+          "status": "passed",
+          "durationMs": 438,
+          "attempt": 0,
+          "steps": [
+            {
+              "keyword": "Given",
+              "text": "I open the code page in \"es\"",
+              "table": null,
+              "status": "passed",
+              "durationMs": 182,
               "error": null,
               "shot": "/automation/shots/201.webp"
             },
@@ -2311,7 +2363,7 @@
               "text": "the page has no serious accessibility violations",
               "table": null,
               "status": "passed",
-              "durationMs": 413,
+              "durationMs": 249,
               "error": null,
               "shot": "/automation/shots/202.webp"
             }
@@ -2320,15 +2372,15 @@
         {
           "name": "The suite and code pages are accessible",
           "status": "passed",
-          "durationMs": 469,
+          "durationMs": 368,
           "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
-              "text": "I open the suite page in \"en\"",
+              "text": "I open the code page in \"en\"",
               "table": null,
               "status": "passed",
-              "durationMs": 157,
+              "durationMs": 120,
               "error": null,
               "shot": "/automation/shots/203.webp"
             },
@@ -2337,68 +2389,16 @@
               "text": "the page has no serious accessibility violations",
               "table": null,
               "status": "passed",
-              "durationMs": 304,
+              "durationMs": 240,
               "error": null,
               "shot": "/automation/shots/204.webp"
             }
           ]
         },
         {
-          "name": "The suite and code pages are accessible",
-          "status": "passed",
-          "durationMs": 412,
-          "attempt": 0,
-          "steps": [
-            {
-              "keyword": "Given",
-              "text": "I open the code page in \"es\"",
-              "table": null,
-              "status": "passed",
-              "durationMs": 167,
-              "error": null,
-              "shot": "/automation/shots/205.webp"
-            },
-            {
-              "keyword": "Then",
-              "text": "the page has no serious accessibility violations",
-              "table": null,
-              "status": "passed",
-              "durationMs": 238,
-              "error": null,
-              "shot": "/automation/shots/206.webp"
-            }
-          ]
-        },
-        {
-          "name": "The suite and code pages are accessible",
-          "status": "passed",
-          "durationMs": 385,
-          "attempt": 0,
-          "steps": [
-            {
-              "keyword": "Given",
-              "text": "I open the code page in \"en\"",
-              "table": null,
-              "status": "passed",
-              "durationMs": 158,
-              "error": null,
-              "shot": "/automation/shots/207.webp"
-            },
-            {
-              "keyword": "Then",
-              "text": "the page has no serious accessibility violations",
-              "table": null,
-              "status": "passed",
-              "durationMs": 220,
-              "error": null,
-              "shot": "/automation/shots/208.webp"
-            }
-          ]
-        },
-        {
           "name": "A failing scenario opens on the step that failed",
           "status": "passed",
-          "durationMs": 199,
+          "durationMs": 233,
           "attempt": 0,
           "steps": [
             {
@@ -2406,18 +2406,18 @@
               "text": "I open the suite page in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 169,
+              "durationMs": 197,
               "error": null,
-              "shot": "/automation/shots/209.webp"
+              "shot": "/automation/shots/205.webp"
             },
             {
               "keyword": "Then",
               "text": "the player opens on the failing step of the first red scenario, if there is one",
               "table": null,
               "status": "passed",
-              "durationMs": 23,
+              "durationMs": 29,
               "error": null,
-              "shot": "/automation/shots/210.webp"
+              "shot": "/automation/shots/206.webp"
             }
           ]
         }
@@ -2431,7 +2431,7 @@
         {
           "name": "The portfolio is silent by default",
           "status": "passed",
-          "durationMs": 951,
+          "durationMs": 863,
           "attempt": 0,
           "steps": [
             {
@@ -2439,36 +2439,36 @@
               "text": "I open the portfolio in \"es\" listening for audio",
               "table": null,
               "status": "passed",
-              "durationMs": 255,
+              "durationMs": 253,
               "error": null,
-              "shot": "/automation/shots/211.webp"
+              "shot": "/automation/shots/207.webp"
             },
             {
               "keyword": "When",
               "text": "I touch the note \"Playwright\"",
               "table": null,
               "status": "passed",
-              "durationMs": 523,
+              "durationMs": 446,
               "error": null,
-              "shot": "/automation/shots/212.webp"
+              "shot": "/automation/shots/208.webp"
             },
             {
               "keyword": "And",
               "text": "I read the portfolio as \"QA\"",
               "table": null,
               "status": "passed",
-              "durationMs": 117,
+              "durationMs": 114,
               "error": null,
-              "shot": "/automation/shots/213.webp"
+              "shot": "/automation/shots/209.webp"
             },
             {
               "keyword": "Then",
               "text": "no audio has been started",
               "table": null,
               "status": "passed",
-              "durationMs": 18,
+              "durationMs": 12,
               "error": null,
-              "shot": "/automation/shots/214.webp"
+              "shot": "/automation/shots/210.webp"
             },
             {
               "keyword": "And",
@@ -2477,14 +2477,14 @@
               "status": "passed",
               "durationMs": 27,
               "error": null,
-              "shot": "/automation/shots/215.webp"
+              "shot": "/automation/shots/211.webp"
             }
           ]
         },
         {
           "name": "Turning sound on makes the score playable and is remembered",
           "status": "passed",
-          "durationMs": 822,
+          "durationMs": 760,
           "attempt": 0,
           "steps": [
             {
@@ -2492,9 +2492,9 @@
               "text": "I open the portfolio in \"es\" listening for audio",
               "table": null,
               "status": "passed",
-              "durationMs": 272,
+              "durationMs": 254,
               "error": null,
-              "shot": "/automation/shots/216.webp"
+              "shot": "/automation/shots/212.webp"
             },
             {
               "keyword": "Given",
@@ -2503,25 +2503,25 @@
               "status": "passed",
               "durationMs": 10,
               "error": null,
-              "shot": "/automation/shots/217.webp"
+              "shot": "/automation/shots/213.webp"
             },
             {
               "keyword": "When",
               "text": "I turn sound on",
               "table": null,
               "status": "passed",
-              "durationMs": 163,
+              "durationMs": 151,
               "error": null,
-              "shot": "/automation/shots/218.webp"
+              "shot": "/automation/shots/214.webp"
             },
             {
               "keyword": "And",
               "text": "I touch the note \"Playwright\"",
               "table": null,
               "status": "passed",
-              "durationMs": 103,
+              "durationMs": 97,
               "error": null,
-              "shot": "/automation/shots/219.webp"
+              "shot": "/automation/shots/215.webp"
             },
             {
               "keyword": "Then",
@@ -2530,32 +2530,32 @@
               "status": "passed",
               "durationMs": 9,
               "error": null,
-              "shot": "/automation/shots/220.webp"
+              "shot": "/automation/shots/216.webp"
             },
             {
               "keyword": "When",
               "text": "I reload the page",
               "table": null,
               "status": "passed",
-              "durationMs": 242,
+              "durationMs": 217,
               "error": null,
-              "shot": "/automation/shots/221.webp"
+              "shot": "/automation/shots/217.webp"
             },
             {
               "keyword": "Then",
               "text": "sound is on",
               "table": null,
               "status": "passed",
-              "durationMs": 16,
+              "durationMs": 14,
               "error": null,
-              "shot": "/automation/shots/222.webp"
+              "shot": "/automation/shots/218.webp"
             }
           ]
         },
         {
           "name": "Listening to the suite is a request for sound in itself",
           "status": "passed",
-          "durationMs": 458,
+          "durationMs": 433,
           "attempt": 0,
           "steps": [
             {
@@ -2563,34 +2563,34 @@
               "text": "I open the portfolio in \"es\" listening for audio",
               "table": null,
               "status": "passed",
-              "durationMs": 239,
+              "durationMs": 240,
               "error": null,
-              "shot": "/automation/shots/223.webp"
+              "shot": "/automation/shots/219.webp"
             },
             {
               "keyword": "When",
               "text": "I listen to the latest run",
               "table": null,
               "status": "passed",
-              "durationMs": 184,
+              "durationMs": 152,
               "error": null,
-              "shot": "/automation/shots/224.webp"
+              "shot": "/automation/shots/220.webp"
             },
             {
               "keyword": "Then",
               "text": "audio has been started",
               "table": null,
               "status": "passed",
-              "durationMs": 28,
+              "durationMs": 34,
               "error": null,
-              "shot": "/automation/shots/225.webp"
+              "shot": "/automation/shots/221.webp"
             }
           ]
         },
         {
           "name": "On a phone the sound switch is in the bar and the language is in the menu",
-          "status": "passed",
-          "durationMs": 872,
+          "status": "failed",
+          "durationMs": 1081,
           "attempt": 1,
           "steps": [
             {
@@ -2598,54 +2598,54 @@
               "text": "I open the portfolio in \"es\" listening for audio",
               "table": null,
               "status": "passed",
-              "durationMs": 205,
+              "durationMs": 212,
               "error": null,
-              "shot": "/automation/shots/226.webp"
+              "shot": "/automation/shots/222.webp"
             },
             {
               "keyword": "Given",
               "text": "I am on a phone screen",
               "table": null,
               "status": "passed",
-              "durationMs": 37,
+              "durationMs": 36,
               "error": null,
-              "shot": "/automation/shots/227.webp"
+              "shot": "/automation/shots/223.webp"
             },
             {
               "keyword": "Then",
               "text": "the sound switch is in the top bar",
               "table": null,
               "status": "passed",
-              "durationMs": 18,
+              "durationMs": 32,
               "error": null,
-              "shot": "/automation/shots/228.webp"
+              "shot": "/automation/shots/224.webp"
             },
             {
               "keyword": "And",
               "text": "the language switch is not in the top bar",
               "table": null,
               "status": "passed",
-              "durationMs": 13,
+              "durationMs": 12,
               "error": null,
-              "shot": "/automation/shots/229.webp"
+              "shot": "/automation/shots/225.webp"
             },
             {
               "keyword": "When",
               "text": "I open the menu",
               "table": null,
               "status": "passed",
-              "durationMs": 102,
+              "durationMs": 89,
               "error": null,
-              "shot": "/automation/shots/230.webp"
+              "shot": "/automation/shots/226.webp"
             },
             {
               "keyword": "Then",
               "text": "I can switch the language from the menu",
               "table": null,
-              "status": "passed",
-              "durationMs": 487,
-              "error": null,
-              "shot": "/automation/shots/231.webp"
+              "status": "failed",
+              "durationMs": 684,
+              "error": "The following error originated from your application code, not from Cypress. It was caused by an unhandled promise rejection.\n\n  > Transition was aborted because of invalid state. ViewTransition opt-in disabled\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
+              "shot": null
             }
           ]
         }
@@ -2659,7 +2659,7 @@
         {
           "name": "The story opens on its first screen with every control reachable",
           "status": "passed",
-          "durationMs": 301,
+          "durationMs": 291,
           "attempt": 0,
           "steps": [
             {
@@ -2667,34 +2667,34 @@
               "text": "I open the wrapped in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 244,
+              "durationMs": 239,
               "error": null,
-              "shot": "/automation/shots/232.webp"
+              "shot": "/automation/shots/227.webp"
             },
             {
               "keyword": "Then",
               "text": "I see screen 1 of 10",
               "table": null,
               "status": "passed",
-              "durationMs": 22,
+              "durationMs": 20,
               "error": null,
-              "shot": "/automation/shots/233.webp"
+              "shot": "/automation/shots/228.webp"
             },
             {
               "keyword": "And",
               "text": "the story controls are labelled",
               "table": null,
               "status": "passed",
-              "durationMs": 24,
+              "durationMs": 21,
               "error": null,
-              "shot": "/automation/shots/234.webp"
+              "shot": "/automation/shots/229.webp"
             }
           ]
         },
         {
           "name": "Moving through the story with buttons and keyboard",
           "status": "passed",
-          "durationMs": 631,
+          "durationMs": 527,
           "attempt": 0,
           "steps": [
             {
@@ -2702,18 +2702,18 @@
               "text": "I open the wrapped in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 288,
+              "durationMs": 173,
               "error": null,
-              "shot": "/automation/shots/235.webp"
+              "shot": "/automation/shots/230.webp"
             },
             {
               "keyword": "When",
               "text": "I pause the story",
               "table": null,
               "status": "passed",
-              "durationMs": 102,
+              "durationMs": 121,
               "error": null,
-              "shot": "/automation/shots/236.webp"
+              "shot": "/automation/shots/231.webp"
             },
             {
               "keyword": "And",
@@ -2722,59 +2722,59 @@
               "status": "passed",
               "durationMs": 91,
               "error": null,
-              "shot": "/automation/shots/237.webp"
+              "shot": "/automation/shots/232.webp"
             },
             {
               "keyword": "Then",
               "text": "I see screen 2 of 10",
               "table": null,
               "status": "passed",
-              "durationMs": 22,
+              "durationMs": 16,
               "error": null,
-              "shot": "/automation/shots/238.webp"
+              "shot": "/automation/shots/233.webp"
             },
             {
               "keyword": "When",
               "text": "I press the \"ArrowRight\" key",
               "table": null,
               "status": "passed",
-              "durationMs": 44,
+              "durationMs": 39,
               "error": null,
-              "shot": "/automation/shots/239.webp"
+              "shot": "/automation/shots/234.webp"
             },
             {
               "keyword": "Then",
               "text": "I see screen 3 of 10",
               "table": null,
               "status": "passed",
-              "durationMs": 19,
+              "durationMs": 18,
               "error": null,
-              "shot": "/automation/shots/240.webp"
+              "shot": "/automation/shots/235.webp"
             },
             {
               "keyword": "When",
               "text": "I press the \"ArrowLeft\" key",
               "table": null,
               "status": "passed",
-              "durationMs": 30,
+              "durationMs": 35,
               "error": null,
-              "shot": "/automation/shots/241.webp"
+              "shot": "/automation/shots/236.webp"
             },
             {
               "keyword": "Then",
               "text": "I see screen 2 of 10",
               "table": null,
               "status": "passed",
-              "durationMs": 27,
+              "durationMs": 26,
               "error": null,
-              "shot": "/automation/shots/242.webp"
+              "shot": "/automation/shots/237.webp"
             }
           ]
         },
         {
           "name": "A paused story stays where it is",
           "status": "passed",
-          "durationMs": 8325,
+          "durationMs": 8311,
           "attempt": 0,
           "steps": [
             {
@@ -2782,43 +2782,43 @@
               "text": "I open the wrapped in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 172,
+              "durationMs": 185,
               "error": null,
-              "shot": "/automation/shots/243.webp"
+              "shot": "/automation/shots/238.webp"
             },
             {
               "keyword": "When",
               "text": "I pause the story",
               "table": null,
               "status": "passed",
-              "durationMs": 88,
+              "durationMs": 89,
               "error": null,
-              "shot": "/automation/shots/244.webp"
+              "shot": "/automation/shots/239.webp"
             },
             {
               "keyword": "And",
               "text": "I wait 8 seconds",
               "table": null,
               "status": "passed",
-              "durationMs": 8017,
+              "durationMs": 8011,
               "error": null,
-              "shot": "/automation/shots/245.webp"
+              "shot": "/automation/shots/240.webp"
             },
             {
               "keyword": "Then",
               "text": "I see screen 1 of 10",
               "table": null,
               "status": "passed",
-              "durationMs": 17,
+              "durationMs": 18,
               "error": null,
-              "shot": "/automation/shots/246.webp"
+              "shot": "/automation/shots/241.webp"
             }
           ]
         },
         {
           "name": "The last screen leads back to the portfolio",
           "status": "passed",
-          "durationMs": 1046,
+          "durationMs": 1077,
           "attempt": 0,
           "steps": [
             {
@@ -2826,27 +2826,27 @@
               "text": "I open the wrapped in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 214,
+              "durationMs": 233,
               "error": null,
-              "shot": "/automation/shots/247.webp"
+              "shot": "/automation/shots/242.webp"
             },
             {
               "keyword": "When",
               "text": "I pause the story",
               "table": null,
               "status": "passed",
-              "durationMs": 87,
+              "durationMs": 93,
               "error": null,
-              "shot": "/automation/shots/248.webp"
+              "shot": "/automation/shots/243.webp"
             },
             {
               "keyword": "And",
               "text": "I go to the last screen of the story",
               "table": null,
               "status": "passed",
-              "durationMs": 706,
+              "durationMs": 701,
               "error": null,
-              "shot": "/automation/shots/249.webp"
+              "shot": "/automation/shots/244.webp"
             },
             {
               "keyword": "Then",
@@ -2855,23 +2855,23 @@
               "status": "passed",
               "durationMs": 16,
               "error": null,
-              "shot": "/automation/shots/250.webp"
+              "shot": "/automation/shots/245.webp"
             },
             {
               "keyword": "And",
               "text": "the story offers a way back to the portfolio",
               "table": null,
               "status": "passed",
-              "durationMs": 16,
+              "durationMs": 22,
               "error": null,
-              "shot": "/automation/shots/251.webp"
+              "shot": "/automation/shots/246.webp"
             }
           ]
         },
         {
           "name": "The wrapped is accessible",
           "status": "passed",
-          "durationMs": 502,
+          "durationMs": 481,
           "attempt": 0,
           "steps": [
             {
@@ -2879,25 +2879,25 @@
               "text": "I open the wrapped in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 219,
+              "durationMs": 182,
               "error": null,
-              "shot": "/automation/shots/252.webp"
+              "shot": "/automation/shots/247.webp"
             },
             {
               "keyword": "Then",
               "text": "the page has no serious accessibility violations",
               "table": null,
               "status": "passed",
-              "durationMs": 276,
+              "durationMs": 293,
               "error": null,
-              "shot": "/automation/shots/253.webp"
+              "shot": "/automation/shots/248.webp"
             }
           ]
         },
         {
           "name": "The wrapped is accessible",
           "status": "passed",
-          "durationMs": 361,
+          "durationMs": 359,
           "attempt": 0,
           "steps": [
             {
@@ -2905,18 +2905,18 @@
               "text": "I open the wrapped in \"en\"",
               "table": null,
               "status": "passed",
-              "durationMs": 177,
+              "durationMs": 180,
               "error": null,
-              "shot": "/automation/shots/254.webp"
+              "shot": "/automation/shots/249.webp"
             },
             {
               "keyword": "Then",
               "text": "the page has no serious accessibility violations",
               "table": null,
               "status": "passed",
-              "durationMs": 175,
+              "durationMs": 172,
               "error": null,
-              "shot": "/automation/shots/255.webp"
+              "shot": "/automation/shots/250.webp"
             }
           ]
         }
@@ -2930,7 +2930,7 @@
         {
           "name": "I can copy the email address from the coda",
           "status": "failed",
-          "durationMs": 6597,
+          "durationMs": 6627,
           "attempt": 1,
           "steps": [
             {
@@ -2938,16 +2938,16 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2184,
+              "durationMs": 2209,
               "error": null,
-              "shot": "/automation/shots/256.webp"
+              "shot": "/automation/shots/251.webp"
             },
             {
               "keyword": "When",
               "text": "I copy the email address from the coda",
               "table": null,
               "status": "failed",
-              "durationMs": 4402,
+              "durationMs": 4405,
               "error": "Timed out retrying after 4000ms: Expected to find element: `[data-copy-email]`, but never found it.",
               "shot": null
             },
@@ -2981,7 +2981,7 @@
         {
           "name": "The header stays at the top while I scroll",
           "status": "passed",
-          "durationMs": 2375,
+          "durationMs": 2340,
           "attempt": 0,
           "steps": [
             {
@@ -2989,27 +2989,27 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2279,
+              "durationMs": 2240,
               "error": null,
-              "shot": "/automation/shots/257.webp"
+              "shot": "/automation/shots/252.webp"
             },
             {
               "keyword": "Given",
               "text": "I am on a desktop screen",
               "table": null,
               "status": "passed",
-              "durationMs": 21,
+              "durationMs": 22,
               "error": null,
-              "shot": "/automation/shots/258.webp"
+              "shot": "/automation/shots/253.webp"
             },
             {
               "keyword": "When",
               "text": "I scroll 1000 pixels down",
               "table": null,
               "status": "passed",
-              "durationMs": 44,
+              "durationMs": 47,
               "error": null,
-              "shot": "/automation/shots/259.webp"
+              "shot": "/automation/shots/254.webp"
             },
             {
               "keyword": "Then",
@@ -3018,14 +3018,14 @@
               "status": "passed",
               "durationMs": 20,
               "error": null,
-              "shot": "/automation/shots/260.webp"
+              "shot": "/automation/shots/255.webp"
             }
           ]
         },
         {
           "name": "The header keeps four sections and puts the other pages under Extras",
           "status": "passed",
-          "durationMs": 2356,
+          "durationMs": 2404,
           "attempt": 0,
           "steps": [
             {
@@ -3033,7 +3033,60 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2166,
+              "durationMs": 2170,
+              "error": null,
+              "shot": "/automation/shots/256.webp"
+            },
+            {
+              "keyword": "Given",
+              "text": "I am on a desktop screen",
+              "table": null,
+              "status": "passed",
+              "durationMs": 53,
+              "error": null,
+              "shot": "/automation/shots/257.webp"
+            },
+            {
+              "keyword": "Then",
+              "text": "the header offers the sections \"Trabajo,Cómo trabajo,Sobre mí,Contacto\"",
+              "table": null,
+              "status": "passed",
+              "durationMs": 39,
+              "error": null,
+              "shot": "/automation/shots/258.webp"
+            },
+            {
+              "keyword": "When",
+              "text": "I open the extras",
+              "table": null,
+              "status": "passed",
+              "durationMs": 105,
+              "error": null,
+              "shot": "/automation/shots/259.webp"
+            },
+            {
+              "keyword": "Then",
+              "text": "the extras lead to the pages \"automation,dev,wrapped\"",
+              "table": null,
+              "status": "passed",
+              "durationMs": 30,
+              "error": null,
+              "shot": "/automation/shots/260.webp"
+            }
+          ]
+        },
+        {
+          "name": "The focus is chosen in one place only",
+          "status": "passed",
+          "durationMs": 2208,
+          "attempt": 0,
+          "steps": [
+            {
+              "keyword": "Given",
+              "text": "I open the portfolio in \"es\"",
+              "table": null,
+              "status": "passed",
+              "durationMs": 2179,
               "error": null,
               "shot": "/automation/shots/261.webp"
             },
@@ -3042,62 +3095,9 @@
               "text": "I am on a desktop screen",
               "table": null,
               "status": "passed",
-              "durationMs": 19,
+              "durationMs": 14,
               "error": null,
               "shot": "/automation/shots/262.webp"
-            },
-            {
-              "keyword": "Then",
-              "text": "the header offers the sections \"Trabajo,Cómo trabajo,Sobre mí,Contacto\"",
-              "table": null,
-              "status": "passed",
-              "durationMs": 21,
-              "error": null,
-              "shot": "/automation/shots/263.webp"
-            },
-            {
-              "keyword": "When",
-              "text": "I open the extras",
-              "table": null,
-              "status": "passed",
-              "durationMs": 110,
-              "error": null,
-              "shot": "/automation/shots/264.webp"
-            },
-            {
-              "keyword": "Then",
-              "text": "the extras lead to the pages \"automation,dev,wrapped\"",
-              "table": null,
-              "status": "passed",
-              "durationMs": 33,
-              "error": null,
-              "shot": "/automation/shots/265.webp"
-            }
-          ]
-        },
-        {
-          "name": "The focus is chosen in one place only",
-          "status": "passed",
-          "durationMs": 2219,
-          "attempt": 0,
-          "steps": [
-            {
-              "keyword": "Given",
-              "text": "I open the portfolio in \"es\"",
-              "table": null,
-              "status": "passed",
-              "durationMs": 2184,
-              "error": null,
-              "shot": "/automation/shots/266.webp"
-            },
-            {
-              "keyword": "Given",
-              "text": "I am on a desktop screen",
-              "table": null,
-              "status": "passed",
-              "durationMs": 20,
-              "error": null,
-              "shot": "/automation/shots/267.webp"
             },
             {
               "keyword": "Then",
@@ -3106,14 +3106,14 @@
               "status": "passed",
               "durationMs": 8,
               "error": null,
-              "shot": "/automation/shots/268.webp"
+              "shot": "/automation/shots/263.webp"
             }
           ]
         },
         {
           "name": "On a phone each project reads in full without tapping",
           "status": "passed",
-          "durationMs": 2180,
+          "durationMs": 2320,
           "attempt": 0,
           "steps": [
             {
@@ -3121,27 +3121,27 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2100,
+              "durationMs": 2233,
               "error": null,
-              "shot": "/automation/shots/269.webp"
+              "shot": "/automation/shots/264.webp"
             },
             {
               "keyword": "Given",
               "text": "I am on a phone screen",
               "table": null,
               "status": "passed",
-              "durationMs": 37,
+              "durationMs": 38,
               "error": null,
-              "shot": "/automation/shots/270.webp"
+              "shot": "/automation/shots/265.webp"
             },
             {
               "keyword": "Then",
               "text": "every project summary reads in full",
               "table": null,
               "status": "passed",
-              "durationMs": 18,
+              "durationMs": 23,
               "error": null,
-              "shot": "/automation/shots/271.webp"
+              "shot": "/automation/shots/266.webp"
             },
             {
               "keyword": "And",
@@ -3150,14 +3150,14 @@
               "status": "passed",
               "durationMs": 19,
               "error": null,
-              "shot": "/automation/shots/272.webp"
+              "shot": "/automation/shots/267.webp"
             }
           ]
         },
         {
           "name": "Project links that leave the site open safely",
           "status": "passed",
-          "durationMs": 2174,
+          "durationMs": 2156,
           "attempt": 0,
           "steps": [
             {
@@ -3165,25 +3165,25 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2139,
+              "durationMs": 2113,
               "error": null,
-              "shot": "/automation/shots/273.webp"
+              "shot": "/automation/shots/268.webp"
             },
             {
               "keyword": "Then",
               "text": "every project link that leaves the site opens safely",
               "table": null,
               "status": "passed",
-              "durationMs": 24,
+              "durationMs": 34,
               "error": null,
-              "shot": "/automation/shots/274.webp"
+              "shot": "/automation/shots/269.webp"
             }
           ]
         },
         {
           "name": "On a phone the opening screen leads straight to the projects",
           "status": "passed",
-          "durationMs": 2343,
+          "durationMs": 2427,
           "attempt": 0,
           "steps": [
             {
@@ -3191,27 +3191,27 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2197,
+              "durationMs": 2219,
               "error": null,
-              "shot": "/automation/shots/275.webp"
+              "shot": "/automation/shots/270.webp"
             },
             {
               "keyword": "Given",
               "text": "I am on a phone screen",
               "table": null,
               "status": "passed",
-              "durationMs": 36,
+              "durationMs": 60,
               "error": null,
-              "shot": "/automation/shots/276.webp"
+              "shot": "/automation/shots/271.webp"
             },
             {
               "keyword": "When",
               "text": "I follow \"Ver proyectos\" from the opening",
               "table": null,
               "status": "passed",
-              "durationMs": 91,
+              "durationMs": 133,
               "error": null,
-              "shot": "/automation/shots/277.webp"
+              "shot": "/automation/shots/272.webp"
             },
             {
               "keyword": "Then",
@@ -3220,14 +3220,14 @@
               "status": "passed",
               "durationMs": 9,
               "error": null,
-              "shot": "/automation/shots/278.webp"
+              "shot": "/automation/shots/273.webp"
             }
           ]
         },
         {
           "name": "The CVs look the same on a phone and on a desktop",
           "status": "passed",
-          "durationMs": 2214,
+          "durationMs": 2265,
           "attempt": 0,
           "steps": [
             {
@@ -3235,34 +3235,34 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2176,
+              "durationMs": 2221,
               "error": null,
-              "shot": "/automation/shots/279.webp"
+              "shot": "/automation/shots/274.webp"
             },
             {
               "keyword": "Given",
               "text": "I am on a desktop screen",
               "table": null,
               "status": "passed",
-              "durationMs": 11,
+              "durationMs": 19,
               "error": null,
-              "shot": "/automation/shots/280.webp"
+              "shot": "/automation/shots/275.webp"
             },
             {
               "keyword": "Then",
               "text": "every CV link is a solid wine button",
               "table": null,
               "status": "passed",
-              "durationMs": 20,
+              "durationMs": 19,
               "error": null,
-              "shot": "/automation/shots/281.webp"
+              "shot": "/automation/shots/276.webp"
             }
           ]
         },
         {
           "name": "The main navigation is named in the page's language",
           "status": "passed",
-          "durationMs": 2569,
+          "durationMs": 2543,
           "attempt": 0,
           "steps": [
             {
@@ -3270,45 +3270,45 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2178,
+              "durationMs": 2133,
               "error": null,
-              "shot": "/automation/shots/282.webp"
+              "shot": "/automation/shots/277.webp"
             },
             {
               "keyword": "Given",
               "text": "I am on a desktop screen",
               "table": null,
               "status": "passed",
-              "durationMs": 27,
+              "durationMs": 46,
               "error": null,
-              "shot": "/automation/shots/283.webp"
+              "shot": "/automation/shots/278.webp"
             },
             {
               "keyword": "Then",
               "text": "the main navigation is named \"Principal\"",
               "table": null,
               "status": "passed",
-              "durationMs": 10,
+              "durationMs": 28,
               "error": null,
-              "shot": "/automation/shots/284.webp"
+              "shot": "/automation/shots/279.webp"
             },
             {
               "keyword": "When",
               "text": "I switch the language",
               "table": null,
               "status": "passed",
-              "durationMs": 338,
+              "durationMs": 317,
               "error": null,
-              "shot": "/automation/shots/285.webp"
+              "shot": "/automation/shots/280.webp"
             },
             {
               "keyword": "Then",
               "text": "the main navigation is named \"Main\"",
               "table": null,
               "status": "passed",
-              "durationMs": 10,
+              "durationMs": 11,
               "error": null,
-              "shot": "/automation/shots/286.webp"
+              "shot": "/automation/shots/281.webp"
             }
           ]
         }
@@ -3322,7 +3322,7 @@
         {
           "name": "Each stack column uses the colour of its voice",
           "status": "passed",
-          "durationMs": 2238,
+          "durationMs": 2290,
           "attempt": 0,
           "steps": [
             {
@@ -3330,25 +3330,25 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2212,
+              "durationMs": 2257,
               "error": null,
-              "shot": "/automation/shots/287.webp"
+              "shot": "/automation/shots/282.webp"
             },
             {
               "keyword": "Then",
               "text": "the stack column \"build\" sounds in the \"wine\" voice",
               "table": null,
               "status": "passed",
-              "durationMs": 15,
+              "durationMs": 22,
               "error": null,
-              "shot": "/automation/shots/288.webp"
+              "shot": "/automation/shots/283.webp"
             }
           ]
         },
         {
           "name": "Each stack column uses the colour of its voice",
           "status": "passed",
-          "durationMs": 2169,
+          "durationMs": 2218,
           "attempt": 0,
           "steps": [
             {
@@ -3356,25 +3356,25 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2131,
+              "durationMs": 2177,
               "error": null,
-              "shot": "/automation/shots/289.webp"
+              "shot": "/automation/shots/284.webp"
             },
             {
               "keyword": "Then",
               "text": "the stack column \"data\" sounds in the \"wine\" voice",
               "table": null,
               "status": "passed",
-              "durationMs": 31,
+              "durationMs": 35,
               "error": null,
-              "shot": "/automation/shots/290.webp"
+              "shot": "/automation/shots/285.webp"
             }
           ]
         },
         {
           "name": "Each stack column uses the colour of its voice",
           "status": "passed",
-          "durationMs": 2147,
+          "durationMs": 2236,
           "attempt": 0,
           "steps": [
             {
@@ -3382,25 +3382,25 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2117,
+              "durationMs": 2207,
               "error": null,
-              "shot": "/automation/shots/291.webp"
+              "shot": "/automation/shots/286.webp"
             },
             {
               "keyword": "Then",
               "text": "the stack column \"verify\" sounds in the \"verify\" voice",
               "table": null,
               "status": "passed",
-              "durationMs": 21,
+              "durationMs": 20,
               "error": null,
-              "shot": "/automation/shots/292.webp"
+              "shot": "/automation/shots/287.webp"
             }
           ]
         },
         {
           "name": "Each stack column uses the colour of its voice",
           "status": "passed",
-          "durationMs": 2175,
+          "durationMs": 2194,
           "attempt": 0,
           "steps": [
             {
@@ -3408,25 +3408,25 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2158,
+              "durationMs": 2176,
               "error": null,
-              "shot": "/automation/shots/293.webp"
+              "shot": "/automation/shots/288.webp"
             },
             {
               "keyword": "Then",
               "text": "the stack column \"observe\" sounds in the \"verify\" voice",
               "table": null,
               "status": "passed",
-              "durationMs": 8,
+              "durationMs": 10,
               "error": null,
-              "shot": "/automation/shots/294.webp"
+              "shot": "/automation/shots/289.webp"
             }
           ]
         },
         {
           "name": "The stack says where each tool was used",
           "status": "passed",
-          "durationMs": 2209,
+          "durationMs": 2297,
           "attempt": 0,
           "steps": [
             {
@@ -3434,43 +3434,43 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2128,
+              "durationMs": 2198,
               "error": null,
-              "shot": "/automation/shots/295.webp"
+              "shot": "/automation/shots/290.webp"
             },
             {
               "keyword": "Then",
               "text": "the stack says \"WebdriverIO\" was used in \"tmm\"",
               "table": null,
               "status": "passed",
-              "durationMs": 34,
+              "durationMs": 36,
               "error": null,
-              "shot": "/automation/shots/296.webp"
+              "shot": "/automation/shots/291.webp"
             },
             {
               "keyword": "And",
               "text": "the stack says \"Playwright\" was used in \"ybank,eikon\"",
               "table": null,
               "status": "passed",
-              "durationMs": 20,
+              "durationMs": 27,
               "error": null,
-              "shot": "/automation/shots/297.webp"
+              "shot": "/automation/shots/292.webp"
             },
             {
               "keyword": "And",
               "text": "the stack says \"SQL Server (T-SQL)\" was used in \"eikon,los-hidalgos\"",
               "table": null,
               "status": "passed",
-              "durationMs": 19,
+              "durationMs": 28,
               "error": null,
-              "shot": "/automation/shots/298.webp"
+              "shot": "/automation/shots/293.webp"
             }
           ]
         },
         {
           "name": "The tuning staff is readable on a desktop screen",
           "status": "passed",
-          "durationMs": 2331,
+          "durationMs": 2332,
           "attempt": 0,
           "steps": [
             {
@@ -3478,25 +3478,25 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2185,
+              "durationMs": 2230,
               "error": null,
-              "shot": "/automation/shots/299.webp"
+              "shot": "/automation/shots/294.webp"
             },
             {
               "keyword": "Then",
               "text": "every note head of the tuning staff is at least 8 pixels tall",
               "table": null,
               "status": "passed",
-              "durationMs": 138,
+              "durationMs": 96,
               "error": null,
-              "shot": "/automation/shots/300.webp"
+              "shot": "/automation/shots/295.webp"
             }
           ]
         },
         {
           "name": "Arriving through a link to a section shows it already drawn",
           "status": "passed",
-          "durationMs": 2791,
+          "durationMs": 2800,
           "attempt": 0,
           "steps": [
             {
@@ -3504,27 +3504,27 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2200,
+              "durationMs": 2130,
               "error": null,
-              "shot": "/automation/shots/301.webp"
+              "shot": "/automation/shots/296.webp"
             },
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\" at the section \"trabajo\"",
               "table": null,
               "status": "passed",
-              "durationMs": 26,
+              "durationMs": 77,
               "error": null,
-              "shot": "/automation/shots/302.webp"
+              "shot": "/automation/shots/297.webp"
             },
             {
               "keyword": "Then",
               "text": "the double bar of \"trabajo\" is fully drawn",
               "table": null,
               "status": "passed",
-              "durationMs": 557,
+              "durationMs": 568,
               "error": null,
-              "shot": "/automation/shots/303.webp"
+              "shot": "/automation/shots/298.webp"
             }
           ]
         }
@@ -3538,7 +3538,7 @@
         {
           "name": "The case study opens from Work",
           "status": "passed",
-          "durationMs": 2628,
+          "durationMs": 2671,
           "attempt": 0,
           "steps": [
             {
@@ -3546,61 +3546,61 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2225,
+              "durationMs": 2236,
               "error": null,
-              "shot": "/automation/shots/304.webp"
+              "shot": "/automation/shots/299.webp"
             },
             {
               "keyword": "Then",
               "text": "the work image of \"ybank\" is a real screenshot",
               "table": null,
               "status": "passed",
-              "durationMs": 25,
+              "durationMs": 26,
               "error": null,
-              "shot": "/automation/shots/305.webp"
+              "shot": "/automation/shots/300.webp"
             },
             {
               "keyword": "When",
               "text": "I follow the case study link of \"ybank\"",
               "table": null,
               "status": "passed",
-              "durationMs": 277,
+              "durationMs": 319,
               "error": null,
-              "shot": "/automation/shots/306.webp"
+              "shot": "/automation/shots/301.webp"
             },
             {
               "keyword": "Then",
               "text": "I am on the \"ybank\" case study",
               "table": null,
               "status": "passed",
-              "durationMs": 36,
+              "durationMs": 34,
               "error": null,
-              "shot": "/automation/shots/307.webp"
+              "shot": "/automation/shots/302.webp"
             },
             {
               "keyword": "And",
               "text": "every screenshot of the case has a description",
               "table": null,
               "status": "passed",
-              "durationMs": 35,
+              "durationMs": 23,
               "error": null,
-              "shot": "/automation/shots/308.webp"
+              "shot": "/automation/shots/303.webp"
             },
             {
               "keyword": "And",
               "text": "every link that leaves the case opens safely",
               "table": null,
               "status": "passed",
-              "durationMs": 20,
+              "durationMs": 22,
               "error": null,
-              "shot": "/automation/shots/309.webp"
+              "shot": "/automation/shots/304.webp"
             }
           ]
         },
         {
           "name": "The case study says how the app is tested",
           "status": "passed",
-          "durationMs": 162,
+          "durationMs": 156,
           "attempt": 0,
           "steps": [
             {
@@ -3608,25 +3608,25 @@
               "text": "I open the ybank page in \"en\"",
               "table": null,
               "status": "passed",
-              "durationMs": 133,
+              "durationMs": 129,
               "error": null,
-              "shot": "/automation/shots/310.webp"
+              "shot": "/automation/shots/305.webp"
             },
             {
               "keyword": "Then",
               "text": "the case explains how it is tested with \"Vitest,SQL tests,Playwright,Allure\"",
               "table": null,
               "status": "passed",
-              "durationMs": 22,
+              "durationMs": 19,
               "error": null,
-              "shot": "/automation/shots/311.webp"
+              "shot": "/automation/shots/306.webp"
             }
           ]
         },
         {
           "name": "The career appears once in About",
           "status": "passed",
-          "durationMs": 2222,
+          "durationMs": 2226,
           "attempt": 0,
           "steps": [
             {
@@ -3634,27 +3634,27 @@
               "text": "I open the portfolio in \"es\"",
               "table": null,
               "status": "passed",
-              "durationMs": 2168,
+              "durationMs": 2167,
               "error": null,
-              "shot": "/automation/shots/312.webp"
+              "shot": "/automation/shots/307.webp"
             },
             {
               "keyword": "And",
               "text": "I am on a desktop screen",
               "table": null,
               "status": "passed",
-              "durationMs": 21,
+              "durationMs": 29,
               "error": null,
-              "shot": "/automation/shots/313.webp"
+              "shot": "/automation/shots/308.webp"
             },
             {
               "keyword": "Then",
               "text": "each role in the career appears once on screen",
               "table": null,
               "status": "passed",
-              "durationMs": 26,
+              "durationMs": 24,
               "error": null,
-              "shot": "/automation/shots/314.webp"
+              "shot": "/automation/shots/309.webp"
             }
           ]
         }
