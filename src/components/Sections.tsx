@@ -582,14 +582,12 @@ export function Contact({ d }: { d: Dictionary }) {
         </div>
         <div className="flex flex-col gap-7 sm:gap-10">
           <p data-lines className="max-w-[40ch] text-xl leading-snug sm:text-2xl lg:text-3xl">{keepCompoundsWhole(d.contact.body)}</p>
-          {contact.email ? (
-            <div className="flex flex-col gap-3">
-              <a href={`mailto:${contact.email}`} className="w-fit break-all text-xl italic underline decoration-1 underline-offset-[6px] hover:text-panel sm:text-3xl lg:text-4xl">
-                {contact.email}
-              </a>
-              <CopyEmail email={contact.email} label={d.contact.copy} done={d.contact.copied} />
-            </div>
-          ) : null}
+          <div className="flex flex-col gap-3">
+            <a href={`mailto:${contact.email}`} className="w-fit break-all text-xl italic underline decoration-1 underline-offset-[6px] hover:text-panel sm:text-3xl lg:text-4xl">
+              {contact.email}
+            </a>
+            <CopyEmail email={contact.email} label={d.contact.copy} done={d.contact.copied} />
+          </div>
           <ul className="flex flex-wrap gap-x-8 gap-y-2 font-mono text-sm">
             {contact.github ? (
               <li>
