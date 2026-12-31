@@ -35,11 +35,22 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
 
 export const viewport: Viewport = { themeColor: "#f3eee4" };
 
+/**
+ * Las transiciones entre documentos (@view-transition en globals.css) las crea el navegador.
+ * Si las cancela (por ejemplo, cuando la página nueva aún no se ha suscrito a la transición),
+ * sus promesas se rechazan sin que nadie las espere y aparecen como errores sin manejar.
+ * Se atienden aquí, en <head>, porque `pagereveal` llega antes de que cargue el JS de la app.
+ */
+const viewTransitionGuard = `(function(){function q(t){if(!t)return;["ready","finished","updateCallbackDone"].forEach(function(k){var p=t[k];if(p&&p.catch)p.catch(function(){});});}addEventListener("pageswap",function(e){q(e.viewTransition);});addEventListener("pagereveal",function(e){q(e.viewTransition);});})();`;
+
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   return (
     <html lang={lang}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: viewTransitionGuard }} />
+      </head>
       <body>{children}</body>
     </html>
   );
