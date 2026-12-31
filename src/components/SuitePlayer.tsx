@@ -350,7 +350,7 @@ export function SuitePlayer({ d, features, live }: { d: Dictionary; features: Fe
             })}
           </ol>
           {current?.error && live ? (
-            <pre className="mt-4 overflow-x-auto border-l-[6px] border-wine bg-panel p-4 font-mono text-xs text-ink">{current.error}</pre>
+            <pre className="mt-4 whitespace-pre-wrap border-l-[6px] border-wine bg-panel p-4 font-mono text-xs text-ink [overflow-wrap:anywhere]">{current.error}</pre>
           ) : null}
         </div>
       </section>
