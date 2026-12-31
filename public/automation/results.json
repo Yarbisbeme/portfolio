@@ -1,13 +1,13 @@
 {
-  "runAt": "2026-12-31T02:20:24.436Z",
-  "durationMs": 157036,
-  "commit": "43faf7adf3ee203d226404a889ba3a543a10c3a6",
-  "runUrl": "https://github.com/Yarbisbeme/portfolio/actions/runs/52884994514",
+  "runAt": "2026-12-31T02:37:37.551Z",
+  "durationMs": 331393,
+  "commit": "94aa67fcb89ebf247979cdd87d4a315ecda3dfe4",
+  "runUrl": "https://github.com/Yarbisbeme/portfolio/actions/runs/52886845439",
   "browser": "chrome",
   "totals": {
     "scenarios": 86,
-    "passed": 1,
-    "failed": 85,
+    "passed": 85,
+    "failed": 1,
     "other": 0,
     "steps": 318
   },
@@ -19,204 +19,204 @@
       "scenarios": [
         {
           "name": "Back-End focus silences the Verify staff",
-          "status": "failed",
-          "durationMs": 551,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2791,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 537,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2554,
+              "error": null,
+              "shot": "/automation/shots/001.webp"
             },
             {
               "keyword": "When",
               "text": "I read the portfolio as \"Back-End\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 117,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/002.webp"
             },
             {
               "keyword": "Then",
               "text": "the \"build\" staff is sounding",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 39,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/003.webp"
             },
             {
               "keyword": "And",
               "text": "the \"verify\" staff is silent",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 18,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/004.webp"
             },
             {
               "keyword": "And",
               "text": "the address keeps the focus \"backend\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 27,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/005.webp"
             },
             {
               "keyword": "And",
               "text": "the CV link offers the \"backend\" version",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 13,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/006.webp"
             }
           ]
         },
         {
           "name": "QA focus silences the Build staff",
-          "status": "failed",
-          "durationMs": 498,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2408,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 490,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2167,
+              "error": null,
+              "shot": "/automation/shots/007.webp"
             },
             {
               "keyword": "When",
               "text": "I read the portfolio as \"QA\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 97,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/008.webp"
             },
             {
               "keyword": "Then",
               "text": "the \"verify\" staff is sounding",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 51,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/009.webp"
             },
             {
               "keyword": "And",
               "text": "the \"build\" staff is silent",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 53,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/010.webp"
             },
             {
               "keyword": "And",
               "text": "the address keeps the focus \"qa\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 25,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/011.webp"
             },
             {
               "keyword": "And",
               "text": "the CV link offers the \"qa-automation\" version",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 9,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/012.webp"
             }
           ]
         },
         {
           "name": "General focus offers both CVs",
-          "status": "failed",
-          "durationMs": 504,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2361,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 488,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2209,
+              "error": null,
+              "shot": "/automation/shots/013.webp"
             },
             {
               "keyword": "When",
               "text": "I read the portfolio as \"General\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 93,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/014.webp"
             },
             {
               "keyword": "Then",
               "text": "both staves are sounding",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 39,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/015.webp"
             },
             {
               "keyword": "And",
               "text": "the CV links offer 2 versions",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 14,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/016.webp"
             }
           ]
         },
         {
           "name": "A shared link opens with its focus applied",
-          "status": "failed",
-          "durationMs": 470,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 4398,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 454,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2135,
+              "error": null,
+              "shot": "/automation/shots/017.webp"
             },
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\" with the focus \"qa\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 2227,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/018.webp"
             },
             {
               "keyword": "Then",
               "text": "the selected focus is \"qa\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 29,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/019.webp"
             }
           ]
         }
@@ -229,456 +229,456 @@
       "scenarios": [
         {
           "name": "Focusing a project lights only its notes",
-          "status": "failed",
-          "durationMs": 508,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2233,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 493,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2194,
+              "error": null,
+              "shot": "/automation/shots/020.webp"
             },
             {
               "keyword": "When",
               "text": "I focus the project \"YBank\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 19,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/021.webp"
             },
             {
               "keyword": "Then",
               "text": "only these notes are sounding: \"PostgreSQL, Playwright\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 12,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/022.webp"
             }
           ]
         },
         {
           "name": "Focusing a project lights only its notes",
-          "status": "failed",
-          "durationMs": 546,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2179,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 528,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2141,
+              "error": null,
+              "shot": "/automation/shots/023.webp"
             },
             {
               "keyword": "When",
               "text": "I focus the project \"Eikôn\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 13,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/024.webp"
             },
             {
               "keyword": "Then",
               "text": "only these notes are sounding: \"C#, .NET Core, FastAPI, SQL Server, xUnit, Playwright\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 20,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/025.webp"
             }
           ]
         },
         {
           "name": "Focusing a project lights only its notes",
-          "status": "failed",
-          "durationMs": 496,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2211,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 488,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2166,
+              "error": null,
+              "shot": "/automation/shots/026.webp"
             },
             {
               "keyword": "When",
               "text": "I focus the project \"TMM\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 20,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/027.webp"
             },
             {
               "keyword": "Then",
               "text": "only these notes are sounding: \"WebdriverIO, Appium, Cucumber, SigNoz\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 19,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/028.webp"
             }
           ]
         },
         {
           "name": "Focusing a project lights only its notes",
-          "status": "failed",
-          "durationMs": 502,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2179,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 494,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2142,
+              "error": null,
+              "shot": "/automation/shots/029.webp"
             },
             {
               "keyword": "When",
               "text": "I focus the project \"Los Hidalgos\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 13,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/030.webp"
             },
             {
               "keyword": "Then",
               "text": "only these notes are sounding: \"C#, ASP.NET, SQL Server\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 18,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/031.webp"
             }
           ]
         },
         {
           "name": "A note marks the projects that use it",
-          "status": "failed",
-          "durationMs": 481,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2183,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 472,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2152,
+              "error": null,
+              "shot": "/automation/shots/032.webp"
             },
             {
               "keyword": "When",
               "text": "I point at the note \"SQL Server\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 16,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/033.webp"
             },
             {
               "keyword": "Then",
               "text": "these projects are marked: \"eikon, los-hidalgos\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 10,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/034.webp"
             }
           ]
         },
         {
           "name": "A note used by one project marks only that project",
-          "status": "failed",
-          "durationMs": 474,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2152,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 467,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2129,
+              "error": null,
+              "shot": "/automation/shots/035.webp"
             },
             {
               "keyword": "When",
               "text": "I point at the note \"Cucumber\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 8,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/036.webp"
             },
             {
               "keyword": "Then",
               "text": "these projects are marked: \"tmm\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 9,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/037.webp"
             }
           ]
         },
         {
           "name": "The grand staff fits at every width",
-          "status": "failed",
-          "durationMs": 604,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2194,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 596,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2149,
+              "error": null,
+              "shot": "/automation/shots/038.webp"
             },
             {
               "keyword": "Given",
               "text": "I am on a 320 pixels wide screen",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 6,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/039.webp"
             },
             {
               "keyword": "Then",
               "text": "the grand staff fits inside the page",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 32,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/040.webp"
             }
           ]
         },
         {
           "name": "The grand staff fits at every width",
-          "status": "failed",
-          "durationMs": 513,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2175,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 504,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2139,
+              "error": null,
+              "shot": "/automation/shots/041.webp"
             },
             {
               "keyword": "Given",
               "text": "I am on a 375 pixels wide screen",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 5,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/042.webp"
             },
             {
               "keyword": "Then",
               "text": "the grand staff fits inside the page",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 25,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/043.webp"
             }
           ]
         },
         {
           "name": "The grand staff fits at every width",
-          "status": "failed",
-          "durationMs": 518,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2251,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 507,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2210,
+              "error": null,
+              "shot": "/automation/shots/044.webp"
             },
             {
               "keyword": "Given",
               "text": "I am on a 430 pixels wide screen",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 6,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/045.webp"
             },
             {
               "keyword": "Then",
               "text": "the grand staff fits inside the page",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 29,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/046.webp"
             }
           ]
         },
         {
           "name": "The grand staff fits at every width",
-          "status": "failed",
-          "durationMs": 642,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2194,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 621,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2135,
+              "error": null,
+              "shot": "/automation/shots/047.webp"
             },
             {
               "keyword": "Given",
               "text": "I am on a 768 pixels wide screen",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 22,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/048.webp"
             },
             {
               "keyword": "Then",
               "text": "the grand staff fits inside the page",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 31,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/049.webp"
             }
           ]
         },
         {
           "name": "The grand staff fits at every width",
-          "status": "failed",
-          "durationMs": 516,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2205,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 506,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2166,
+              "error": null,
+              "shot": "/automation/shots/050.webp"
             },
             {
               "keyword": "Given",
               "text": "I am on a 1024 pixels wide screen",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 6,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/051.webp"
             },
             {
               "keyword": "Then",
               "text": "the grand staff fits inside the page",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 26,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/052.webp"
             }
           ]
         },
         {
           "name": "The grand staff fits at every width",
-          "status": "failed",
-          "durationMs": 630,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2180,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 580,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2137,
+              "error": null,
+              "shot": "/automation/shots/053.webp"
             },
             {
               "keyword": "Given",
               "text": "I am on a 1280 pixels wide screen",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 6,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/054.webp"
             },
             {
               "keyword": "Then",
               "text": "the grand staff fits inside the page",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 30,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/055.webp"
             }
           ]
         },
         {
           "name": "The grand staff fits at every width",
-          "status": "failed",
-          "durationMs": 536,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2214,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 526,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2176,
+              "error": null,
+              "shot": "/automation/shots/056.webp"
             },
             {
               "keyword": "Given",
               "text": "I am on a 1440 pixels wide screen",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 6,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/057.webp"
             },
             {
               "keyword": "Then",
               "text": "the grand staff fits inside the page",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 27,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/058.webp"
             }
           ]
         }
@@ -691,122 +691,122 @@
       "scenarios": [
         {
           "name": "Switching language keeps the reading focus",
-          "status": "failed",
-          "durationMs": 523,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2600,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\" with the focus \"qa\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 514,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2179,
+              "error": null,
+              "shot": "/automation/shots/059.webp"
             },
             {
               "keyword": "When",
               "text": "I switch the language",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 352,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/060.webp"
             },
             {
               "keyword": "Then",
               "text": "I am on the \"en\" version with the focus \"qa\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 49,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/061.webp"
             },
             {
               "keyword": "And",
               "text": "the headline reads \"I build the system.\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 10,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/062.webp"
             }
           ]
         },
         {
           "name": "Spanish headline",
-          "status": "failed",
-          "durationMs": 521,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2157,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 506,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2134,
+              "error": null,
+              "shot": "/automation/shots/063.webp"
             },
             {
               "keyword": "Then",
               "text": "the headline reads \"Construyo el sistema.\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 17,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/064.webp"
             }
           ]
         },
         {
           "name": "The Spanish version names its sections in Spanish",
-          "status": "failed",
-          "durationMs": 450,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2186,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 441,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2134,
+              "error": null,
+              "shot": "/automation/shots/065.webp"
             },
             {
               "keyword": "Then",
               "text": "the navigation link to the automation page reads \"Automatización\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 27,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/066.webp"
             },
             {
               "keyword": "And",
               "text": "the page does not show \"Data & APIs\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 9,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/067.webp"
             },
             {
               "keyword": "And",
               "text": "the page does not show \"Automate & Observe\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 11,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/068.webp"
             }
           ]
         },
         {
           "name": "Search engines get a sitemap with both languages",
           "status": "passed",
-          "durationMs": 32,
+          "durationMs": 33,
           "attempt": 0,
           "steps": [
             {
@@ -814,9 +814,9 @@
               "text": "I request \"/sitemap.xml\"",
               "table": null,
               "status": "passed",
-              "durationMs": 14,
+              "durationMs": 13,
               "error": null,
-              "shot": "/automation/shots/001.webp"
+              "shot": "/automation/shots/069.webp"
             },
             {
               "keyword": "Then",
@@ -825,7 +825,7 @@
               "status": "passed",
               "durationMs": 10,
               "error": null,
-              "shot": "/automation/shots/002.webp"
+              "shot": "/automation/shots/070.webp"
             }
           ]
         }
@@ -838,114 +838,114 @@
       "scenarios": [
         {
           "name": "No serious or critical accessibility violations",
-          "status": "failed",
-          "durationMs": 472,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2803,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 462,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2265,
+              "error": null,
+              "shot": "/automation/shots/071.webp"
             },
             {
               "keyword": "Then",
               "text": "the page has no serious accessibility violations",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 527,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/072.webp"
             }
           ]
         },
         {
           "name": "No serious or critical accessibility violations",
-          "status": "failed",
-          "durationMs": 480,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2602,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"en\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 466,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2210,
+              "error": null,
+              "shot": "/automation/shots/073.webp"
             },
             {
               "keyword": "Then",
               "text": "the page has no serious accessibility violations",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 386,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/074.webp"
             }
           ]
         },
         {
           "name": "Keyboard users can skip straight to the content",
-          "status": "failed",
-          "durationMs": 464,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2212,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 455,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2178,
+              "error": null,
+              "shot": "/automation/shots/075.webp"
             },
             {
               "keyword": "When",
               "text": "I press Tab",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 19,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/076.webp"
             },
             {
               "keyword": "Then",
               "text": "the skip link is focused and visible",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 9,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/077.webp"
             }
           ]
         },
         {
           "name": "Every image describes itself",
-          "status": "failed",
-          "durationMs": 446,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2167,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"en\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 437,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2134,
+              "error": null,
+              "shot": "/automation/shots/078.webp"
             },
             {
               "keyword": "Then",
               "text": "every visible image has a text alternative",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 27,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/079.webp"
             }
           ]
         }
@@ -958,495 +958,495 @@
       "scenarios": [
         {
           "name": "A project with a loop plays it in the preview",
-          "status": "failed",
-          "durationMs": 468,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2262,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 453,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2187,
+              "error": null,
+              "shot": "/automation/shots/080.webp"
             },
             {
               "keyword": "When",
               "text": "I focus the project \"TMM\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 46,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/081.webp"
             },
             {
               "keyword": "Then",
               "text": "the preview plays a loop",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 20,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/082.webp"
             }
           ]
         },
         {
           "name": "Reduced motion keeps the still image",
-          "status": "failed",
-          "durationMs": 798,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 1100,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "the visitor prefers reduced motion",
               "table": null,
               "status": "passed",
-              "durationMs": 29,
+              "durationMs": 7,
               "error": null,
-              "shot": "/automation/shots/003.webp"
+              "shot": "/automation/shots/083.webp"
             },
             {
               "keyword": "And",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 757,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 259,
+              "error": null,
+              "shot": "/automation/shots/084.webp"
             },
             {
               "keyword": "When",
               "text": "I focus the project \"TMM\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 12,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/085.webp"
             },
             {
               "keyword": "Then",
               "text": "the preview shows only a still image",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 814,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/086.webp"
             }
           ]
         },
         {
           "name": "The score plays its entrance and then rests",
-          "status": "failed",
-          "durationMs": 461,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2207,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 453,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2148,
+              "error": null,
+              "shot": "/automation/shots/087.webp"
             },
             {
               "keyword": "Then",
               "text": "the entrance of the score finishes",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 6,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/088.webp"
             },
             {
               "keyword": "And",
               "text": "the whole grand staff is visible",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 38,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/089.webp"
             }
           ]
         },
         {
           "name": "A playback cursor follows the pointer over the grand staff",
-          "status": "failed",
-          "durationMs": 546,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2702,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 537,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2115,
+              "error": null,
+              "shot": "/automation/shots/090.webp"
             },
             {
               "keyword": "And",
               "text": "I am on a desktop screen",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 17,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/091.webp"
             },
             {
               "keyword": "And",
               "text": "the entrance of the score finishes",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 7,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/092.webp"
             },
             {
               "keyword": "When",
               "text": "I sweep the pointer across the grand staff",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 518,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/093.webp"
             },
             {
               "keyword": "Then",
               "text": "the playback cursor is shown",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 33,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/094.webp"
             },
             {
               "keyword": "And",
               "text": "the notes it crossed were struck",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 6,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/095.webp"
             }
           ]
         },
         {
           "name": "Reduced motion shows the score at rest from the start",
-          "status": "failed",
-          "durationMs": 731,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 262,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "the visitor prefers reduced motion",
               "table": null,
               "status": "passed",
-              "durationMs": 35,
+              "durationMs": 7,
               "error": null,
-              "shot": "/automation/shots/004.webp"
+              "shot": "/automation/shots/096.webp"
             },
             {
               "keyword": "And",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 688,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 217,
+              "error": null,
+              "shot": "/automation/shots/097.webp"
             },
             {
               "keyword": "Then",
               "text": "the score was never hidden",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 10,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/098.webp"
             },
             {
               "keyword": "And",
               "text": "every section closes with a full double barline",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 19,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/099.webp"
             }
           ]
         },
         {
           "name": "Projects slide to their new place when the focus changes",
-          "status": "failed",
-          "durationMs": 495,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2383,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 486,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2090,
+              "error": null,
+              "shot": "/automation/shots/100.webp"
             },
             {
               "keyword": "And",
               "text": "the entrance of the score finishes",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 6,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/101.webp"
             },
             {
               "keyword": "When",
               "text": "I read the portfolio as \"QA\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 119,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/102.webp"
             },
             {
               "keyword": "Then",
               "text": "the projects are sliding to their new order",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 9,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/103.webp"
             },
             {
               "keyword": "And",
               "text": "the projects end at rest in the order \"ybank,tmm,los-hidalgos,eikon\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 154,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/104.webp"
             }
           ]
         },
         {
           "name": "A playback cursor sweeps the four functions of the stack",
-          "status": "failed",
-          "durationMs": 459,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 3921,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 451,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2138,
+              "error": null,
+              "shot": "/automation/shots/105.webp"
             },
             {
               "keyword": "And",
               "text": "I am on a desktop screen",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 16,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/106.webp"
             },
             {
               "keyword": "When",
               "text": "I scroll to the stack",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 10,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/107.webp"
             },
             {
               "keyword": "Then",
               "text": "the stack playback cursor passes",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 469,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/108.webp"
             },
             {
               "keyword": "And",
               "text": "every function of the stack ends visible",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 1282,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/109.webp"
             }
           ]
         },
         {
           "name": "The career timeline is written by the scroll",
-          "status": "failed",
-          "durationMs": 476,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 4356,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 468,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2144,
+              "error": null,
+              "shot": "/automation/shots/110.webp"
             },
             {
               "keyword": "And",
               "text": "I am on a desktop screen",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 17,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/111.webp"
             },
             {
               "keyword": "When",
               "text": "I bring the career timeline into view",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 919,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/112.webp"
             },
             {
               "keyword": "Then",
               "text": "the career timeline is partly written",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 20,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/113.webp"
             },
             {
               "keyword": "When",
               "text": "I scroll past the career timeline",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 1211,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/114.webp"
             },
             {
               "keyword": "Then",
               "text": "the career timeline is fully written",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 40,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/115.webp"
             }
           ]
         },
         {
           "name": "The tuning staff plays its notes in sequence and rests",
-          "status": "failed",
-          "durationMs": 519,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 3290,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 512,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2185,
+              "error": null,
+              "shot": "/automation/shots/116.webp"
             },
             {
               "keyword": "When",
               "text": "I scroll to the tuning staff",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 14,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/117.webp"
             },
             {
               "keyword": "Then",
               "text": "every note of the tuning staff ends visible",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 1086,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/118.webp"
             }
           ]
         },
         {
           "name": "The coda draws its final barline and the da capo rewinds the score",
-          "status": "failed",
-          "durationMs": 534,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 5236,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 515,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2183,
+              "error": null,
+              "shot": "/automation/shots/119.webp"
             },
             {
               "keyword": "And",
               "text": "I am on a desktop screen",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 9,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/120.webp"
             },
             {
               "keyword": "When",
               "text": "I scroll to the coda",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 9,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/121.webp"
             },
             {
               "keyword": "Then",
               "text": "the final barline is fully drawn",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 1871,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/122.webp"
             },
             {
               "keyword": "When",
               "text": "I follow the da capo",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 96,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/123.webp"
             },
             {
               "keyword": "Then",
               "text": "I am back at the top of the score",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 921,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/124.webp"
             },
             {
               "keyword": "And",
               "text": "the playback cursor rewinds across the grand staff",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 142,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/125.webp"
             }
           ]
         }
@@ -1459,467 +1459,467 @@
       "scenarios": [
         {
           "name": "Sections are marked with rehearsal letters in order",
-          "status": "failed",
-          "durationMs": 468,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2250,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 458,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2190,
+              "error": null,
+              "shot": "/automation/shots/126.webp"
             },
             {
               "keyword": "Then",
               "text": "the rehearsal marks read \"A,B,C,D\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 19,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/127.webp"
             },
             {
               "keyword": "And",
               "text": "every rehearsal mark is announced as a section",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 32,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/128.webp"
             }
           ]
         },
         {
           "name": "The piece ends with a final barline and a da capo",
-          "status": "failed",
-          "durationMs": 489,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 3184,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 450,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2148,
+              "error": null,
+              "shot": "/automation/shots/129.webp"
             },
             {
               "keyword": "Then",
               "text": "the contact closes with a final barline",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 17,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/130.webp"
             },
             {
               "keyword": "When",
               "text": "I follow the da capo",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 153,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/131.webp"
             },
             {
               "keyword": "Then",
               "text": "I am back at the top of the score",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 860,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/132.webp"
             }
           ]
         },
         {
           "name": "The focus I pick stays with me down the page",
-          "status": "failed",
-          "durationMs": 480,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2453,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 470,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2182,
+              "error": null,
+              "shot": "/automation/shots/133.webp"
             },
             {
               "keyword": "Given",
               "text": "I am on a desktop screen",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 18,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/134.webp"
             },
             {
               "keyword": "When",
               "text": "I read the portfolio as \"Back-End\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 100,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/135.webp"
             },
             {
               "keyword": "And",
               "text": "I scroll 1500 pixels down",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 40,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/136.webp"
             },
             {
               "keyword": "Then",
               "text": "the work \"tmm\" is silent",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 30,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/137.webp"
             },
             {
               "keyword": "And",
               "text": "the selected focus is \"backend\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 9,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/138.webp"
             },
             {
               "keyword": "And",
               "text": "the address keeps the focus \"backend\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 42,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/139.webp"
             },
             {
               "keyword": "And",
               "text": "the header is still at the top of the screen",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 26,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/140.webp"
             }
           ]
         },
         {
           "name": "Silent work stays readable and is announced",
-          "status": "failed",
-          "durationMs": 511,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2823,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 486,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2178,
+              "error": null,
+              "shot": "/automation/shots/141.webp"
             },
             {
               "keyword": "When",
               "text": "I read the portfolio as \"QA\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 110,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/142.webp"
             },
             {
               "keyword": "Then",
               "text": "the work \"eikon\" is silent",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 17,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/143.webp"
             },
             {
               "keyword": "And",
               "text": "the work \"tmm\" is sounding",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 15,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/144.webp"
             },
             {
               "keyword": "And",
               "text": "silent work is announced to screen readers",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 12,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/145.webp"
             },
             {
               "keyword": "And",
               "text": "the page has no serious accessibility violations",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 486,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/146.webp"
             }
           ]
         },
         {
           "name": "Each project signs the voices it plays",
-          "status": "failed",
-          "durationMs": 445,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2149,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 437,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2134,
+              "error": null,
+              "shot": "/automation/shots/147.webp"
             },
             {
               "keyword": "Then",
               "text": "the work \"ybank\" is signed as \"Ensamble · Build + Verify\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 10,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/148.webp"
             }
           ]
         },
         {
           "name": "Each project signs the voices it plays",
-          "status": "failed",
-          "durationMs": 464,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2152,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 455,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2130,
+              "error": null,
+              "shot": "/automation/shots/149.webp"
             },
             {
               "keyword": "Then",
               "text": "the work \"eikon\" is signed as \"Solo · Build\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 17,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/150.webp"
             }
           ]
         },
         {
           "name": "Each project signs the voices it plays",
-          "status": "failed",
-          "durationMs": 523,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2192,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 467,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2148,
+              "error": null,
+              "shot": "/automation/shots/151.webp"
             },
             {
               "keyword": "Then",
               "text": "the work \"tmm\" is signed as \"Solo · Verify\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 9,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/152.webp"
             }
           ]
         },
         {
           "name": "Each project signs the voices it plays",
-          "status": "failed",
-          "durationMs": 449,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2156,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 440,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2134,
+              "error": null,
+              "shot": "/automation/shots/153.webp"
             },
             {
               "keyword": "Then",
               "text": "the work \"los-hidalgos\" is signed as \"Ensamble · Build + Verify\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 17,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/154.webp"
             }
           ]
         },
         {
           "name": "The career reads as two voices in time",
-          "status": "failed",
-          "durationMs": 514,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2368,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 506,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2199,
+              "error": null,
+              "shot": "/automation/shots/155.webp"
             },
             {
               "keyword": "When",
               "text": "I read the portfolio as \"QA\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 103,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/156.webp"
             },
             {
               "keyword": "Then",
               "text": "the career voice \"verify\" is sounding",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 27,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/157.webp"
             },
             {
               "keyword": "And",
               "text": "the career voice \"build\" is silent",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 22,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/158.webp"
             },
             {
               "keyword": "And",
               "text": "the career voice \"both\" is sounding",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 11,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/159.webp"
             }
           ]
         },
         {
           "name": "The stack repeats its four functions and silences the other voice",
-          "status": "failed",
-          "durationMs": 478,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2286,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 471,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2142,
+              "error": null,
+              "shot": "/automation/shots/160.webp"
             },
             {
               "keyword": "When",
               "text": "I read the portfolio as \"QA\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 100,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/161.webp"
             },
             {
               "keyword": "Then",
               "text": "the stack function \"verify\" is sounding",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 13,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/162.webp"
             },
             {
               "keyword": "And",
               "text": "the stack function \"build\" is silent",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 17,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/163.webp"
             },
             {
               "keyword": "And",
               "text": "the stack function \"data\" is silent",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 9,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/164.webp"
             }
           ]
         },
         {
           "name": "The tuning staff plays one note per scenario of the last run",
-          "status": "failed",
-          "durationMs": 491,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2319,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 484,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2132,
+              "error": null,
+              "shot": "/automation/shots/165.webp"
             },
             {
               "keyword": "Then",
               "text": "the tuning staff has one note per scenario in its count",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 25,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/166.webp"
             },
             {
               "keyword": "And",
               "text": "no note is out of tune unless it is marked with a cross",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 157,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/167.webp"
             }
           ]
         }
@@ -1932,293 +1932,293 @@
       "scenarios": [
         {
           "name": "On desktop the section follows my scroll and leaves me where I stop",
-          "status": "failed",
-          "durationMs": 438,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 3439,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 429,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2161,
+              "error": null,
+              "shot": "/automation/shots/168.webp"
             },
             {
               "keyword": "Given",
               "text": "I am on a desktop screen",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 19,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/169.webp"
             },
             {
               "keyword": "When",
               "text": "I stop scrolling halfway through \"How I work\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 14,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/170.webp"
             },
             {
               "keyword": "Then",
               "text": "the page stays where I left it",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 1224,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/171.webp"
             },
             {
               "keyword": "And",
               "text": "the measure in focus is 2",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 12,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/172.webp"
             }
           ]
         },
         {
           "name": "I can skip the section",
-          "status": "failed",
-          "durationMs": 480,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2516,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 471,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2161,
+              "error": null,
+              "shot": "/automation/shots/173.webp"
             },
             {
               "keyword": "Given",
               "text": "I am on a desktop screen",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 17,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/174.webp"
             },
             {
               "keyword": "When",
               "text": "I skip \"How I work\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 107,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/175.webp"
             },
             {
               "keyword": "Then",
               "text": "the stack section is in view",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 206,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/176.webp"
             }
           ]
         },
         {
           "name": "On a phone the measures also come one at a time",
-          "status": "failed",
-          "durationMs": 447,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 3476,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 434,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2128,
+              "error": null,
+              "shot": "/automation/shots/177.webp"
             },
             {
               "keyword": "Given",
               "text": "I am on a phone screen",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 33,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/178.webp"
             },
             {
               "keyword": "Then",
               "text": "no cliché is struck yet",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 7,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/179.webp"
             },
             {
               "keyword": "When",
               "text": "I stop scrolling halfway through \"How I work\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 11,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/180.webp"
             },
             {
               "keyword": "Then",
               "text": "the page stays where I left it",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 1215,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/181.webp"
             },
             {
               "keyword": "And",
               "text": "the measure in focus is 2",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 12,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/182.webp"
             },
             {
               "keyword": "When",
               "text": "I scroll to the end of \"How I work\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 18,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/183.webp"
             },
             {
               "keyword": "Then",
               "text": "every cliché I passed is struck through",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 45,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/184.webp"
             }
           ]
         },
         {
           "name": "On a phone held sideways each cliché is struck through as it comes into view",
-          "status": "failed",
-          "durationMs": 471,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2297,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 463,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2190,
+              "error": null,
+              "shot": "/automation/shots/185.webp"
             },
             {
               "keyword": "Given",
               "text": "I am on a phone held sideways",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 71,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/186.webp"
             },
             {
               "keyword": "Then",
               "text": "no cliché is struck yet",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 6,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/187.webp"
             },
             {
               "keyword": "When",
               "text": "I scroll to the end of \"How I work\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 9,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/188.webp"
             },
             {
               "keyword": "Then",
               "text": "every cliché I passed is struck through",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 14,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/189.webp"
             }
           ]
         },
         {
           "name": "The choreography follows the scroll in both directions",
-          "status": "failed",
-          "durationMs": 462,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 9298,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 451,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2100,
+              "error": null,
+              "shot": "/automation/shots/190.webp"
             },
             {
               "keyword": "Given",
               "text": "I am on a desktop screen",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 41,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/191.webp"
             },
             {
               "keyword": "When",
               "text": "I scroll down through \"How I work\" in small steps",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 3549,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/192.webp"
             },
             {
               "keyword": "Then",
               "text": "the progress of every measure only grew",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 21,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/193.webp"
             },
             {
               "keyword": "When",
               "text": "I scroll back up through \"How I work\" in small steps",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 3553,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/194.webp"
             },
             {
               "keyword": "Then",
               "text": "the progress of every measure only shrank",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 26,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/195.webp"
             }
           ]
         }
@@ -2231,193 +2231,193 @@
       "scenarios": [
         {
           "name": "The playhead follows the step I choose",
-          "status": "failed",
-          "durationMs": 1171,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 478,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the suite page in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 1161,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": "/automation/shots/005.webp"
+              "status": "passed",
+              "durationMs": 211,
+              "error": null,
+              "shot": "/automation/shots/196.webp"
             },
             {
               "keyword": "When",
               "text": "I choose the scenario \"Back-End focus silences the Verify staff\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 121,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/197.webp"
             },
             {
               "keyword": "Then",
               "text": "the playhead is on step 1",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 9,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/198.webp"
             },
             {
               "keyword": "When",
               "text": "I go to the next step",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 97,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/199.webp"
             },
             {
               "keyword": "Then",
               "text": "the playhead is on step 2",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 13,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/200.webp"
             },
             {
               "keyword": "And",
               "text": "the first 2 notes have sounded",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 16,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/201.webp"
             }
           ]
         },
         {
           "name": "The suite and code pages are accessible",
-          "status": "failed",
-          "durationMs": 759,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 479,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the suite page in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 751,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": "/automation/shots/006.webp"
+              "status": "passed",
+              "durationMs": 116,
+              "error": null,
+              "shot": "/automation/shots/202.webp"
             },
             {
               "keyword": "Then",
               "text": "the page has no serious accessibility violations",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 356,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/203.webp"
             }
           ]
         },
         {
           "name": "The suite and code pages are accessible",
-          "status": "failed",
-          "durationMs": 1206,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 372,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the suite page in \"en\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 1134,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": "/automation/shots/007.webp"
+              "status": "passed",
+              "durationMs": 110,
+              "error": null,
+              "shot": "/automation/shots/204.webp"
             },
             {
               "keyword": "Then",
               "text": "the page has no serious accessibility violations",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 256,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/205.webp"
             }
           ]
         },
         {
           "name": "The suite and code pages are accessible",
-          "status": "failed",
-          "durationMs": 700,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 297,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the code page in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 592,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 104,
+              "error": null,
+              "shot": "/automation/shots/206.webp"
             },
             {
               "keyword": "Then",
               "text": "the page has no serious accessibility violations",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 187,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/207.webp"
             }
           ]
         },
         {
           "name": "The suite and code pages are accessible",
-          "status": "failed",
-          "durationMs": 302,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 289,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the code page in \"en\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 286,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 100,
+              "error": null,
+              "shot": "/automation/shots/208.webp"
             },
             {
               "keyword": "Then",
               "text": "the page has no serious accessibility violations",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 180,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/209.webp"
             }
           ]
         },
         {
           "name": "A failing scenario opens on the step that failed",
-          "status": "failed",
-          "durationMs": 757,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 186,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the suite page in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 741,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 171,
+              "error": null,
+              "shot": "/automation/shots/210.webp"
             },
             {
               "keyword": "Then",
               "text": "the player opens on the failing step of the first red scenario, if there is one",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 10,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/211.webp"
             }
           ]
         }
@@ -2430,222 +2430,222 @@
       "scenarios": [
         {
           "name": "The portfolio is silent by default",
-          "status": "failed",
-          "durationMs": 469,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 803,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\" listening for audio",
               "table": null,
-              "status": "failed",
-              "durationMs": 455,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 206,
+              "error": null,
+              "shot": "/automation/shots/212.webp"
             },
             {
               "keyword": "When",
               "text": "I touch the note \"Playwright\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 464,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/213.webp"
             },
             {
               "keyword": "And",
               "text": "I read the portfolio as \"QA\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 102,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/214.webp"
             },
             {
               "keyword": "Then",
               "text": "no audio has been started",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 10,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/215.webp"
             },
             {
               "keyword": "And",
               "text": "sound is off",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 12,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/216.webp"
             }
           ]
         },
         {
           "name": "Turning sound on makes the score playable and is remembered",
-          "status": "failed",
-          "durationMs": 447,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 627,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\" listening for audio",
               "table": null,
-              "status": "failed",
-              "durationMs": 433,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 151,
+              "error": null,
+              "shot": "/automation/shots/217.webp"
             },
             {
               "keyword": "Given",
               "text": "I am on a desktop screen",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 26,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/218.webp"
             },
             {
               "keyword": "When",
               "text": "I turn sound on",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 156,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/219.webp"
             },
             {
               "keyword": "And",
               "text": "I touch the note \"Playwright\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 86,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/220.webp"
             },
             {
               "keyword": "Then",
               "text": "audio has been started",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 23,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/221.webp"
             },
             {
               "keyword": "When",
               "text": "I reload the page",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 170,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/222.webp"
             },
             {
               "keyword": "Then",
               "text": "sound is on",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 9,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/223.webp"
             }
           ]
         },
         {
           "name": "Listening to the suite is a request for sound in itself",
-          "status": "failed",
-          "durationMs": 448,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 324,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\" listening for audio",
               "table": null,
-              "status": "failed",
-              "durationMs": 441,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 161,
+              "error": null,
+              "shot": "/automation/shots/224.webp"
             },
             {
               "keyword": "When",
               "text": "I listen to the latest run",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 149,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/225.webp"
             },
             {
               "keyword": "Then",
               "text": "audio has been started",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 9,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/226.webp"
             }
           ]
         },
         {
           "name": "On a phone the sound switch is in the bar and the language is in the menu",
-          "status": "failed",
-          "durationMs": 1529,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 673,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\" listening for audio",
               "table": null,
-              "status": "failed",
-              "durationMs": 1520,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 193,
+              "error": null,
+              "shot": "/automation/shots/227.webp"
             },
             {
               "keyword": "Given",
               "text": "I am on a phone screen",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 33,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/228.webp"
             },
             {
               "keyword": "Then",
               "text": "the sound switch is in the top bar",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 10,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/229.webp"
             },
             {
               "keyword": "And",
               "text": "the language switch is not in the top bar",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 12,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/230.webp"
             },
             {
               "keyword": "When",
               "text": "I open the menu",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 80,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/231.webp"
             },
             {
               "keyword": "Then",
               "text": "I can switch the language from the menu",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 339,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/232.webp"
             }
           ]
         }
@@ -2658,265 +2658,265 @@
       "scenarios": [
         {
           "name": "The story opens on its first screen with every control reachable",
-          "status": "failed",
-          "durationMs": 1030,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 239,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the wrapped in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 1011,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 193,
+              "error": null,
+              "shot": "/automation/shots/233.webp"
             },
             {
               "keyword": "Then",
               "text": "I see screen 1 of 10",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 19,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/234.webp"
             },
             {
               "keyword": "And",
               "text": "the story controls are labelled",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 18,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/235.webp"
             }
           ]
         },
         {
           "name": "Moving through the story with buttons and keyboard",
-          "status": "failed",
-          "durationMs": 635,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 511,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the wrapped in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 621,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 197,
+              "error": null,
+              "shot": "/automation/shots/236.webp"
             },
             {
               "keyword": "When",
               "text": "I pause the story",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 91,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/237.webp"
             },
             {
               "keyword": "And",
               "text": "I go to the next screen of the story",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 88,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/238.webp"
             },
             {
               "keyword": "Then",
               "text": "I see screen 2 of 10",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 14,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/239.webp"
             },
             {
               "keyword": "When",
               "text": "I press the \"ArrowRight\" key",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 40,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/240.webp"
             },
             {
               "keyword": "Then",
               "text": "I see screen 3 of 10",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 28,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/241.webp"
             },
             {
               "keyword": "When",
               "text": "I press the \"ArrowLeft\" key",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 31,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/242.webp"
             },
             {
               "keyword": "Then",
               "text": "I see screen 2 of 10",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 16,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/243.webp"
             }
           ]
         },
         {
           "name": "A paused story stays where it is",
-          "status": "failed",
-          "durationMs": 969,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 8250,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the wrapped in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 961,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": "/automation/shots/008.webp"
+              "status": "passed",
+              "durationMs": 138,
+              "error": null,
+              "shot": "/automation/shots/244.webp"
             },
             {
               "keyword": "When",
               "text": "I pause the story",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 84,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/245.webp"
             },
             {
               "keyword": "And",
               "text": "I wait 8 seconds",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 8005,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/246.webp"
             },
             {
               "keyword": "Then",
               "text": "I see screen 1 of 10",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 15,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/247.webp"
             }
           ]
         },
         {
           "name": "The last screen leads back to the portfolio",
-          "status": "failed",
-          "durationMs": 1032,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 965,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the wrapped in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 1020,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": "/automation/shots/009.webp"
+              "status": "passed",
+              "durationMs": 146,
+              "error": null,
+              "shot": "/automation/shots/248.webp"
             },
             {
               "keyword": "When",
               "text": "I pause the story",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 86,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/249.webp"
             },
             {
               "keyword": "And",
               "text": "I go to the last screen of the story",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 697,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/250.webp"
             },
             {
               "keyword": "Then",
               "text": "I see screen 10 of 10",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 15,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/251.webp"
             },
             {
               "keyword": "And",
               "text": "the story offers a way back to the portfolio",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 14,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/252.webp"
             }
           ]
         },
         {
           "name": "The wrapped is accessible",
-          "status": "failed",
-          "durationMs": 1353,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 400,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the wrapped in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 1340,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": "/automation/shots/010.webp"
+              "status": "passed",
+              "durationMs": 176,
+              "error": null,
+              "shot": "/automation/shots/253.webp"
             },
             {
               "keyword": "Then",
               "text": "the page has no serious accessibility violations",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 219,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/254.webp"
             }
           ]
         },
         {
           "name": "The wrapped is accessible",
-          "status": "failed",
-          "durationMs": 1588,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 297,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the wrapped in \"en\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 1580,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 149,
+              "error": null,
+              "shot": "/automation/shots/255.webp"
             },
             {
               "keyword": "Then",
               "text": "the page has no serious accessibility violations",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 142,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/256.webp"
             }
           ]
         }
@@ -2930,25 +2930,25 @@
         {
           "name": "I can copy the email address from the coda",
           "status": "failed",
-          "durationMs": 451,
+          "durationMs": 6494,
           "attempt": 1,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 443,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2162,
+              "error": null,
+              "shot": "/automation/shots/257.webp"
             },
             {
               "keyword": "When",
               "text": "I copy the email address from the coda",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
-              "error": null,
+              "status": "failed",
+              "durationMs": 4325,
+              "error": "Timed out retrying after 4000ms: Expected to find element: `[data-copy-email]`, but never found it.",
               "shot": null
             },
             {
@@ -2980,335 +2980,335 @@
       "scenarios": [
         {
           "name": "The header stays at the top while I scroll",
-          "status": "failed",
-          "durationMs": 500,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2262,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 489,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2182,
+              "error": null,
+              "shot": "/automation/shots/258.webp"
             },
             {
               "keyword": "Given",
               "text": "I am on a desktop screen",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 19,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/259.webp"
             },
             {
               "keyword": "When",
               "text": "I scroll 1000 pixels down",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 40,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/260.webp"
             },
             {
               "keyword": "Then",
               "text": "the header is still at the top of the screen",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 11,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/261.webp"
             }
           ]
         },
         {
           "name": "The header keeps four sections and puts the other pages under Extras",
-          "status": "failed",
-          "durationMs": 483,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2251,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 457,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2087,
+              "error": null,
+              "shot": "/automation/shots/262.webp"
             },
             {
               "keyword": "Given",
               "text": "I am on a desktop screen",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 17,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/263.webp"
             },
             {
               "keyword": "Then",
               "text": "the header offers the sections \"Trabajo,Cómo trabajo,Sobre mí,Contacto\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 28,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/264.webp"
             },
             {
               "keyword": "When",
               "text": "I open the extras",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 88,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/265.webp"
             },
             {
               "keyword": "Then",
               "text": "the extras lead to the pages \"automation,dev,wrapped\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 26,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/266.webp"
             }
           ]
         },
         {
           "name": "The focus is chosen in one place only",
-          "status": "failed",
-          "durationMs": 500,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2120,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 491,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2090,
+              "error": null,
+              "shot": "/automation/shots/267.webp"
             },
             {
               "keyword": "Given",
               "text": "I am on a desktop screen",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 16,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/268.webp"
             },
             {
               "keyword": "Then",
               "text": "the header has no focus selector of its own",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 9,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/269.webp"
             }
           ]
         },
         {
           "name": "On a phone each project reads in full without tapping",
-          "status": "failed",
-          "durationMs": 513,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2220,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 505,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2124,
+              "error": null,
+              "shot": "/automation/shots/270.webp"
             },
             {
               "keyword": "Given",
               "text": "I am on a phone screen",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 52,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/271.webp"
             },
             {
               "keyword": "Then",
               "text": "every project summary reads in full",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 24,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/272.webp"
             },
             {
               "keyword": "And",
               "text": "the page does not show \"Ver más\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 14,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/273.webp"
             }
           ]
         },
         {
           "name": "Project links that leave the site open safely",
-          "status": "failed",
-          "durationMs": 463,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2179,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 454,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2145,
+              "error": null,
+              "shot": "/automation/shots/274.webp"
             },
             {
               "keyword": "Then",
               "text": "every project link that leaves the site opens safely",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 19,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/275.webp"
             }
           ]
         },
         {
           "name": "On a phone the opening screen leads straight to the projects",
-          "status": "failed",
-          "durationMs": 497,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2327,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 487,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2161,
+              "error": null,
+              "shot": "/automation/shots/276.webp"
             },
             {
               "keyword": "Given",
               "text": "I am on a phone screen",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 64,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/277.webp"
             },
             {
               "keyword": "When",
               "text": "I follow \"Ver proyectos\" from the opening",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 83,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/278.webp"
             },
             {
               "keyword": "Then",
               "text": "the work section is in view",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 14,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/279.webp"
             }
           ]
         },
         {
           "name": "The CVs look the same on a phone and on a desktop",
-          "status": "failed",
-          "durationMs": 532,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2194,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 523,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2161,
+              "error": null,
+              "shot": "/automation/shots/280.webp"
             },
             {
               "keyword": "Given",
               "text": "I am on a desktop screen",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 15,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/281.webp"
             },
             {
               "keyword": "Then",
               "text": "every CV link is a solid wine button",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 10,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/282.webp"
             }
           ]
         },
         {
           "name": "The main navigation is named in the page's language",
-          "status": "failed",
-          "durationMs": 463,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2475,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 455,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2084,
+              "error": null,
+              "shot": "/automation/shots/283.webp"
             },
             {
               "keyword": "Given",
               "text": "I am on a desktop screen",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 23,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/284.webp"
             },
             {
               "keyword": "Then",
               "text": "the main navigation is named \"Principal\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 10,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/285.webp"
             },
             {
               "keyword": "When",
               "text": "I switch the language",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 343,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/286.webp"
             },
             {
               "keyword": "Then",
               "text": "the main navigation is named \"Main\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 9,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/287.webp"
             }
           ]
         }
@@ -3321,210 +3321,210 @@
       "scenarios": [
         {
           "name": "Each stack column uses the colour of its voice",
-          "status": "failed",
-          "durationMs": 462,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2229,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 452,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2202,
+              "error": null,
+              "shot": "/automation/shots/288.webp"
             },
             {
               "keyword": "Then",
               "text": "the stack column \"build\" sounds in the \"wine\" voice",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 18,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/289.webp"
             }
           ]
         },
         {
           "name": "Each stack column uses the colour of its voice",
-          "status": "failed",
-          "durationMs": 493,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2169,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 483,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2146,
+              "error": null,
+              "shot": "/automation/shots/290.webp"
             },
             {
               "keyword": "Then",
               "text": "the stack column \"data\" sounds in the \"wine\" voice",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 18,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/291.webp"
             }
           ]
         },
         {
           "name": "Each stack column uses the colour of its voice",
-          "status": "failed",
-          "durationMs": 509,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2183,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 501,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2138,
+              "error": null,
+              "shot": "/automation/shots/292.webp"
             },
             {
               "keyword": "Then",
               "text": "the stack column \"verify\" sounds in the \"verify\" voice",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 38,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/293.webp"
             }
           ]
         },
         {
           "name": "Each stack column uses the colour of its voice",
-          "status": "failed",
-          "durationMs": 478,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2127,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 470,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2106,
+              "error": null,
+              "shot": "/automation/shots/294.webp"
             },
             {
               "keyword": "Then",
               "text": "the stack column \"observe\" sounds in the \"verify\" voice",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 16,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/295.webp"
             }
           ]
         },
         {
           "name": "The stack says where each tool was used",
-          "status": "failed",
-          "durationMs": 447,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2217,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 432,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2134,
+              "error": null,
+              "shot": "/automation/shots/296.webp"
             },
             {
               "keyword": "Then",
               "text": "the stack says \"WebdriverIO\" was used in \"tmm\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 38,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/297.webp"
             },
             {
               "keyword": "And",
               "text": "the stack says \"Playwright\" was used in \"ybank,eikon\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 14,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/298.webp"
             },
             {
               "keyword": "And",
               "text": "the stack says \"SQL Server (T-SQL)\" was used in \"eikon,los-hidalgos\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 24,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/299.webp"
             }
           ]
         },
         {
           "name": "The tuning staff is readable on a desktop screen",
-          "status": "failed",
-          "durationMs": 443,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2200,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 429,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2112,
+              "error": null,
+              "shot": "/automation/shots/300.webp"
             },
             {
               "keyword": "Then",
               "text": "every note head of the tuning staff is at least 8 pixels tall",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 83,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/301.webp"
             }
           ]
         },
         {
           "name": "Arriving through a link to a section shows it already drawn",
-          "status": "failed",
-          "durationMs": 485,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2831,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 470,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2139,
+              "error": null,
+              "shot": "/automation/shots/302.webp"
             },
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\" at the section \"trabajo\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 20,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/303.webp"
             },
             {
               "keyword": "Then",
               "text": "the double bar of \"trabajo\" is fully drawn",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 653,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/304.webp"
             }
           ]
         }
@@ -3537,124 +3537,124 @@
       "scenarios": [
         {
           "name": "The case study opens from Work",
-          "status": "failed",
-          "durationMs": 453,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2482,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 443,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2155,
+              "error": null,
+              "shot": "/automation/shots/305.webp"
             },
             {
               "keyword": "Then",
               "text": "the work image of \"ybank\" is a real screenshot",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 29,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/306.webp"
             },
             {
               "keyword": "When",
               "text": "I follow the case study link of \"ybank\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 208,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/307.webp"
             },
             {
               "keyword": "Then",
               "text": "I am on the \"ybank\" case study",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 31,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/308.webp"
             },
             {
               "keyword": "And",
               "text": "every screenshot of the case has a description",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 19,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/309.webp"
             },
             {
               "keyword": "And",
               "text": "every link that leaves the case opens safely",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 30,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/310.webp"
             }
           ]
         },
         {
           "name": "The case study says how the app is tested",
-          "status": "failed",
-          "durationMs": 716,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 165,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the ybank page in \"en\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 704,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": "/automation/shots/011.webp"
+              "status": "passed",
+              "durationMs": 137,
+              "error": null,
+              "shot": "/automation/shots/311.webp"
             },
             {
               "keyword": "Then",
               "text": "the case explains how it is tested with \"Vitest,SQL tests,Playwright,Allure\"",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 21,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/312.webp"
             }
           ]
         },
         {
           "name": "The career appears once in About",
-          "status": "failed",
-          "durationMs": 814,
-          "attempt": 1,
+          "status": "passed",
+          "durationMs": 2173,
+          "attempt": 0,
           "steps": [
             {
               "keyword": "Given",
               "text": "I open the portfolio in \"es\"",
               "table": null,
-              "status": "failed",
-              "durationMs": 805,
-              "error": "The following error originated from your application code, not from Cypress.\n\n  > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.\n\nWhen Cypress detects uncaught errors originating from your application it will automatically fail the current test.\n",
-              "shot": null
+              "status": "passed",
+              "durationMs": 2133,
+              "error": null,
+              "shot": "/automation/shots/313.webp"
             },
             {
               "keyword": "And",
               "text": "I am on a desktop screen",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 16,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/314.webp"
             },
             {
               "keyword": "Then",
               "text": "each role in the career appears once on screen",
               "table": null,
-              "status": "skipped",
-              "durationMs": 0,
+              "status": "passed",
+              "durationMs": 19,
               "error": null,
-              "shot": null
+              "shot": "/automation/shots/315.webp"
             }
           ]
         }
