@@ -77,6 +77,9 @@ export function HowIWork({ d, lang, tuning = null }: { d: Dictionary; lang: Loca
   const lastLinesSigRef = useRef("");
 
   const [layout, setLayout] = useState<Layout>("flow");
+  // La forma vigente, para que un repintado tardío de la forma fija no escriba sobre la de flujo.
+  const layoutRef = useRef<Layout>(layout);
+  layoutRef.current = layout;
   const [activeStep, setActiveStep] = useState(-1);
   const [struck, setStruck] = useState<boolean[]>(() => rows.map(() => false));
   const [pencilLines, setPencilLines] = useState<PencilLine[][]>(() => rows.map(() => [DEFAULT_LINE]));
@@ -222,6 +225,12 @@ export function HowIWork({ d, lang, tuning = null }: { d: Dictionary; lang: Loca
         li.style.transform = `translate3d(0, calc(-50% + ${y.toFixed(1)}px), 0) scale(${sc.toFixed(3)})`;
         li.style.opacity = o.toFixed(3);
         li.style.visibility = o < 0.01 ? "hidden" : "visible";
+      } else {
+        // Al pasar de fija a flujo (p. ej. al girar el móvil) el compás conservaba la posición y la
+        // opacidad de la forma fija: quedaba oculto y desplazado, y el scroll medía mal dónde estaba.
+        li.style.transform = "";
+        li.style.opacity = "";
+        li.style.visibility = "";
       }
     },
     [rowCount],
@@ -244,6 +253,7 @@ export function HowIWork({ d, lang, tuning = null }: { d: Dictionary; lang: Loca
     const ctx = gsap.context(() => {
       const state = { p: 0 };
       const render = () => {
+        if (layoutRef.current !== "pinned") return;
         for (let i = 0; i < rowCount; i += 1) paint(i, state.p - i, true);
         const before = track.getBoundingClientRect().top > window.innerHeight * 0.45;
         // El compás en foco cambia justo en el relevo (cuando el que entra ya se ve), no al terminar de entrar.
@@ -270,6 +280,8 @@ export function HowIWork({ d, lang, tuning = null }: { d: Dictionary; lang: Loca
   useEffect(() => {
     if (layout !== "flow") return;
     const progress = rows.map(() => 0);
+    // Antes de medir: cada compás vuelve a su sitio natural en la página.
+    rows.forEach((_, i) => paint(i, 0, false));
     const ctx = gsap.context(() => {
       const render = () => {
         progress.forEach((u, i) => paint(i, u, false));

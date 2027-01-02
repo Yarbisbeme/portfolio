@@ -118,7 +118,22 @@ Then("the page has no serious accessibility violations", () => {
   // Se evalúa la página en reposo: la entrada animada del hero ya terminó.
   cy.get("html", { timeout: 8000 }).should("not.have.attr", "data-intro", "running");
   cy.injectAxe();
-  cy.checkA11y(undefined, { includedImpacts: ["serious", "critical"] });
+  // El fallo nombra cada regla y dónde ocurre, para que el reporte de /automation diga qué arreglar.
+  const found: string[] = [];
+  cy.checkA11y(
+    undefined,
+    { includedImpacts: ["serious", "critical"] },
+    (violations) => {
+      for (const v of violations) {
+        const where = v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join(" | ");
+        found.push(`${v.id} (${v.impact}): ${where}`);
+      }
+    },
+    true,
+  );
+  cy.then(() => {
+    expect(found, `Violaciones de accesibilidad:\n${found.join("\n")}`).to.have.length(0);
+  });
 });
 
 When("I press Tab", () => {
