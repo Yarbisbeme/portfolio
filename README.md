@@ -7,6 +7,7 @@ Portfolio bilingüe (`ES` / `EN`) de **Yarbis Beltré Mercedes** — Back-End En
 - **Sitio en producción:** [yarbis.work](https://www.yarbis.work)
 - **Suite E2E en vivo:** [`/es/automation/`](https://www.yarbis.work/es/automation/)
 - **Visor de código:** [`/es/dev/`](https://www.yarbis.work/es/dev/)
+- **Developer wrapped 2026:** [`/es/wrapped/`](https://www.yarbis.work/es/wrapped/)
 
 ---
 
